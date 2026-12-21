@@ -294,7 +294,7 @@
         ctx.fillStyle = 'rgba(255,255,255,.05)'; rrect(ctx, 290, 16, 154, 64, 12); ctx.fill();
         ctx.strokeStyle = busy ? rgb(AC, 0.5 + 0.3 * Math.sin(T * 6)) : 'rgba(255,255,255,.12)'; ctx.lineWidth = busy ? 1.6 : 1; ctx.stroke();
         txt(ctx, 'LLM', 367, 46, 17, 750, WHITE, 0.95, 'center');
-        var sub = dm > 0.5 ? L('not needed at run time', '运行时不需要') : busy ? L('writes program p', '编写程序 p') : L('frozen', '冻结');
+        var sub = lt > 3.3 ? L('not needed at run time', '运行时不需要') : busy ? L('writes program p', '编写程序 p') : L('frozen', '冻结');
         txt(ctx, sub, 367, 66, 11.5, 550, busy ? AC : WHITE, busy ? 0.9 : 0.5, 'center');
         ctx.globalAlpha = 1;
         // arrow card -> LLM

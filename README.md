@@ -93,3 +93,9 @@ GitHub Pages 从 `main` 分支的仓库根目录发布。
   url           = {https://arxiv.org/abs/2611.25476}
 }
 ```
+
+## License · 许可证
+
+This repository's [MITNC-1.0 license](LICENSE) applies only to original material authored by Bo Li (GitHub: `Boom5426`) for which he holds the relevant copyright and authority to license it. Upstream and third-party code, papers, datasets, figures, images, community contributions, and coauthor-owned material are excluded and retain their applicable terms.
+
+本仓库的 [MITNC-1.0 许可证](LICENSE)只适用于 Bo Li（GitHub：`Boom5426`）原创、且他拥有相应版权和授权权限的内容。上游和第三方的代码、论文、数据集、图表、图片、社区贡献，以及合作者拥有的内容不在此列，仍适用各自的条款。

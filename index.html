@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Intelligence: capabilities written into neural networks</title>
+<meta name="description" content="A language model writes executable programs that change a trained network's weights and computation directly, with no gradient steps. WeightCode, ModelCode and BioCode.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weight Intelligence: neural network capabilities can be written, not only trained">
+<meta property="og:description" content="A language model writes programs that change a trained network's weights and computation directly. No gradient steps. WeightCode · ModelCode · BioCode.">
+<meta property="og:url" content="https://boom5426.github.io/Weight-Intelligence/">
+<meta property="og:image" content="https://boom5426.github.io/Weight-Intelligence/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Weight Intelligence: neural network capabilities can be written, not only trained.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      var s = q || localStorage.getItem('wi-lang');
+      var l = s || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+      if (l !== 'zh') l = 'en';
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Weight Intelligence">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+      <rect x="2" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg1"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg2"/><rect x="16.5" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg3"/>
+      <rect x="2" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+    </svg>
+    <span>Weight Intelligence</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#idea"><span class="en">Idea</span><span class="zh">思路</span></a>
+    <a href="#weightcode" class="nl-wc">WeightCode</a>
+    <a href="#modelcode" class="nl-mc">ModelCode</a>
+    <a href="#biocode" class="nl-bio">BioCode</a>
+    <a href="#papers"><span class="en">Papers</span><span class="zh">论文</span></a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="zh">中文</button>
+    </div>
+    <a class="gh" href="https://github.com/Boom5426/Weight-Intelligence" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+  <div class="nav-progress"><i></i></div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <canvas class="hero-field" id="heroField" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Weight Intelligence</p>
+      <h1>
+        <span class="en">Neural network capabilities can be <em>written</em>, not only trained.</span>
+        <span class="zh">神经网络的能力，<br>可以<em>写</em>进去，<br>而不只是训练出来。</span>
+      </h1>
+      <p class="lede en">Today a trained model is changed in two ways: prompt it, or train it. We add a third. A language model writes an executable program that changes the network's weights, and when needed its computation, directly. No gradient steps. The edited network runs on its own; the program can be read, rerun on other networks and stacked.</p>
+      <p class="lede zh">今天要改变一个训练好的模型，只有两种办法：写 prompt，或者再训练。我们提出第三种：让语言模型写一段可执行程序，直接改写网络的权重，必要时连计算结构一起改，全程不做一次梯度更新。改完的网络独立运行；程序本身可读，能在别的网络上重跑，也能层层叠加。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2611.25476"><span class="en">WeightCode paper</span><span class="zh">WeightCode 论文</span><b>arXiv</b></a>
+        <a class="btn btn-line" href="https://github.com/Boom5426/Weight-Intelligence">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-ghost" href="#idea"><span class="en">How it works</span><span class="zh">看原理</span> ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ide" id="heroIde">
+        <div class="ide-bar">
+          <i></i><i></i><i></i>
+          <span class="ide-file">weight_program.py</span>
+          <span class="ide-tag"><span class="en">written by an LLM</span><span class="zh">由 LLM 编写</span></span>
+        </div>
+        <pre class="ide-code" id="heroCode" aria-label="Weight program excerpt"></pre>
+        <div class="ide-mat">
+          <canvas id="heroMat" aria-hidden="true"></canvas>
+        </div>
+        <div class="ide-status" id="heroStatus"><span class="pulse"></span><span class="txt"></span></div>
+      </div>
+      <p class="hero-note">
+        <span class="en">Excerpt of a weight program an LLM wrote to make a Vision Transformer robust to Gaussian noise (WeightCode, Fig. 3). Bright lines are quoted; grey lines summarise the rest. Matrices are schematic.</span>
+        <span class="zh">一段由 LLM 写出的权重程序节选：它让一个 Vision Transformer 对高斯噪声变得鲁棒（WeightCode 图 3）。亮色行为原文引用，灰色行为概括；矩阵为示意。</span>
+      </p>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#results" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- ============================== THREE LAYERS ============================== -->
+<section class="band band-dark" id="results">
+  <div class="wrap">
+    <p class="kicker reveal"><span class="en">One idea, three layers</span><span class="zh">一个想法，三层推进</span></p>
+    <h2 class="reveal">
+      <span class="en">Write the weights. Write the computation. Write into scientific models.</span>
+      <span class="zh">写权重，写计算，写进科学模型。</span>
+    </h2>
+    <div class="stats">
+      <a class="stat stat-wc reveal" href="#weightcode">
+        <span class="stat-tag">01 · WeightCode <em><span class="en">writes weights</span><span class="zh">写权重</span></em></span>
+        <span class="stat-num"><span class="count" data-to="0" data-dec="0">0</span>% <i>→</i> <span class="count" data-to="99.8" data-dec="1">0</span>%</span>
+        <span class="stat-txt en">A Transformer learns to use a verb it had only seen alone, from a grammar rule. 257 weights written.</span>
+        <span class="stat-txt zh">一个只单独见过某个动词的 Transformer，靠一条语法规则学会在组合命令里使用它。只写了 257 个权重。</span>
+      </a>
+      <a class="stat stat-mc reveal" href="#modelcode">
+        <span class="stat-tag">02 · ModelCode <em><span class="en">writes computation</span><span class="zh">写计算</span></em></span>
+        <span class="stat-num"><span class="count" data-to="100" data-dec="0">0</span>% <i>vs</i> ≤<span class="count" data-to="1.4" data-dec="1">0</span>%</span>
+        <span class="stat-txt en">A written module makes 3 of 4 LLMs track state through a sequence perfectly. Prompting, LoRA and weight rewrites stay at or below 1.4%.</span>
+        <span class="stat-txt zh">写入的模块让 4 个 LLM 中的 3 个完全学会了序列中的状态追踪；prompt、LoRA 和改权重都不超过 1.4%。</span>
+      </a>
+      <a class="stat stat-bio reveal" href="#biocode">
+        <span class="stat-tag">03 · BioCode <em><span class="en">writes into scientific models</span><span class="zh">写进科学模型</span></em></span>
+        <span class="stat-num"><span class="count" data-to="0.70" data-dec="2">0</span> <i>→</i> <span class="count" data-to="0.84" data-dec="2">0</span> <small>AUROC</small></span>
+        <span class="stat-txt en">A pathology foundation model learns to find dividing cells in a tumour type its detector was never trained on. No gradient steps.</span>
+        <span class="stat-txt zh">一个病理图像基础模型，学会在其检测头从未训练过的肿瘤类型上找出正在分裂的细胞，不做一次梯度更新。</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== IDEA ============================== -->
+<section class="sec" id="idea">
+  <div class="wrap">
+    <p class="kicker reveal"><span class="en">The idea</span><span class="zh">思路</span></p>
+    <h2 class="reveal"><span class="en">A third way to change a trained model.</span><span class="zh">改变训练好的模型，第三种方式。</span></h2>
+    <p class="lead reveal en">Prompting changes what a model reads. Training changes its parameters by optimizing a loss. Both are indirect: a prompt can describe a computation and a loss can reward it, but neither specifies the computation the network actually runs. A program does.</p>
+    <p class="lead reveal zh">Prompt 改变模型读到的输入，训练通过优化损失改变参数。两者都是间接的：prompt 可以描述一种计算，损失可以奖励一种计算，但都不能直接规定网络实际执行什么计算。程序可以。</p>
+
+    <div class="ways">
+      <figure class="way reveal">
+        <div class="way-stage"><canvas data-anim="way-prompt" aria-hidden="true"></canvas></div>
+        <figcaption>
+          <h3><span class="en">Prompting</span><span class="zh">Prompt</span></h3>
+          <dl>
+            <dt><span class="en">changes</span><span class="zh">改变</span></dt><dd><span class="en">the input</span><span class="zh">输入</span></dd>
+            <dt><span class="en">how</span><span class="zh">方式</span></dt><dd><span class="en">instruct</span><span class="zh">给指令</span></dd>
+          </dl>
+          <p class="en">Weights stay the same, and a model can fail to follow a rule it is given in full.</p>
+          <p class="zh">权重不变；即使把规则完整写进 prompt，模型也可能做不到。</p>
+        </figcaption>
+      </figure>
+      <figure class="way reveal">
+        <div class="way-stage"><canvas data-anim="way-train" aria-hidden="true"></canvas></div>
+        <figcaption>
+          <h3><span class="en">Training</span><span class="zh">训练</span> <small><span class="en">fine-tuning, LoRA</span><span class="zh">微调、LoRA</span></small></h3>
+          <dl>
+            <dt><span class="en">changes</span><span class="zh">改变</span></dt><dd><span class="en">the parameters</span><span class="zh">参数</span></dd>
+            <dt><span class="en">how</span><span class="zh">方式</span></dt><dd><span class="en">many gradient steps on data</span><span class="zh">在数据上做大量梯度更新</span></dd>
+          </dl>
+          <p class="en">You get what the loss rewards, spread over many weights, and can lose what already worked.</p>
+          <p class="zh">得到的是损失所奖励的东西，改动分散在大量权重上，还可能丢掉原本会的能力。</p>
+        </figcaption>
+      </figure>
+      <figure class="way way-hl reveal">
+        <div class="way-stage"><canvas data-anim="way-program" aria-hidden="true"></canvas></div>
+        <figcaption>
+          <h3><span class="en">Programming</span><span class="zh">编程</span> <small><span class="en">ours</span><span class="zh">我们的方法</span></small></h3>
+          <dl>
+            <dt><span class="en">changes</span><span class="zh">改变</span></dt><dd><span class="en">chosen weights, or new computation</span><span class="zh">选定的权重，或新的计算</span></dd>
+            <dt><span class="en">how</span><span class="zh">方式</span></dt><dd><span class="en">one program run, a recipe for every value</span><span class="zh">运行一次程序，每个数值都有构造方法</span></dd>
+          </dl>
+          <p class="en">Readable, rerunnable on other networks, removable.</p>
+          <p class="zh">可读，能在别的网络上重跑，可以卸载。</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="defs reveal">
+      <div class="def">
+        <h4><span class="en">Weight-space programming (WSP)</span><span class="zh">权重空间编程（WSP）</span></h4>
+        <p class="en">A program computes new values for a trained network's existing weights, without optimizing a task loss.</p>
+        <p class="zh">由程序计算训练好的网络中已有权重的新值，不优化任务损失。</p>
+      </div>
+      <div class="def">
+        <h4><span class="en">Model programming</span><span class="zh">模型编程</span></h4>
+        <p class="en">A program may also add computation: new operations, where they attach, and how each parameter is computed. WSP is the special case with no new operations.</p>
+        <p class="zh">程序还可以加入新的计算：新增哪些运算、接在哪里、每个参数怎么算。WSP 是不新增运算的特例。</p>
+      </div>
+      <div class="def">
+        <h4><span class="en">Weight program · model program</span><span class="zh">权重程序 · 模型程序</span></h4>
+        <p class="en">The executable artifact. An LLM writes it; the edited network runs without the LLM.</p>
+        <p class="zh">可执行的产物。由 LLM 编写；改完的网络运行时不需要 LLM。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 01 WEIGHTCODE ============================== -->
+<section class="sec chapter ch-wc" id="weightcode">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-num">01</span>
+      <div>
+        <p class="kicker">WeightCode · <span class="en">weight-space programming</span><span class="zh">权重空间编程</span></p>
+        <h2><span class="en">A rule, eight demonstrations or 128 images become a new capability.</span><span class="zh">一条规则、八次演示或 128 张图片，变成网络的一项新能力。</span></h2>
+        <p class="lead en">A frozen LLM reads a trained network and the task knowledge <i>I</i>, then writes a weight program <i>p</i>. Running <i>p</i> computes the new weights, <span class="math">W′ = p(W, I)</span>. Programs are selected by their effect on both the new and the existing behaviour.</p>
+        <p class="lead zh">冻结的 LLM 读取训练好的网络和任务知识 <i>I</i>，写出权重程序 <i>p</i>。运行 <i>p</i> 就得到新权重 <span class="math">W′ = p(W, I)</span>。程序按它对新能力和原有能力的共同影响来筛选。</p>
+      </div>
+    </header>
+
+    <!-- tabs: three kinds of knowledge -->
+    <div class="tabs reveal" data-tabs>
+      <div class="tab-list" role="tablist">
+        <button type="button" role="tab" class="on" data-tab="scan"><b><span class="en">A rule</span><span class="zh">一条规则</span></b> SCAN</button>
+        <button type="button" role="tab" data-tab="babyai"><b><span class="en">8 demonstrations</span><span class="zh">8 次演示</span></b> BabyAI</button>
+        <button type="button" role="tab" data-tab="imagenet"><b><span class="en">64 + 64 images</span><span class="zh">64 + 64 张图</span></b> ImageNet</button>
+        <span class="tab-ink"></span>
+      </div>
+
+      <div class="tab-panel on" data-panel="scan" role="tabpanel">
+        <div class="tp">
+          <div class="tp-col tp-given">
+            <span class="tp-label"><span class="en">Given</span><span class="zh">给定</span></span>
+            <p class="en">The grammar, 64 old commands and the embedding row of <code>jump</code>. The Transformer had seen <code>jump</code> only on its own.</p>
+            <p class="zh">语法、64 条旧命令和 <code>jump</code> 的嵌入行。这个 Transformer 只单独见过 <code>jump</code>。</p>
+            <div class="io">
+              <div><span class="io-k"><span class="en">before</span><span class="zh">之前</span></span><code>jump twice</code> → <span class="io-bad">✗</span></div>
+              <div><span class="io-k on"><span class="en">after</span><span class="zh">之后</span></span><code>jump twice</code> → <code class="io-out">JUMP JUMP</code> <span class="io-ok">✓</span></div>
+            </div>
+            <p class="tp-small en">The program moves <code>jump</code>'s embedding to the centroid of <code>walk</code>, <code>look</code> and <code>run</code>, and adds an output row for its action. The composition the network already computes now carries the new verb.</p>
+            <p class="tp-small zh">程序把 <code>jump</code> 的嵌入移到 <code>walk</code>、<code>look</code>、<code>run</code> 的中心，并为它的动作加一行输出。网络原本就会的组合计算，现在也能带上这个新动词。</p>
+          </div>
+          <div class="tp-col">
+            <span class="tp-label"><span class="en">Exact match on commands that compose <code>jump</code></span><span class="zh">含 <code>jump</code> 的组合命令，完全匹配率</span></span>
+            <div class="bars">
+              <div class="bar b-base"><span class="bl"><span class="en">Before</span><span class="zh">改之前</span></span><span class="bt"><i style="--v:0"></i></span><span class="bv">0%</span></div>
+              <div class="bar b-hl"><span class="bl"><span class="en">Weight program</span><span class="zh">权重程序</span></span><span class="bt"><i style="--v:99.8"></i></span><span class="bv">99.8%</span></div>
+              <div class="bar b-ref"><span class="bl"><span class="en">Training on grammar-generated data</span><span class="zh">在语法生成的数据上训练</span></span><span class="bt"><i style="--v:99.6"></i></span><span class="bv">99.6%</span></div>
+            </div>
+            <span class="tp-label tp-label2"><span class="en">Weights changed to get there</span><span class="zh">为此改动的权重数</span></span>
+            <div class="wcount">
+              <div class="wc-row"><span class="wc-sq wc-prog" style="--a:257"></span><span><b>257</b> <span class="en">weight program</span><span class="zh">权重程序</span></span></div>
+              <div class="wc-row"><span class="wc-sq wc-train" style="--a:152718"></span><span><b>152,718</b> <span class="en">training</span><span class="zh">训练</span></span></div>
+            </div>
+            <p class="tp-foot en">Squares drawn to scale by area. Old commands unchanged. Held-out test set.</p>
+            <p class="tp-foot zh">方块面积按比例绘制。旧命令不受影响。留出测试集。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="babyai" role="tabpanel">
+        <div class="tp">
+          <div class="tp-col tp-given">
+            <span class="tp-label"><span class="en">Given</span><span class="zh">给定</span></span>
+            <p class="en">Eight demonstrations and 64 old steps. The policy network was trained to go to a named object and had never used the pickup action.</p>
+            <p class="zh">8 次演示和 64 个旧步骤。这个策略网络只学过“走到指定物体”，从未用过“拾取”动作。</p>
+            <div class="grid-demo" aria-hidden="true"><canvas data-anim="babyai"></canvas></div>
+            <div class="io">
+              <div><span class="io-k"><span class="en">before</span><span class="zh">之前</span></span><span class="en">goes to the ball, never picks it up</span><span class="zh">走到球旁边，但不拾取</span> <span class="io-bad">✗</span></div>
+              <div><span class="io-k on"><span class="en">after</span><span class="zh">之后</span></span><span class="en">goes to the ball and picks it up</span><span class="zh">走到球旁边并拾取</span> <span class="io-ok">✓</span></div>
+            </div>
+          </div>
+          <div class="tp-col">
+            <span class="tp-label"><span class="en">Success on the new pickup mission</span><span class="zh">新“拾取”任务的成功率</span></span>
+            <div class="bars">
+              <div class="bar b-base"><span class="bl"><span class="en">Before</span><span class="zh">改之前</span></span><span class="bt"><i style="--v:0"></i></span><span class="bv">0%</span></div>
+              <div class="bar b-hl"><span class="bl"><span class="en">Weight program</span><span class="zh">权重程序</span></span><span class="bt"><i style="--v:98.4"></i></span><span class="bv">98.4%</span></div>
+              <div class="bar b-ref"><span class="bl"><span class="en">Behaviour cloning, same 8 demos</span><span class="zh">行为克隆，同样 8 次演示</span></span><span class="bt"><i style="--v:1.1"></i></span><span class="bv">≤1.1%</span></div>
+            </div>
+            <div class="chips">
+              <div class="chip"><b>21,482</b><span class="en">weights changed</span><span class="zh">个权重被改动</span></div>
+              <div class="chip"><b>+0.4 pt</b><span class="en">on the old mission</span><span class="zh">原任务表现</span></div>
+            </div>
+            <p class="tp-foot en">Held-out test set.</p>
+            <p class="tp-foot zh">留出测试集。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="imagenet" role="tabpanel">
+        <div class="tp">
+          <div class="tp-col tp-given">
+            <span class="tp-label"><span class="en">Given</span><span class="zh">给定</span></span>
+            <p class="en">64 labelled noisy and 64 labelled clean images, for torchvision's ResNet-18, which still classifies all 1,000 ImageNet classes afterwards.</p>
+            <p class="zh">64 张带标签的噪声图和 64 张干净图，对象是 torchvision 的 ResNet-18；改完后它仍在原来的 1,000 个 ImageNet 类别上分类。</p>
+            <div class="noise-demo" aria-hidden="true"><canvas data-anim="noise"></canvas></div>
+            <div class="chips">
+              <div class="chip"><b>21.7% → 39.7%</b><span class="en">top-1 under Gaussian noise</span><span class="zh">高斯噪声下的 top-1</span></div>
+              <div class="chip"><b>−0.25 / −0.40 pt</b><span class="en">clean top-1</span><span class="zh">干净图 top-1</span></div>
+            </div>
+          </div>
+          <div class="tp-col">
+            <span class="tp-label"><span class="en">Net gain under Gaussian noise, points</span><span class="zh">高斯噪声下的净提升（百分点）</span></span>
+            <div class="bars" data-max="20">
+              <div class="bar b-hl"><span class="bl"><span class="en">Weight program 2</span><span class="zh">权重程序 2</span></span><span class="bt"><i style="--v:88.1"></i></span><span class="bv">+17.62</span></div>
+              <div class="bar b-hl b-hl2"><span class="bl"><span class="en">Weight program 1</span><span class="zh">权重程序 1</span></span><span class="bt"><i style="--v:52.35"></i></span><span class="bv">+10.47</span></div>
+              <div class="bar b-ref"><span class="bl"><span class="en">Best of 8 fine-tuning methods</span><span class="zh">8 种微调方法中最好的</span></span><span class="bt"><i style="--v:43.35"></i></span><span class="bv">+8.67</span></div>
+            </div>
+            <p class="tp-small en">Under contrast reduction too: two programs reach <b>+8.84</b> and <b>+14.26</b> pt against <b>+3.38</b> for the best fine-tuning. All four programs keep clean top-1 within 0.47 pt.</p>
+            <p class="tp-small zh">对比度降低时同样成立：两个程序分别达到 <b>+8.84</b> 和 <b>+14.26</b> 个百分点，最好的微调为 <b>+3.38</b>。四个程序的干净图 top-1 变化都在 0.47 个百分点以内。</p>
+            <p class="tp-foot en">Net gain: accuracy change on the new condition plus the change in clean accuracy. Every method got the same images, the same 8 checks and the same retention rule. Held-out test sets.</p>
+            <p class="tp-foot zh">净提升 = 新条件下的准确率变化 + 干净图准确率的变化。所有方法使用同样的图片、同样的 8 次检查和同样的保留规则。留出测试集。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- reuse -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3><span class="en">Programs travel. Weight edits do not.</span><span class="zh">程序可以迁移，权重改动不行。</span></h3>
+        <p class="en">Independently trained networks store the same feature in different units. A program measures each network and writes that network's own edit; a copied weight delta only fits the network it came from.</p>
+        <p class="zh">独立训练的网络会把同一个特征放在不同的单元里。程序先测量每个网络，再写出属于这个网络的改动；直接复制权重差值，只适用于它原来的那个网络。</p>
+        <div class="seg" data-seg="reuse" role="group">
+          <button type="button" class="on" data-mode="rerun"><span class="en">Rerun the program</span><span class="zh">重跑程序</span></button>
+          <button type="button" data-mode="copy"><span class="en">Copy the weight edit</span><span class="zh">复制权重改动</span></button>
+        </div>
+        <div class="kv">
+          <div><b class="c-wc">+28.14 pt</b><span class="en">noise program, rerun</span><span class="zh">噪声程序，重跑</span></div>
+          <div><b class="c-mute">−0.10 pt</b><span class="en">its weight edit, copied</span><span class="zh">它的权重改动，复制</span></div>
+          <div><b class="c-wc">83–110%</b><span class="en">of each program's gain kept, all ten programs, no LLM call</span><span class="zh">十个程序各自保留的增益比例，不调用 LLM</span></div>
+        </div>
+        <p class="foot en">Five independently trained ViT-Lites. Rerun and copy: mean over the five networks, selection split; 83–110%: held-out test.</p>
+        <p class="foot zh">五个独立训练的 ViT-Lite。重跑与复制：五个网络的均值，选择集；83–110%：留出测试集。</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="reuse" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- gate -->
+    <div class="block block-rev reveal">
+      <div class="block-text">
+        <h3><span class="en">The program writes a gate you can open and measure.</span><span class="zh">程序写出的是一个可以打开、可以测量的门控。</span></h3>
+        <p class="en">In a ViT-Lite under Gaussian noise, the program turns two idle MLP units into a ramp gate. It subtracts the measured noise shift only from tokens whose projection on a noise direction lies above the clean range. Causal interventions show this gate produces the gain, and its selectivity protects clean accuracy.</p>
+        <p class="zh">在受高斯噪声影响的 ViT-Lite 里，程序把两个闲置的 MLP 单元改成一个斜坡门控：只有当 token 在噪声方向上的投影超出干净数据的范围时，才减去测得的噪声偏移。因果干预表明，增益正是来自这个门控，而它的选择性保护了干净图的准确率。</p>
+        <div class="kv">
+          <div><b class="c-wc">99.5%</b><span class="en">of noisy patch tokens open the gate</span><span class="zh">的噪声 patch token 打开门控</span></div>
+          <div><b class="c-mute">0.5%</b><span class="en">of clean patch tokens do</span><span class="zh">的干净 patch token 打开门控</span></div>
+          <div><b class="c-wc">5.29 → 0.50</b><span class="en">noisy-minus-clean offset</span><span class="zh">噪声与干净 token 的偏移</span></div>
+        </div>
+        <p class="foot en">Gate curve drawn with illustrative constants; the program measures them on each network. Rates: selection split.</p>
+        <p class="foot zh">门控曲线用示意常数绘制，程序会在每个网络上实测这些常数。比例：选择集。</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="gate" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- stack -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3><span class="en">Programs stack.</span><span class="zh">程序可以叠加。</span></h3>
+        <p class="en">A second LLM session writes a program for the already edited network. Six second programs added <b>+5.23 to +14.50 pt</b> of contrast robustness, while the installed noise robustness moved by only <b>−0.17 to +0.23 pt</b>. None of them writes the units that hold the noise gate.</p>
+        <p class="zh">第二次 LLM 会话为已经改过的网络再写一个程序。六个第二程序增加了 <b>+5.23 到 +14.50 个百分点</b>的对比度鲁棒性，而已装入的噪声鲁棒性只变化了 <b>−0.17 到 +0.23 个百分点</b>。它们都没有改动承载噪声门控的那些单元。</p>
+        <p class="foot en">Held-out test.</p>
+        <p class="foot zh">留出测试集。</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="stack" aria-hidden="true"></canvas></div>
+    </div>
+
+    <div class="links reveal">
+      <a class="btn btn-solid c-wc-bg" href="https://arxiv.org/abs/2611.25476"><span class="en">Paper</span><span class="zh">论文</span> · arXiv</a>
+      <a class="btn btn-outline" href="https://github.com/Gen-Verse/WeightCode"><span class="en">Code</span><span class="zh">代码</span></a>
+      <a class="btn btn-outline" href="https://huggingface.co/datasets/Boom5426/WeightCode"><span class="en">Data</span><span class="zh">数据</span> · Hugging Face</a>
+      <a class="btn btn-outline" href="https://github.com/Gen-Verse/WeightCode#-the-agent-skill"><span class="en">Use it from your coding agent</span><span class="zh">在你的编程智能体里使用</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 MODELCODE ============================== -->
+<section class="sec chapter ch-mc" id="modelcode">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-num">02</span>
+      <div>
+        <p class="kicker">ModelCode · <span class="en">model programming</span><span class="zh">模型编程</span></p>
+        <h2><span class="en">Programs can add computation a network lacks.</span><span class="zh">程序可以给网络加上它原本没有的计算。</span></h2>
+        <p class="lead en">Rewriting weights redirects what a network already computes. It cannot add, for example, a state that updates at every step of a sequence. A model program specifies new operations, where they attach and how every parameter is computed: <span class="math">(G, θ) → (G′, θ′)</span>. An editor LLM writes it; the frozen host model runs it without the editor, and unloading it restores the host.</p>
+        <p class="lead zh">改写权重只能重新引导网络已有的计算，无法凭空加入比如“每一步都更新的状态”。模型程序规定新增哪些运算、接在哪里、每个参数怎么计算：<span class="math">(G, θ) → (G′, θ′)</span>。程序由一个编辑器 LLM 编写；冻结的宿主模型运行它时不需要编辑器，卸载程序即恢复原模型。</p>
+      </div>
+    </header>
+
+    <!-- graph animation -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3><span class="en">Example: tracking state through a sequence.</span><span class="zh">例子：在序列里追踪状态。</span></h3>
+        <p class="en">Eight states and four operations that do not commute: from <b>A</b>, <b>J</b> then <b>K</b> gives <b>G</b>, but <b>K</b> then <b>J</b> gives <b>B</b>. The host sees only the start letter and the operations, so it has to track the state step by step. The editor adds a recurrent scan that reads the host's frozen token embeddings and adds the state back before the output projection.</p>
+        <p class="zh">8 个状态、4 种互不交换的操作：从 <b>A</b> 出发，先 <b>J</b> 后 <b>K</b> 得到 <b>G</b>；先 <b>K</b> 后 <b>J</b> 得到 <b>B</b>。宿主模型只看到起始字母和操作序列，必须一步步追踪状态。编辑器加入一个循环扫描模块：读取宿主冻结的 token 嵌入，在输出投影之前把状态加回去。</p>
+        <div class="seg" data-seg="graph" role="group">
+          <button type="button" class="on" data-mode="on"><span class="en">Program loaded</span><span class="zh">程序已装入</span></button>
+          <button type="button" data-mode="off"><span class="en">Unload program</span><span class="zh">卸载程序</span></button>
+        </div>
+        <p class="foot en">Schematic. The one-hot state cells between steps are illustrative; start and end letters are the paper's example.</p>
+        <p class="foot zh">示意图。中间步骤的状态格为示意，起止字母取自论文中的例子。</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="graph" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- table -->
+    <div class="panel reveal">
+      <div class="panel-head">
+        <h3><span class="en">Only added computation installed the rule.</span><span class="zh">只有新增的计算，才装得进这条规则。</span></h3>
+        <p class="en">Exact contrastive pairs (%), mean over two eight-state rules × four independent starts.</p>
+        <p class="zh">完全答对的对比样本对（%），两条 8 状态规则 × 4 次独立起始的均值。</p>
+      </div>
+      <div class="heat" data-heat>
+        <div class="heat-row heat-h"><span></span><span>Qwen3.5-9B</span><span>Qwen3-14B</span><span>Qwen3.5-27B</span><span>Olmo-3-7B</span></div>
+        <div class="heat-row"><span><span class="en">Bare host</span><span class="zh">原始模型</span></span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.6">0.6</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span><span class="en">Rule in prompt</span><span class="zh">规则写进 prompt</span></span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.4">0.4</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span><span class="en">Examples in prompt</span><span class="zh">示例写进 prompt</span></span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.2">0.2</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span><span class="en">Rule and examples in prompt</span><span class="zh">规则 + 示例写进 prompt</span></span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span><span class="en">LoRA on the teaching examples</span><span class="zh">在教学样例上训练 LoRA</span></span><i style="--v:0.2">0.2</i><i style="--v:0.8">0.8</i><i style="--v:1.4">1.4</i><i style="--v:0.2">0.2</i></div>
+        <div class="heat-row"><span><span class="en">Editor rewrites output rows (weights only)</span><span class="zh">编辑器只改输出行（只改权重）</span></span><i style="--v:0.7">0.7</i><i style="--v:0.3">0.3</i><i style="--v:0.4">0.4</i><i style="--v:0.3">0.3</i></div>
+        <div class="heat-row heat-hl"><span><span class="en">Editor module, first program</span><span class="zh">编辑器模块，第一版程序</span></span><i style="--v:62.5">62.5</i><i style="--v:0">0.0</i><i style="--v:62.6">62.6</i><i style="--v:87.5">87.5</i></div>
+        <div class="heat-row heat-hl heat-top"><span><span class="en">Editor module, revised</span><span class="zh">编辑器模块，修订后</span></span><i style="--v:100">100</i><i style="--v:75">75.0</i><i style="--v:100">100</i><i style="--v:100">100</i></div>
+        <div class="heat-row heat-ctl"><span><span class="en">Revised module, parameters shuffled</span><span class="zh">修订后模块，参数打乱</span></span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.6">0.6</i><i style="--v:0">0.0</i></div>
+      </div>
+      <p class="foot en">Shuffling the module's parameters within each tensor returns every host to its bare score: the written values carry the rule. On 14B, six of eight starts solved every pair and two stayed at the bare score.</p>
+      <p class="foot zh">在每个张量内打乱模块参数，所有宿主都回到原始分数：规则就承载在写入的数值里。在 14B 上，8 次起始中有 6 次全部答对，2 次停留在原始分数。</p>
+    </div>
+
+    <!-- repair -->
+    <div class="panel reveal">
+      <div class="panel-head">
+        <h3><span class="en">Repairing an agent without breaking what worked.</span><span class="zh">修好智能体，同时不弄坏原本做对的。</span></h3>
+        <p class="en">A Qwen3.5-9B retail agent succeeded on 209 of 345 test dialogues. A module the editor wrote from its failures repaired 64 and broke none. Fitting the same module's parameters with AdamW repaired more, 89, but broke 11; LoRA broke 135.</p>
+        <p class="zh">一个 Qwen3.5-9B 零售客服智能体在 345 段测试对话中成功 209 段。编辑器根据失败案例写出的模块修好了 64 段，一段都没弄坏。用 AdamW 拟合同一个模块的参数能修好更多（89 段），但弄坏了 11 段；LoRA 弄坏了 135 段。</p>
+      </div>
+      <div class="dv" data-dv>
+        <div class="dv-axis"><span class="dv-l"><span class="en">← working dialogues broken</span><span class="zh">← 弄坏的原本成功对话</span></span><span class="dv-r"><span class="en">failures repaired →</span><span class="zh">修好的失败对话 →</span></span></div>
+        <div class="dv-row dv-prog"><span class="dv-name"><span class="en">Editor module 1 <small>designated in advance</small></span><span class="zh">编辑器模块 1 <small>预先指定</small></span></span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:64"></i><b>64</b></span></div>
+        <div class="dv-row dv-prog"><span class="dv-name"><span class="en">Editor module 2</span><span class="zh">编辑器模块 2</span></span><span class="dv-neg"><i style="--v:6"></i><b>6</b></span><span class="dv-pos"><i style="--v:95"></i><b>95</b></span></div>
+        <div class="dv-row dv-sand"><span class="dv-name"><span class="en">Editor output-row edit</span><span class="zh">编辑器改输出行</span></span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:56"></i><b>56</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name"><span class="en">Strong prompt</span><span class="zh">强 prompt</span></span><span class="dv-neg"><i style="--v:1"></i><b>1</b></span><span class="dv-pos"><i style="--v:20"></i><b>20</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name"><span class="en">AdamW fit of module 1</span><span class="zh">AdamW 拟合模块 1</span></span><span class="dv-neg"><i style="--v:11"></i><b>11</b></span><span class="dv-pos"><i style="--v:89"></i><b>89</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name"><span class="en">AdamW fit of module 2</span><span class="zh">AdamW 拟合模块 2</span></span><span class="dv-neg"><i style="--v:56"></i><b>56</b></span><span class="dv-pos"><i style="--v:88"></i><b>88</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">LoRA</span><span class="dv-neg"><i style="--v:135"></i><b>135</b></span><span class="dv-pos"><i style="--v:23"></i><b>23</b></span></div>
+      </div>
+      <p class="foot en">Counts among 345 held-out retail dialogues, relative to the unedited agent. Both sides share one scale. The repair was confirmed on Qwen3-14B with new dialogue panels.</p>
+      <p class="foot zh">345 段留出零售对话中的计数，相对未修改的智能体。左右两侧使用同一刻度。修复效果在 Qwen3-14B 和新的对话面板上得到确认。</p>
+    </div>
+
+    <!-- reprogram -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3><span class="en">The program is readable: swap one matrix, run a new rule.</span><span class="zh">程序是可读的：换一个矩阵，就执行一条新规则。</span></h3>
+        <p class="en">In one program the editor stored the rule as an 8 × 32 matrix <i>T</i>: each column is an (operation, current state) pair, each row a next state, <span class="math">s′ = T · vec(o ⊗ s)</span>. Decoding <i>T</i> recovered all 32 transitions. Keeping the graph and replacing only <i>T</i> by hand, the program solved every pair of four new rules, with no search. A fitted edit has no such component.</p>
+        <p class="zh">在其中一个程序里，编辑器把规则存成一个 8 × 32 的矩阵 <i>T</i>：每一列是一个（操作，当前状态）组合，每一行是下一个状态，<span class="math">s′ = T · vec(o ⊗ s)</span>。解码 <i>T</i> 就读出了全部 32 条转移。保留计算图、只手动替换 <i>T</i>，程序在四条新规则上全部答对，无需任何搜索。拟合得到的改动里没有这样的部件。</p>
+        <div class="seg seg-wrap" data-seg="tmat" role="group">
+          <button type="button" class="on" data-mode="0"><span class="en">Learned rule</span><span class="zh">学到的规则</span></button>
+          <button type="button" data-mode="1"><span class="en">New rule 1</span><span class="zh">新规则 1</span></button>
+          <button type="button" data-mode="2"><span class="en">New rule 2</span><span class="zh">新规则 2</span></button>
+          <button type="button" data-mode="3"><span class="en">New rule 3</span><span class="zh">新规则 3</span></button>
+          <button type="button" data-mode="4"><span class="en">New rule 4</span><span class="zh">新规则 4</span></button>
+        </div>
+        <p class="foot en">Transition tables drawn here are illustrative.</p>
+        <p class="foot zh">图中转移表为示意。</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="tmat" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- integrate -->
+    <div class="panel panel-split reveal">
+      <div class="panel-head">
+        <h3><span class="en">Added computation has to know when to step aside.</span><span class="zh">新增的计算，要知道什么时候退场。</span></h3>
+        <p class="en">Hold an installed gate open after the answer and the host keeps emitting letters: correct pairs fall from 109 to 0 of 256. A generative model can end its response only if the written computation stops acting after the answer.</p>
+        <p class="zh">答案输出之后，如果让装入的门控一直开着，宿主会不停地输出字母：256 对中答对的从 109 对降到 0 对。写入的计算必须在答案之后停止作用，生成式模型才能结束回答。</p>
+      </div>
+      <div class="emit" data-emit aria-hidden="true">
+        <div class="emit-row"><span class="emit-k"><span class="en">gate closes after the answer</span><span class="zh">答案后门控关闭</span></span><span class="emit-out" data-emit-mode="ok"></span></div>
+        <div class="emit-row"><span class="emit-k"><span class="en">gate held open</span><span class="zh">门控一直打开</span></span><span class="emit-out" data-emit-mode="open"></span></div>
+      </div>
+    </div>
+
+    <div class="links reveal">
+      <span class="btn btn-solid c-mc-bg is-soon" aria-disabled="true"><span class="en">Paper · arXiv link coming soon</span><span class="zh">论文 · arXiv 链接即将公布</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 BIOCODE ============================== -->
+<section class="sec chapter ch-bio" id="biocode">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-num">03</span>
+      <div>
+        <p class="kicker">BioCode · <span class="en">preview</span><span class="zh">预告</span></p>
+        <h2><span class="en">The same idea carries over to a scientific foundation model.</span><span class="zh">同样的思路，延伸到科学基础模型。</span></h2>
+        <p class="lead en">We asked an LLM to program a pathology foundation model, a 631M-parameter ViT, so that it finds dividing cells (mitoses) in a tumour type its mitosis detector was never trained on. The program takes no gradient steps and solves no fitting problem; it constructs its write from measured statistics of the model and labelled training images of the new tumour type.</p>
+        <p class="lead zh">我们让 LLM 给一个病理图像基础模型（6.31 亿参数的 ViT）写程序，使它能在一种新的肿瘤类型上找出正在分裂的细胞（有丝分裂），而它的有丝分裂检测头从未在这种肿瘤上训练过。程序不做梯度更新，也不求解任何拟合问题；它根据对模型的测量统计和新肿瘤类型的带标签训练图片，直接构造要写入的改动。</p>
+      </div>
+    </header>
+
+    <div class="bio reveal">
+      <div class="bio-vis">
+        <canvas data-anim="bio" aria-hidden="true"></canvas>
+        <p class="foot en">Illustration: a tissue tile with dividing cells circled; the program writes inside block 23 of the model's 32.</p>
+        <p class="foot zh">示意：一块组织图像，圈出的是正在分裂的细胞；程序写入模型 32 个块中的第 23 块。</p>
+      </div>
+      <div class="bio-data">
+        <div class="bio-big">
+          <span class="bio-k">AUROC</span>
+          <span class="bio-n"><span class="count" data-to="0.70" data-dec="2">0</span><i>→</i><span class="count c-bio" data-to="0.84" data-dec="2">0</span></span>
+          <span class="bio-d">+0.147 <small>[+0.091, +0.197]</small></span>
+        </div>
+        <p class="bio-sub en">Held-out test of 12 images (1,710 patches), read once after the program was frozen.</p>
+        <p class="bio-sub zh">留出测试集共 12 张图像（1,710 个 patch），程序冻结后只读取一次。</p>
+
+        <div class="ci" data-ci data-min="-0.05" data-max="0.22">
+          <div class="ci-head"><span><span class="en">Change in AUROC, 95% interval</span><span class="zh">AUROC 变化（95% 区间）</span></span><span class="ci-zero-l">0</span></div>
+          <div class="ci-row"><span class="ci-n"><span class="en">LLM session 1</span><span class="zh">LLM 会话 1</span></span><span class="ci-t"><i data-lo="0.043" data-hi="0.095" data-m="0.069"></i></span><b>+0.069</b></div>
+          <div class="ci-row"><span class="ci-n"><span class="en">LLM session 2</span><span class="zh">LLM 会话 2</span></span><span class="ci-t"><i data-lo="0.056" data-hi="0.101" data-m="0.080"></i></span><b>+0.080</b></div>
+          <div class="ci-row ci-main"><span class="ci-n"><span class="en">LLM session 3 <small>program of record</small></span><span class="zh">LLM 会话 3 <small>记录在案的程序</small></span></span><span class="ci-t"><i data-lo="0.091" data-hi="0.197" data-m="0.147"></i></span><b>+0.147</b></div>
+          <div class="ci-row ci-ref"><span class="ci-n"><span class="en">vs. a logistic probe fitted on the same images</span><span class="zh">对比：在同样图片上拟合的逻辑回归探针</span></span><span class="ci-t"><i data-lo="-0.006" data-hi="0.050" data-m="0.020"></i></span><b>+0.020 <small><span class="en">on par</span><span class="zh">持平</span></small></b></div>
+          <div class="ci-row ci-ref"><span class="ci-n"><span class="en">a tumour type it already handled, gate off</span><span class="zh">原本就能处理的肿瘤类型，不加门控</span></span><span class="ci-t"><i data-lo="-0.024" data-hi="0.041" data-m="0.018"></i></span><b>+0.018 <small><span class="en">no measurable damage</span><span class="zh">无可测损伤</span></small></b></div>
+        </div>
+        <p class="foot en">Model: Virchow2 (ViT-H/14) with a mitosis head trained on other tumour types; new type: lymphoma (MIDOG++). Three independent LLM sessions, all above zero. Intervals: bootstrap over test images.</p>
+        <p class="foot zh">模型：Virchow2（ViT-H/14），有丝分裂检测头在其他肿瘤类型上训练；新类型：淋巴瘤（MIDOG++）。三次独立 LLM 会话的结果全部大于零。区间：对测试图像做 bootstrap。</p>
+      </div>
+    </div>
+
+    <div class="next reveal">
+      <span class="next-dot"></span>
+      <p class="en"><b>In progress.</b> BioCode extends to protein language models and single-cell models.</p>
+      <p class="zh"><b>进行中。</b>BioCode 正在扩展到蛋白质语言模型和单细胞模型。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== NEXT ============================== -->
+<section class="band band-dark band-next" id="next">
+  <div class="wrap">
+    <p class="kicker reveal"><span class="en">Where this goes</span><span class="zh">下一步</span></p>
+    <h2 class="reveal"><span class="en">From installing capabilities to the principles of programming them.</span><span class="zh">从装入能力，走向编程的原理。</span></h2>
+    <div class="road reveal">
+      <div class="road-step done"><b><span class="en">Install</span><span class="zh">装入</span></b><span class="en">a rule, demos or images become a capability</span><span class="zh">规则、演示或图片变成能力</span></div>
+      <div class="road-step done"><b><span class="en">Reuse</span><span class="zh">复用</span></b><span class="en">one program, new networks, no LLM</span><span class="zh">一个程序，新网络，不用 LLM</span></div>
+      <div class="road-step done"><b><span class="en">Stack</span><span class="zh">叠加</span></b><span class="en">a second capability keeps the first</span><span class="zh">第二项能力不破坏第一项</span></div>
+      <div class="road-step done"><b><span class="en">Reprogram</span><span class="zh">重编程</span></b><span class="en">swap one matrix, run a new rule</span><span class="zh">换一个矩阵，执行新规则</span></div>
+      <div class="road-step"><b><span class="en">Principles</span><span class="zh">原理</span></b><span class="en">what can be programmed, and where</span><span class="zh">什么能被编程，写在哪里</span></div>
+    </div>
+    <p class="lead lead-dark reveal en">What can be programmed directly, and when does a readout suffice? Where should a capability be written? How do we keep an edit from interfering with what already works, and when do edits compose? These are the questions we are working on next.</p>
+    <p class="lead lead-dark reveal zh">哪些能力可以直接编程，什么时候只改读出就够了？一项能力应该写在网络的什么位置？怎样让改动不干扰已有能力，什么时候多个改动可以组合？这些是我们接下来要回答的问题。</p>
+  </div>
+</section>
+
+<!-- ============================== PAPERS ============================== -->
+<section class="sec" id="papers">
+  <div class="wrap">
+    <p class="kicker reveal"><span class="en">Papers and code</span><span class="zh">论文与代码</span></p>
+    <h2 class="reveal"><span class="en">Read the work.</span><span class="zh">阅读原文。</span></h2>
+    <div class="papers">
+      <article class="paper p-wc reveal">
+        <span class="paper-tag">01 · WeightCode</span>
+        <h3>WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming</h3>
+        <p class="authors">Bo Li<sup>1,2,*</sup>, Taoyong Cui<sup>3,*,†</sup>, Bob Zhang<sup>1,‡</sup>, Mengran Li<sup>4</sup>, Chengyang Zhang<sup>5</sup>, Yang Zhang<sup>2</sup>, Pheng Ann Heng<sup>3</sup>, Wanli Ouyang<sup>3</sup>, Pengfei Li<sup>6</sup>, Luxia Zhang<sup>7</sup>, Zhenfei Yin<sup>8,‡</sup>, Yingcheng Wu<sup>9,‡</sup>, Ling Yang<sup>7,‡</sup></p>
+        <p class="affils"><sup>1</sup>University of Macau · <sup>2</sup>National University of Singapore · <sup>3</sup>The Chinese University of Hong Kong · <sup>4</sup>Sun Yat-sen University · <sup>5</sup>Sichuan University · <sup>6</sup>Beijing Medical University · <sup>7</sup>Peking University · <sup>8</sup>University of Oxford · <sup>9</sup>Stanford University<br><sup>*</sup><span class="en">Equal contribution</span><span class="zh">共同第一作者</span> · <sup>†</sup><span class="en">Project lead</span><span class="zh">项目负责人</span> · <sup>‡</sup><span class="en">Corresponding authors</span><span class="zh">通讯作者</span></p>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2611.25476">arXiv 2611.25476</a>
+          <a href="https://github.com/Gen-Verse/WeightCode">GitHub</a>
+          <a href="https://huggingface.co/datasets/Boom5426/WeightCode">Hugging Face</a>
+        </div>
+      </article>
+      <article class="paper p-mc reveal">
+        <span class="paper-tag">02 · ModelCode</span>
+        <h3>ModelCode: Installing New Computation into Pretrained Language Models via Model Programming</h3>
+        <p class="authors muted"><span class="en">Authors and arXiv link coming soon.</span><span class="zh">作者与 arXiv 链接即将公布。</span></p>
+        <div class="paper-links"><span class="soon">arXiv · <span class="en">soon</span><span class="zh">即将公布</span></span></div>
+      </article>
+      <article class="paper p-bio reveal">
+        <span class="paper-tag">03 · BioCode</span>
+        <h3><span class="en">Model programming for biological foundation models</span><span class="zh">面向生物基础模型的模型编程</span></h3>
+        <p class="authors muted"><span class="en">Work in progress: pathology, protein and single-cell models.</span><span class="zh">进行中：病理、蛋白质与单细胞模型。</span></p>
+        <div class="paper-links"><span class="soon"><span class="en">in progress</span><span class="zh">进行中</span></span></div>
+      </article>
+    </div>
+
+    <div class="cite reveal">
+      <div class="cite-head">
+        <h4><span class="en">Cite WeightCode</span><span class="zh">引用 WeightCode</span></h4>
+        <button type="button" class="copy" data-copy="#bibtex"><span class="en">Copy</span><span class="zh">复制</span></button>
+      </div>
+<pre id="bibtex">@misc{li2026weightcode,
+  title         = {WeightCode: Installing New Capabilities into Neural Networks
+                   via Weight-Space Programming},
+  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and
+                   Chengyang Zhang and Yang Zhang and Pheng Ann Heng and
+                   Wanli Ouyang and Pengfei Li and Luxia Zhang and
+                   Zhenfei Yin and Yingcheng Wu and Ling Yang},
+  year          = {2026},
+  eprint        = {2611.25476},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.25476}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+        <rect x="2" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg1"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg2"/><rect x="16.5" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg3"/>
+        <rect x="2" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+      </svg>
+      <div>
+        <b>Weight Intelligence</b>
+        <span class="en">Capabilities as programs, not gradient steps.</span><span class="zh">能力是程序，而不是梯度步。</span>
+      </div>
+    </div>
+    <nav class="footer-links">
+      <a href="https://arxiv.org/abs/2611.25476">arXiv</a>
+      <a href="https://github.com/Gen-Verse/WeightCode">WeightCode code</a>
+      <a href="https://huggingface.co/datasets/Boom5426/WeightCode">Hugging Face</a>
+      <a href="https://github.com/Boom5426/Weight-Intelligence">GitHub</a>
+      <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span> ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=1" defer></script>
+<script src="assets/js/anim.js?v=1" defer></script>
+</body>
+</html>

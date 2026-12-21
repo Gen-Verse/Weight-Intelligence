@@ -111,68 +111,313 @@
   function anim(name) { return $('canvas[data-anim="' + name + '"]'); }
 
   /* =====================================================================
-     HERO: background weight field. Faint cells, rows that light up as if
-     written, and a soft highlight under the pointer.
+     HERO: background. A still field of cells, denser in two corners; the
+     pointer lights the one cell under it, and now and then a neighbour.
      ===================================================================== */
   (function () {
     var cv = document.getElementById('heroField');
     if (!cv) return;
-    var host = cv.parentElement, mx = -1e4, my = -1e4;
-    host.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    host.addEventListener('pointerleave', function () { mx = my = -1e4; });
-    var CS = 11, GAP = 7, STEP = CS + GAP, base = null, cols = 0, rows = 0, r = rng(11);
-    var waves = [], next = 0.3;
-    var cols3 = [C.wcL, C.mcL, C.bioL];
+    var host = cv.parentElement;
+    var P = 22, S = 16, RAD = 3.5;
+    var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    var HUES = [C.wcL, C.mcL, C.bioL];
+    var layer = null, lw = 0, lh = 0, ox = 0, oy = 4, dirty = true, blips = [], lastKey = '', free = {};
+    function keepOut() {
+      // content boxes, in canvas coordinates, that the cells stay clear of
+      var r0 = cv.getBoundingClientRect(), out = [];
+      ['.hero-copy', '.hero-visual'].forEach(function (sel) {
+        var e = host.querySelector(sel); if (!e) return;
+        var r = e.getBoundingClientRect();
+        out.push([r.left - r0.left - 12, r.top - r0.top - 12, r.right - r0.left + 12, r.bottom - r0.top + 12]);
+      });
+      // stacked layout: keep the gap between text and picture clear as well
+      if (out.length === 2 && out[1][1] >= out[0][3] - 24) out.push([Math.min(out[0][0], out[1][0]), out[0][1], Math.max(out[0][2], out[1][2]), out[1][3]]);
+      out.push([-1e4, -1e4, 1e4, 74]);   // under the navigation bar
+      return out;
+    }
+    function hsh(i, j) { var v = Math.sin(i * 127.1 + j * 311.7 + 41.3) * 43758.5453; return v - Math.floor(v); }
+    function vnoise(x, y) {
+      var i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
+      var u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+      var a = hsh(i, j), b = hsh(i + 1, j), c = hsh(i, j + 1), d = hsh(i + 1, j + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    }
+    function build(w, h) {
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      layer = document.createElement('canvas');
+      layer.width = Math.round(w * dpr); layer.height = Math.round(h * dpr);
+      var c = layer.getContext('2d'); c.scale(dpr, dpr);
+      ox = (((w - S) / 2) % P + P) % P;
+      free = {};
+      var box = keepOut();
+      var cols = Math.ceil(w / P) + 1, rows = Math.ceil(h / P) + 1;
+      for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+        var x = ox + i * P, y = oy + j * P;
+        if (x + S > w || y + S > h) continue;
+        var hit = false;
+        for (var q = 0; q < box.length && !hit; q++) hit = x + S > box[q][0] && x < box[q][2] && y + S > box[q][1] && y < box[q][3];
+        if (hit) continue;
+        free[i + ',' + j] = 1;
+        // two pools of colour, top right and bottom left, broken up by noise and an ordered dither
+        var ax = (w - x) / (w * 0.38), ay = y / (h * 0.5);
+        var bx = x / (w * 0.26), by = (h - y) / (h * 0.42);
+        var I = Math.max(Math.exp(-(ax * ax + ay * ay)), 0.85 * Math.exp(-(bx * bx + by * by)));
+        I *= 0.6 + 0.4 * vnoise(x / 120, y / 120);
+        var th = BAYER[(j & 3) * 4 + (i & 3)] / 16 + (hsh(i, j) - 0.5) * 0.12;
+        var col, a;
+        if (I > th * 0.9 + 0.12) {
+          var tint = hsh(i + 7.1, j + 3.3);
+          col = tint < 0.05 ? C.mcL : tint < 0.075 ? C.bioL : [112, 132, 226];
+          a = I > 0.8 ? 0.2 : I > 0.6 ? 0.14 : I > 0.4 ? 0.09 : 0.055;
+        } else { col = [255, 255, 255]; a = 0.018; }
+        c.fillStyle = rgb(col, a); rrect(c, x, y, S, S, RAD); c.fill();
+      }
+    }
+    function blip(i, j, dur, peak) {
+      if (!free[i + ',' + j]) return;
+      blips.push({ x: ox + i * P, y: oy + j * P, t0: performance.now() / 1000, dur: dur, peak: peak, col: HUES[(Math.random() * 3) | 0] });
+      if (blips.length > 40) blips.shift();
+    }
+    var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (fine) host.addEventListener('pointermove', function (e) {
+      if (REDUCED || e.pointerType === 'touch') return;
+      var r = cv.getBoundingClientRect(), i = Math.floor((e.clientX - r.left - ox) / P), j = Math.floor((e.clientY - r.top - oy) / P), key = i + ',' + j;
+      if (key === lastKey) return;
+      lastKey = key;
+      blip(i, j, 1.1, 0.62);
+      if (Math.random() < 0.35) { var d = [[1, 0], [-1, 0], [0, 1], [0, -1]][(Math.random() * 4) | 0]; blip(i + d[0], j + d[1], 0.9, 0.3); }
+      kick();
+    }, { passive: true });
     add(cv, {
-      still: 2.2,
-      draw: function (t) {
-        var g = fit(cv), ctx = g.ctx, w = g.w, h = g.h;
-        var c = Math.ceil(w / STEP) + 1, rw = Math.ceil(h / STEP) + 1;
-        if (!base || c !== cols || rw !== rows) {
-          cols = c; rows = rw; base = new Float32Array(cols * rows);
-          for (var i = 0; i < base.length; i++) base[i] = r();
-          waves = []; next = t + 0.2;
-          if (REDUCED) for (var k = 0; k < 9; k++) waves.push({ row: (r() * rows) | 0, c0: (cols * (0.45 + r() * 0.35)) | 0, len: 8 + (r() * 12 | 0), t0: -0.6 - r(), hue: k % 3 });
+      onLang: function () { layer = null; dirty = true; },
+      draw: function () {
+        var w = cv.clientWidth, h = cv.clientHeight;
+        if (w !== lw || h !== lh) { lw = w; lh = h; layer = null; dirty = true; }
+        if (!dirty && !blips.length) return;
+        var g = fit(cv), ctx = g.ctx;
+        if (!layer) build(w, h);
+        ctx.drawImage(layer, 0, 0, w, h);
+        var now = performance.now() / 1000;
+        for (var k = blips.length - 1; k >= 0; k--) {
+          var b = blips[k], p = (now - b.t0) / b.dur;
+          if (p >= 1) { blips.splice(k, 1); continue; }
+          var a = p < 0.18 ? b.peak * p / 0.18 : b.peak * Math.pow(1 - (p - 0.18) / 0.82, 1.6);
+          ctx.fillStyle = rgb(b.col, a); rrect(ctx, b.x, b.y, S, S, RAD); ctx.fill();
         }
-        if (t > next) {
-          next = t + 0.55 + r() * 1.0;
-          waves.push({ row: (r() * rows) | 0, c0: (cols * (0.25 + r() * 0.55)) | 0, len: 6 + (r() * 16 | 0), t0: t, hue: r() < 0.55 ? 0 : (r() < 0.5 ? 1 : 2) });
-        }
-        for (var q = waves.length - 1; q >= 0; q--) if (t - waves[q].t0 > 4.5 && !REDUCED) waves.splice(q, 1);
-        var R2 = 26000;
-        for (var y = 0; y < rows; y++) {
-          var py = y * STEP;
-          for (var x = 0; x < cols; x++) {
-            var px = x * STEP, fx = clamp(px / w);
-            var a = (0.022 + 0.05 * base[y * cols + x]) * (0.3 + 0.7 * fx) * (0.55 + 0.45 * clamp(1 - Math.abs(py / h - 0.5) * 1.4));
-            var dx = px - mx, dy = py - my, d2 = dx * dx + dy * dy;
-            if (d2 < R2) a += (1 - d2 / R2) * 0.32;
-            ctx.fillStyle = 'rgba(165,182,236,' + a.toFixed(3) + ')';
-            ctx.fillRect(px, py, CS, CS);
-          }
-        }
-        for (var n = 0; n < waves.length; n++) {
-          var wv = waves[n], age = REDUCED ? 0.6 : t - wv.t0, col = cols3[wv.hue];
-          for (var k2 = 0; k2 < wv.len; k2++) {
-            var tk = age - k2 * 0.05;
-            if (tk < 0) continue;
-            var al = tk < 0.25 ? tk / 0.25 : Math.max(0, 1 - (tk - 0.25) / 3.2);
-            var X = (wv.c0 + k2) * STEP, Y = wv.row * STEP;
-            if (X > w) break;
-            ctx.fillStyle = rgb(col, 0.5 * al * (0.3 + 0.7 * clamp(X / w)));
-            ctx.fillRect(X, Y, CS, CS);
-          }
-        }
+        dirty = blips.length > 0;
       }
     });
   })();
 
   /* =====================================================================
-     HERO: the program is typed, and each assignment writes the matrices.
+     HERO: three acts. Task knowledge goes into an LLM, the LLM writes a
+     program, the program writes the network, the LLM leaves and the new
+     capability shows on a test. Drawn in a 460 x 420 frame, then scaled.
+     ===================================================================== */
+  (function () {
+    var cv = document.getElementById('heroAct');
+    if (!cv) return;
+    var btns = Array.prototype.slice.call(document.querySelectorAll('#heroStage [data-act]'));
+    var VW = 460, ACT = 7.6, act = 0, t0 = 0, A = null;
+    var RED = [240, 130, 118], WHITE = [255, 255, 255];
+    var NR = 10, NC = 14, NX = 52, NY = 112, CP = 18, CS = 14;
+    var BASE = makeMat(NR, NC, 61, 0.45);
+    var WV = []; for (var q = 0; q < NC; q++) WV.push(0.45 + 0.55 * Math.abs(Math.sin(q * 0.83 + 0.4)));
+    function rowY(r) { return NY + r * 16 + 7 * Math.floor(r / 2); }
+    var NET_R = NX + (NC - 1) * CP + CS, NET_B = rowY(NR - 1) + CS;
+    var ACTS = [
+      { col: C.wcL, rows: [0, NR - 1],
+        label: ['task knowledge', '任务知识'], know: [['rule:  x twice \u2192 x x'], ['规则：x twice \u2192 x x']], mono: true,
+        net: ['trained Transformer', '训练好的 Transformer'],
+        r1: ['weights written', '改写的权重'], v1: 257,
+        in1: 'jump twice', bad: '\u2717', good: 'JUMP JUMP \u2713',
+        line2: ['walk twice \u2192 WALK WALK \u2713   unchanged', 'walk twice \u2192 WALK WALK \u2713   不变'],
+        stat: ['exact match 0% \u2192 99.8%', '完全匹配 0% \u2192 99.8%'] },
+      { col: C.mcL, module: true,
+        label: ['task knowledge', '任务知识'], know: [['rule: 8 states \u00d7 4 operations'], ['规则：8 个状态 \u00d7 4 种操作']],
+        net: ['frozen host LLM', '冻结的宿主 LLM'],
+        in1: 'A J K', bad: '\u2717', good: 'G \u2713',
+        line2: ['prompting, LoRA, weight rewrites: \u2264 1.4%', 'prompt、LoRA、改权重：\u2264 1.4%'],
+        stat: ['3 of 4 LLMs: 100%', '4 个 LLM 中 3 个：100%'] },
+      { col: C.bioL, rows: [3], thumb: true,
+        label: ['task knowledge', '任务知识'], know: [['labelled images of', 'a new tumour type'], ['新肿瘤类型的', '标注图像']],
+        net: ['pathology ViT, 32 blocks', '病理 ViT，32 个块'],
+        r1: ['block written', '写入的块'], v1: '23 / 32',
+        in1: 'mitosis AUROC', auroc: true,
+        line2: ['tumour type it already handled: no measurable damage', '原有肿瘤类型：无可测损伤'] }
+    ];
+    function setAct(k, now) {
+      act = k; t0 = now;
+      btns.forEach(function (b, i) { b.classList.toggle('on', i === k); if (i !== k) b.style.removeProperty('--p'); });
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { setAct(i, A ? A.t : 0); if (A) A.drawn = false; kick(); });
+    });
+    function txt(ctx, s, x, y, px, w, col, al, align, mono) { text(ctx, s, x, y, font(px, w, mono), rgb(col, al), align); }
+    function thumb(ctx, x, y, s) {
+      ctx.save(); rrect(ctx, x, y, s, s, 5); ctx.clip();
+      ctx.fillStyle = '#EBC3D8'; ctx.fillRect(x, y, s, s);
+      var r = rng(5);
+      for (var i = 0; i < 9; i++) { ctx.fillStyle = 'rgba(96,62,150,.8)'; ctx.beginPath(); ctx.ellipse(x + r() * s, y + r() * s, 2.4 + r() * 1.6, 1.8 + r(), r() * 3, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = 'rgba(40,22,84,.95)'; for (i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(x + s * 0.62 + (i - 2.5) * 1.6, y + s * 0.4 + Math.sin(i) * 1.5, 1.3, 0, TAU); ctx.fill(); }
+      ctx.restore();
+      ctx.strokeStyle = rgb(C.bioL, 0.9); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x + s * 0.62, y + s * 0.4, 6.5, 0, TAU); ctx.stroke();
+    }
+
+    A = add(cv, {
+      still: 6,
+      onLang: function () {},
+      draw: function (T) {
+        var lt;
+        if (REDUCED) lt = 6;
+        else {
+          lt = T - t0;
+          if (lt >= ACT) { setAct((act + 1) % ACTS.length, t0 + ACT * Math.floor(lt / ACT)); lt = T - t0; }
+          if (btns[act]) btns[act].style.setProperty('--p', clamp(lt / ACT).toFixed(3));
+        }
+        var D = ACTS[act], AC = D.col;
+        var g = fit(cv), ctx = g.ctx, s = g.w / VW;
+        ctx.scale(s, s);
+
+        var fa = REDUCED ? 1 : Math.min(clamp(lt / 0.4), clamp((ACT - lt) / 0.45));
+        var kA = clamp((lt - 0.1) / 0.4), flow = (lt - 0.6) / 0.9, travel = clamp((lt - 1.5) / 0.8);
+        var wr = clamp((lt - 2.3) / 0.9), dm = clamp((lt - 3.3) / 0.5), tp = clamp((lt - 3.9) / 0.9), af = clamp((lt - 4.8) / 0.35);
+        var busy = lt > 0.6 && lt < 3.3;
+
+        // ---- frames that stay between acts
+        ctx.fillStyle = 'rgba(255,255,255,.035)'; ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1;
+        rrect(ctx, 16, 16, 226, 64, 12); ctx.fill(); ctx.stroke();
+        rrect(ctx, 16, 318, 428, 86, 12); ctx.fill(); ctx.stroke();
+        // LLM box
+        var llmA = 1 - 0.62 * dm * fa;
+        ctx.globalAlpha = llmA;
+        ctx.fillStyle = 'rgba(255,255,255,.05)'; rrect(ctx, 290, 16, 154, 64, 12); ctx.fill();
+        ctx.strokeStyle = busy ? rgb(AC, 0.5 + 0.3 * Math.sin(T * 6)) : 'rgba(255,255,255,.12)'; ctx.lineWidth = busy ? 1.6 : 1; ctx.stroke();
+        txt(ctx, 'LLM', 367, 46, 17, 750, WHITE, 0.95, 'center');
+        var sub = dm > 0.5 ? L('not needed at run time', '运行时不需要') : busy ? L('writes program p', '编写程序 p') : L('frozen', '冻结');
+        txt(ctx, sub, 367, 66, 11.5, 550, busy ? AC : WHITE, busy ? 0.9 : 0.5, 'center');
+        ctx.globalAlpha = 1;
+        // arrow card -> LLM
+        arrow(ctx, 250, 48, 282, 48, 'rgba(255,255,255,.22)', 1.2, 6);
+
+        // ---- network base
+        txt(ctx, L(D.net[0], D.net[1]), NX, 102, 11.5, 600, WHITE, 0.45 * fa + 0.1);
+        txt(ctx, L('out', '输出'), NX - 8, rowY(0) + 11, 10.5, 600, WHITE, 0.3, 'right');
+        txt(ctx, L('in', '输入'), NX - 8, rowY(NR - 1) + 11, 10.5, 600, WHITE, 0.3, 'right');
+        var pulseY = lerp(rowY(NR - 1) + 7, rowY(0) + 7, tp), pulseOn = tp > 0 && tp < 1;
+        for (var r = 0; r < NR; r++) for (var c = 0; c < NC; c++) {
+          var x = NX + c * CP, y = rowY(r), v = BASE[r][c];
+          var al = 0.05 + 0.17 * Math.abs(v), pk = pulseOn ? Math.max(0, 1 - Math.abs(y + 7 - pulseY) / 18) * fa : 0;
+          ctx.fillStyle = pk > 0 ? rgb(mix(WHITE, AC, 0.6), al + 0.5 * pk) : 'rgba(255,255,255,' + al.toFixed(3) + ')';
+          rrect(ctx, x, y, CS, CS, 3); ctx.fill();
+        }
+
+        ctx.globalAlpha = fa;
+        // ---- task knowledge card
+        ctx.globalAlpha = fa * kA;
+        var kx = 30;
+        if (D.thumb) { thumb(ctx, 28, 30, 36); kx = 76; }
+        txt(ctx, L(D.label[0], D.label[1]), kx, D.know[0].length > 1 ? 36 : 38, 11, 650, WHITE, 0.42);
+        var lines = L(D.know[0], D.know[1]);
+        if (lines.length > 1) { txt(ctx, lines[0], kx, 55, 13, 600, WHITE, 0.92); txt(ctx, lines[1], kx, 71, 13, 600, WHITE, 0.92); }
+        else txt(ctx, lines[0], kx, 63, 14, 600, WHITE, 0.92, 'left', !!D.mono && WI.lang() === 'en');
+        ctx.globalAlpha = fa;
+        // knowledge flowing into the LLM
+        if (flow > 0 && flow < 1.6) for (var k = 0; k < 3; k++) {
+          var fp = flow - k * 0.3;
+          if (fp < 0 || fp > 1) continue;
+          ctx.fillStyle = rgb(AC, 0.9 * Math.sin(fp * Math.PI)); ctx.beginPath(); ctx.arc(lerp(246, 286, fp), 48, 3, 0, TAU); ctx.fill();
+        }
+
+        // ---- program chip from the LLM to its target
+        var tx, ty;
+        if (D.module) { tx = 383; ty = 196; } else { tx = (NX + NET_R) / 2; ty = rowY(D.rows[0]) + 7; }
+        if (travel > 0 && wr < 1) {
+          var e = easeIO(travel), sx0 = 367, sy0 = 84, cx = sx0, cy = ty;
+          var px = (1 - e) * (1 - e) * sx0 + 2 * (1 - e) * e * cx + e * e * tx, py = (1 - e) * (1 - e) * sy0 + 2 * (1 - e) * e * cy + e * e * ty;
+          ctx.globalAlpha = fa * (1 - wr);
+          ctx.shadowColor = rgb(AC, 0.8); ctx.shadowBlur = 14;
+          ctx.fillStyle = 'rgba(10,15,30,.96)'; rrect(ctx, px - 20, py - 13, 40, 26, 8); ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = rgb(AC); ctx.lineWidth = 1.5; ctx.stroke();
+          txt(ctx, 'p', px, py + 5, 15, 700, AC, 1, 'center', true);
+          ctx.globalAlpha = fa;
+        }
+
+        // ---- the write
+        if (D.rows) {
+          D.rows.forEach(function (rw) {
+            for (var c2 = 0; c2 < NC; c2++) {
+              if (wr <= c2 / NC) continue;
+              var fl = clamp(1 - (wr - c2 / NC) * 4) * 0.7;
+              var col = mix(mix([30, 40, 80], AC, WV[c2]), WHITE, fl);
+              ctx.fillStyle = rgb(col, 0.95); rrect(ctx, NX + c2 * CP, rowY(rw), CS, CS, 3); ctx.fill();
+            }
+            if (wr >= 1) { ctx.strokeStyle = rgb(AC, 0.55); ctx.lineWidth = 1; rrect(ctx, NX - 3, rowY(rw) - 3, NET_R - NX + 6, CS + 6, 5); ctx.stroke(); }
+          });
+          // readout
+          txt(ctx, L(D.r1[0], D.r1[1]), 330, 140, 11.5, 600, WHITE, 0.5);
+          var v1 = typeof D.v1 === 'number' ? Math.round(D.v1 * ease(wr)).toLocaleString('en-US') : (wr > 0.5 ? D.v1 : '\u2013');
+          txt(ctx, v1, 330, 174, 30, 750, AC, 1);
+          txt(ctx, L('gradient steps', '梯度更新'), 330, 212, 11.5, 600, WHITE, 0.5);
+          txt(ctx, '0', 330, 246, 30, 750, WHITE, 0.95);
+          if (D.thumb && wr > 0) {
+            ctx.strokeStyle = rgb(AC, 0.6 * wr); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+            ctx.beginPath(); ctx.moveTo(NET_R + 6, rowY(D.rows[0]) + 7); ctx.lineTo(324, rowY(D.rows[0]) + 7); ctx.stroke(); ctx.setLineDash([]);
+          }
+        } else {
+          // ModelCode: a module slides in beside the frozen host and is wired to it
+          var m = ease(wr), mw = 106, mh = 120, mx = 391 + (1 - m) * 50, my = 112, ml = mx - mw / 2;
+          var yIn = rowY(NR - 1) + 7, yOut = rowY(0) + 7;
+          ctx.globalAlpha = fa * m;
+          ctx.strokeStyle = rgb(AC, 0.75); ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(NET_R + 4, yIn); ctx.bezierCurveTo(NET_R + 26, yIn, ml - 22, my + mh - 24, ml, my + mh - 24); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(ml, my + 24); ctx.bezierCurveTo(ml - 22, my + 24, NET_R + 26, yOut, NET_R + 4, yOut); ctx.stroke();
+          ctx.fillStyle = 'rgba(122,81,149,.28)'; rrect(ctx, ml, my, mw, mh, 12); ctx.fill();
+          ctx.strokeStyle = rgb(AC); ctx.lineWidth = 1.6; ctx.stroke();
+          txt(ctx, L('new module', '新模块'), mx, my + 26, 13, 700, AC, 1, 'center');
+          txt(ctx, 's\u2032 = T \u00b7 vec(o \u2297 s)', mx, my + 50, 11, 500, WHITE, 0.75, 'center');
+          var stIdx = tp > 0 ? [0, 3, 6][Math.min(2, Math.floor(tp * 3))] : (af > 0 ? 6 : -1);
+          for (var k2 = 0; k2 < 8; k2++) {
+            ctx.fillStyle = k2 === stIdx ? rgb(AC) : 'rgba(195,155,230,.18)';
+            rrect(ctx, mx - 45 + k2 * 11.5, my + 66, 9, 9, 2.5); ctx.fill();
+          }
+          txt(ctx, L('state', '状态'), mx, my + 100, 10.5, 600, AC, 0.7, 'center');
+          ctx.globalAlpha = fa;
+          txt(ctx, L('host weights unchanged', '宿主权重不变'), mx, my + mh + 28, 11, 600, WHITE, 0.5 * m, 'center');
+          txt(ctx, L('0 gradient steps', '0 次梯度更新'), mx, my + mh + 45, 11, 600, WHITE, 0.5 * m, 'center');
+        }
+
+        // ---- test
+        var after = af > 0;
+        var lx = 32, ly = 352;
+        if (D.auroc) {
+          txt(ctx, L('mitosis AUROC', '有丝分裂 AUROC'), lx, ly, 14.5, 650, WHITE, 0.85);
+          var val = after ? lerp(0.70, 0.84, ease(af)) : 0.70;
+          txt(ctx, val.toFixed(2), lx + 150, ly, 17, 750, after ? AC : WHITE, after ? 1 : 0.85, 'left', true);
+          if (after) txt(ctx, L('was 0.70', '原为 0.70'), lx + 204, ly, 12, 600, WHITE, 0.45 * af);
+        } else {
+          ctx.font = font(15, 600, true);
+          var w1 = ctx.measureText(D.in1).width;
+          txt(ctx, D.in1, lx, ly, 15, 600, WHITE, 0.85, 'left', true);
+          txt(ctx, '\u2192', lx + w1 + 10, ly, 15, 600, WHITE, 0.5, 'left', true);
+          var rx = lx + w1 + 34;
+          if (!after) txt(ctx, D.bad, rx, ly, 16, 700, RED, 1, 'left', true);
+          else { ctx.globalAlpha = fa * af; txt(ctx, D.good, rx, ly, 15, 700, AC, 1, 'left', true); ctx.globalAlpha = fa; }
+          if (D.stat) txt(ctx, L(D.stat[0], D.stat[1]), 430, ly, 12.5, 650, AC, after ? af : 0, 'right');
+        }
+        txt(ctx, L(D.line2[0], D.line2[1]), lx, ly + 34, 12, 500, WHITE, 0.45);
+        ctx.globalAlpha = 1;
+      }
+    });
+  })();
+
+  /* =====================================================================
+     WEIGHTCODE: the program is typed, and each assignment writes the matrices.
      Code lines are quoted from WeightCode Fig. 3; comments paraphrase it.
      ===================================================================== */
   (function () {
-    var pre = document.getElementById('heroCode'), cv = document.getElementById('heroMat'), st = document.getElementById('heroStatus');
+    var pre = document.getElementById('progCode'), cv = document.getElementById('progMat'), st = document.getElementById('progStatus');
     if (!pre || !cv || !st) return;
     var LINES = [
       { s: 'def update(student, experience):', q: 1 },
@@ -236,7 +481,7 @@
       if (m !== lastMsg) { lastMsg = m; st.querySelector('.txt').textContent = m; st.classList.toggle('done', k === 'done'); }
     }
 
-    add(document.getElementById('heroIde') || cv, {
+    add(document.getElementById('progIde') || cv, {
       still: END + 0.5,
       onLang: function () { lastMsg = ''; },
       draw: function (T) {

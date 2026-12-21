@@ -177,7 +177,7 @@ h1 em {
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
 
 .hero-visual { position: relative; }
-.ide {
+.stage, .ide {
   position: relative; border-radius: 18px; overflow: hidden;
   background: linear-gradient(180deg, rgba(20, 28, 54, .92), rgba(12, 17, 34, .95));
   border: 1px solid rgba(255, 255, 255, .09);
@@ -217,6 +217,21 @@ h1 em {
 .ide-status .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--wc-l); box-shadow: 0 0 0 0 rgba(134, 166, 244, .6); animation: pulse 1.8s infinite; }
 .ide-status.done .pulse { background: var(--bio-l); }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(134, 166, 244, .55); } 100% { box-shadow: 0 0 0 10px rgba(134, 166, 244, 0); } }
+.stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 460 / 420; }
+.acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, .07); }
+.acts button {
+  position: relative; text-align: left; padding: 12px 16px 14px; border: 0; background: transparent; cursor: pointer;
+  font: 500 12.5px/1.3 var(--sans); color: rgba(255, 255, 255, .45); transition: color .2s, background .2s;
+}
+.acts button + button { border-left: 1px solid rgba(255, 255, 255, .07); }
+.acts button b { display: block; margin-bottom: 3px; font: 650 14.5px/1.2 var(--display); color: rgba(255, 255, 255, .72); transition: color .2s; }
+.acts button:hover b { color: #fff; }
+.acts button.on { background: rgba(255, 255, 255, .035); color: rgba(255, 255, 255, .7); }
+.acts button.on b { color: var(--c); }
+.acts button i { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--c); transform-origin: left; transform: scaleX(0); }
+.acts button.on i { transform: scaleX(var(--p, 0)); }
+.block-code { min-width: 0; }
+.block-code .ide-code { font-size: 12px; }
 .hero-note { margin: 14px 4px 0; font-size: 12.5px; line-height: 1.55; color: rgba(255, 255, 255, .42); }
 .hero-scroll {
   position: absolute; left: 50%; bottom: 26px; z-index: 3; width: 26px; height: 42px; margin-left: -13px;
@@ -284,6 +299,9 @@ h1 em {
 .way-hl h3 { color: var(--wc); }
 
 .defs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 40px; border-radius: 16px; overflow: hidden; background: var(--line); border: 1px solid var(--line); }
+.prior { margin: 30px 0 0; max-width: 880px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+.prior a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.prior a:hover { text-decoration-color: currentColor; }
 .def { background: var(--paper); padding: 22px 24px; }
 .def h4 { color: var(--text); margin-bottom: 6px; }
 .def p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.6; }
@@ -579,6 +597,8 @@ h1 em {
   .kv { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .acts button { padding: 10px 10px 12px; font-size: 11.5px; }
+  .acts button b { font-size: 13px; }
   body { font-size: 16px; }
   .wrap { padding: 0 20px; }
   .hero-inner.wrap { padding-top: 96px; padding-bottom: 72px; }

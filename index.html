@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1020">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=1">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <script>
   (function () {
     try {
@@ -73,8 +73,8 @@
         <span class="en">Neural network capabilities can be <em>written</em>, not only trained.</span>
         <span class="zh">神经网络的能力，<br>可以<em>写</em>进去，<br>而不只是训练出来。</span>
       </h1>
-      <p class="lede en">Today a trained model is changed in two ways: prompt it, or train it. We add a third. A language model writes an executable program that changes the network's weights, and when needed its computation, directly. No gradient steps. The edited network runs on its own; the program can be read, rerun on other networks and stacked.</p>
-      <p class="lede zh">今天要改变一个训练好的模型，只有两种办法：写 prompt，或者再训练。我们提出第三种：让语言模型写一段可执行程序，直接改写网络的权重，必要时连计算结构一起改，全程不做一次梯度更新。改完的网络独立运行；程序本身可读，能在别的网络上重跑，也能层层叠加。</p>
+      <p class="lede en">Once a model is trained, teaching it one more thing usually means training it again: collect data, run gradient steps, and risk breaking what already worked. Here a language model reads the network and what it should learn, then writes a program that puts the new capability straight into the network. No gradient steps, and what it already does is largely kept. The program stays, and reruns on other networks.</p>
+      <p class="lede zh">模型训练好之后，想再教它一件新事，通常只能再训一遍：攒数据、跑梯度，还可能把原来会的弄坏。我们换一种做法：让语言模型读懂这个网络和要学的东西，写一段程序，直接把新能力写进网络。全程不做梯度更新，原有能力基本不受影响；程序会留下来，换一个网络还能再跑。</p>
       <div class="cta">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2611.25476"><span class="en">WeightCode paper</span><span class="zh">WeightCode 论文</span><b>arXiv</b></a>
         <a class="btn btn-line" href="https://github.com/Boom5426/Weight-Intelligence">
@@ -86,21 +86,17 @@
     </div>
 
     <div class="hero-visual">
-      <div class="ide" id="heroIde">
-        <div class="ide-bar">
-          <i></i><i></i><i></i>
-          <span class="ide-file">weight_program.py</span>
-          <span class="ide-tag"><span class="en">written by an LLM</span><span class="zh">由 LLM 编写</span></span>
+      <div class="stage" id="heroStage">
+        <canvas id="heroAct" role="img" aria-label="Animation: a language model reads task knowledge and writes a program; the program writes a new capability into a trained network, with no gradient steps."></canvas>
+        <div class="acts" role="group" aria-label="Examples">
+          <button type="button" class="on" data-act="0" style="--c: var(--wc-l)"><b>WeightCode</b><span class="en">writes weights</span><span class="zh">写权重</span><i></i></button>
+          <button type="button" data-act="1" style="--c: var(--mc-l)"><b>ModelCode</b><span class="en">adds computation</span><span class="zh">加计算</span><i></i></button>
+          <button type="button" data-act="2" style="--c: var(--bio-l)"><b>BioCode</b><span class="en">scientific models</span><span class="zh">科学模型</span><i></i></button>
         </div>
-        <pre class="ide-code" id="heroCode" aria-label="Weight program excerpt"></pre>
-        <div class="ide-mat">
-          <canvas id="heroMat" aria-hidden="true"></canvas>
-        </div>
-        <div class="ide-status" id="heroStatus"><span class="pulse"></span><span class="txt"></span></div>
       </div>
       <p class="hero-note">
-        <span class="en">Excerpt of a weight program an LLM wrote to make a Vision Transformer robust to Gaussian noise (WeightCode, Fig. 3). Bright lines are quoted; grey lines summarise the rest. Matrices are schematic.</span>
-        <span class="zh">一段由 LLM 写出的权重程序节选：它让一个 Vision Transformer 对高斯噪声变得鲁棒（WeightCode 图 3）。亮色行为原文引用，灰色行为概括；矩阵为示意。</span>
+        <span class="en">Schematic. Numbers: SCAN (WeightCode paper), a state-tracking rule on four LLMs (ModelCode paper), mitosis detection in a new tumour type (BioCode, work in progress).</span>
+        <span class="zh">示意图。数字出处：SCAN（WeightCode 论文）、四个 LLM 上的状态追踪规则（ModelCode 论文）、新肿瘤类型中的有丝分裂检测（BioCode，进行中）。</span>
       </p>
     </div>
   </div>
@@ -125,14 +121,14 @@
       <a class="stat stat-mc reveal" href="#modelcode">
         <span class="stat-tag">02 · ModelCode <em><span class="en">writes computation</span><span class="zh">写计算</span></em></span>
         <span class="stat-num"><span class="count" data-to="100" data-dec="0">0</span>% <i>vs</i> ≤<span class="count" data-to="1.4" data-dec="1">0</span>%</span>
-        <span class="stat-txt en">A written module makes 3 of 4 LLMs track state through a sequence perfectly. Prompting, LoRA and weight rewrites stay at or below 1.4%.</span>
-        <span class="stat-txt zh">写入的模块让 4 个 LLM 中的 3 个完全学会了序列中的状态追踪；prompt、LoRA 和改权重都不超过 1.4%。</span>
+        <span class="stat-txt en">A written module makes 3 of 4 LLMs solve every test pair of a state-tracking task. Prompting, LoRA and weight rewrites stay at or below 1.4%.</span>
+        <span class="stat-txt zh">写入的模块让 4 个 LLM 中的 3 个答对了状态追踪任务的全部测试对；prompt、LoRA 和改权重都不超过 1.4%。</span>
       </a>
       <a class="stat stat-bio reveal" href="#biocode">
         <span class="stat-tag">03 · BioCode <em><span class="en">writes into scientific models</span><span class="zh">写进科学模型</span></em></span>
         <span class="stat-num"><span class="count" data-to="0.70" data-dec="2">0</span> <i>→</i> <span class="count" data-to="0.84" data-dec="2">0</span> <small>AUROC</small></span>
-        <span class="stat-txt en">A pathology foundation model learns to find dividing cells in a tumour type its detector was never trained on. No gradient steps.</span>
-        <span class="stat-txt zh">一个病理图像基础模型，学会在其检测头从未训练过的肿瘤类型上找出正在分裂的细胞，不做一次梯度更新。</span>
+        <span class="stat-txt en">A pathology foundation model gets better at finding dividing cells in a tumour type its detector was never trained on. No gradient steps.</span>
+        <span class="stat-txt zh">一个病理图像基础模型，在其检测头从未训练过的肿瘤类型上，找出正在分裂的细胞的能力明显提升，不做一次梯度更新。</span>
       </a>
     </div>
   </div>
@@ -142,9 +138,9 @@
 <section class="sec" id="idea">
   <div class="wrap">
     <p class="kicker reveal"><span class="en">The idea</span><span class="zh">思路</span></p>
-    <h2 class="reveal"><span class="en">A third way to change a trained model.</span><span class="zh">改变训练好的模型，第三种方式。</span></h2>
-    <p class="lead reveal en">Prompting changes what a model reads. Training changes its parameters by optimizing a loss. Both are indirect: a prompt can describe a computation and a loss can reward it, but neither specifies the computation the network actually runs. A program does.</p>
-    <p class="lead reveal zh">Prompt 改变模型读到的输入，训练通过优化损失改变参数。两者都是间接的：prompt 可以描述一种计算，损失可以奖励一种计算，但都不能直接规定网络实际执行什么计算。程序可以。</p>
+    <h2 class="reveal"><span class="en">Three ways to change a trained model, side by side.</span><span class="zh">改变训练好的模型：三种做法对照。</span></h2>
+    <p class="lead reveal en">Prompting changes what a model reads. Training changes its parameters by optimizing a loss. In both, the computation the network ends up running stays implicit: a prompt can describe it and a loss can reward it. A program writes it down.</p>
+    <p class="lead reveal zh">Prompt 改变模型读到的输入，训练通过优化损失改变参数。这两种做法里，网络最终执行什么计算都没有被明确写出：prompt 可以描述它，损失可以奖励它。程序则把它直接写下来。</p>
 
     <div class="ways">
       <figure class="way reveal">
@@ -174,7 +170,7 @@
       <figure class="way way-hl reveal">
         <div class="way-stage"><canvas data-anim="way-program" aria-hidden="true"></canvas></div>
         <figcaption>
-          <h3><span class="en">Programming</span><span class="zh">编程</span> <small><span class="en">ours</span><span class="zh">我们的方法</span></small></h3>
+          <h3><span class="en">Programming</span><span class="zh">编程</span> <small>WeightCode · ModelCode</small></h3>
           <dl>
             <dt><span class="en">changes</span><span class="zh">改变</span></dt><dd><span class="en">chosen weights, or new computation</span><span class="zh">选定的权重，或新的计算</span></dd>
             <dt><span class="en">how</span><span class="zh">方式</span></dt><dd><span class="en">one program run, a recipe for every value</span><span class="zh">运行一次程序，每个数值都有构造方法</span></dd>
@@ -202,6 +198,8 @@
         <p class="zh">可执行的产物。由 LLM 编写；改完的网络运行时不需要 LLM。</p>
       </div>
     </div>
+    <p class="prior reveal en">Changing weights without ordinary training is not new: model editing, task arithmetic and hypernetworks all do it, and in concurrent work <a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al.</a> show that frontier LLMs can read and write the weights of small networks, which they call weight-space programming. What our work adds is to keep the program that builds an edit: the same program recomputes an edit that fits another network, and later programs extend the edited one.</p>
+    <p class="prior reveal zh">不经常规训练、直接改权重，本身并不新鲜：模型编辑、任务算术、超网络都在这么做；同期工作中，<a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi 等人</a>展示了前沿 LLM 能读写小网络的权重，并称之为权重空间编程。我们的工作补上的是：把构造改动的程序保留下来。同一个程序能为另一个网络重新算出合适的改动，后续程序也能在已改过的网络上继续写。</p>
   </div>
 </section>
 
@@ -315,10 +313,35 @@
       </div>
     </div>
 
+    <!-- the program itself -->
+    <div class="block block-rev reveal">
+      <div class="block-text">
+        <h3><span class="en">What a weight program looks like.</span><span class="zh">一段权重程序长什么样。</span></h3>
+        <p class="en">An excerpt of a program an LLM wrote to make a Vision Transformer robust to Gaussian noise. It measures the network, finds two units the network barely uses on clean images, writes a noise detector into one of them, sets its threshold and writes the correction. Running it once gives the new weights; the language model is not needed after that.</p>
+        <p class="zh">这是 LLM 写出的一段程序节选，目标是让一个 Vision Transformer 对高斯噪声变得鲁棒。它先测量网络，找出在干净图上几乎不用的两个单元，把噪声检测器写进其中一个，设好阈值，再写入校正项。运行一次就得到新权重，之后不再需要语言模型。</p>
+        <p class="foot en">WeightCode, Fig. 3. Bright lines are quoted; grey lines summarise the rest. Matrices are schematic.</p>
+        <p class="foot zh">WeightCode 图 3。亮色行为原文引用，灰色行为概括；矩阵为示意。</p>
+      </div>
+      <div class="block-code">
+        <div class="ide" id="progIde">
+          <div class="ide-bar">
+            <i></i><i></i><i></i>
+            <span class="ide-file">weight_program.py</span>
+            <span class="ide-tag"><span class="en">written by an LLM</span><span class="zh">由 LLM 编写</span></span>
+          </div>
+          <pre class="ide-code" id="progCode" aria-label="Weight program excerpt"></pre>
+          <div class="ide-mat">
+            <canvas id="progMat" aria-hidden="true"></canvas>
+          </div>
+          <div class="ide-status" id="progStatus"><span class="pulse"></span><span class="txt"></span></div>
+        </div>
+      </div>
+    </div>
+
     <!-- reuse -->
     <div class="block reveal">
       <div class="block-text">
-        <h3><span class="en">Programs travel. Weight edits do not.</span><span class="zh">程序可以迁移，权重改动不行。</span></h3>
+        <h3><span class="en">Programs travel. Copied weight edits do not.</span><span class="zh">程序可以迁移，直接复制的权重改动不行。</span></h3>
         <p class="en">Independently trained networks store the same feature in different units. A program measures each network and writes that network's own edit; a copied weight delta only fits the network it came from.</p>
         <p class="zh">独立训练的网络会把同一个特征放在不同的单元里。程序先测量每个网络，再写出属于这个网络的改动；直接复制权重差值，只适用于它原来的那个网络。</p>
         <div class="seg" data-seg="reuse" role="group">
@@ -492,7 +515,7 @@
       <span class="ch-num">03</span>
       <div>
         <p class="kicker">BioCode · <span class="en">preview</span><span class="zh">预告</span></p>
-        <h2><span class="en">The same idea carries over to a scientific foundation model.</span><span class="zh">同样的思路，延伸到科学基础模型。</span></h2>
+        <h2><span class="en">A first result on a scientific foundation model.</span><span class="zh">在科学基础模型上的第一个结果。</span></h2>
         <p class="lead en">We asked an LLM to program a pathology foundation model, a 631M-parameter ViT, so that it finds dividing cells (mitoses) in a tumour type its mitosis detector was never trained on. The program takes no gradient steps and solves no fitting problem; it constructs its write from measured statistics of the model and labelled training images of the new tumour type.</p>
         <p class="lead zh">我们让 LLM 给一个病理图像基础模型（6.31 亿参数的 ViT）写程序，使它能在一种新的肿瘤类型上找出正在分裂的细胞（有丝分裂），而它的有丝分裂检测头从未在这种肿瘤上训练过。程序不做梯度更新，也不求解任何拟合问题；它根据对模型的测量统计和新肿瘤类型的带标签训练图片，直接构造要写入的改动。</p>
       </div>
@@ -528,8 +551,8 @@
 
     <div class="next reveal">
       <span class="next-dot"></span>
-      <p class="en"><b>In progress.</b> BioCode extends to protein language models and single-cell models.</p>
-      <p class="zh"><b>进行中。</b>BioCode 正在扩展到蛋白质语言模型和单细胞模型。</p>
+      <p class="en"><b>In progress.</b> We are trying the same approach on protein language models and single-cell models.</p>
+      <p class="zh"><b>进行中。</b>我们正在蛋白质语言模型和单细胞模型上尝试同样的方法。</p>
     </div>
   </div>
 </section>
@@ -629,7 +652,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=1" defer></script>
-<script src="assets/js/anim.js?v=1" defer></script>
+<script src="assets/js/site.js?v=3" defer></script>
+<script src="assets/js/anim.js?v=6" defer></script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the WeightCode paper below."
+title: "Weight Intelligence"
+type: software
+url: "https://boom5426.github.io/Weight-Intelligence/"
+repository-code: "https://github.com/Boom5426/Weight-Intelligence"
+authors: &authors
+  - given-names: Bo
+    family-names: Li
+  - given-names: Taoyong
+    family-names: Cui
+  - given-names: Bob
+    family-names: Zhang
+  - given-names: Mengran
+    family-names: Li
+  - given-names: Chengyang
+    family-names: Zhang
+  - given-names: Yang
+    family-names: Zhang
+  - given-names: Pheng Ann
+    family-names: Heng
+  - given-names: Wanli
+    family-names: Ouyang
+  - given-names: Pengfei
+    family-names: Li
+  - given-names: Luxia
+    family-names: Zhang
+  - given-names: Zhenfei
+    family-names: Yin
+  - given-names: Yingcheng
+    family-names: Wu
+  - given-names: Ling
+    family-names: Yang
+keywords:
+  - weight-space programming
+  - large language models
+  - neural networks
+  - model editing
+preferred-citation:
+  type: article
+  title: "WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming"
+  authors: *authors
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.25476"
+  doi: "10.48550/arXiv.2611.25476"
+  url: "https://arxiv.org/abs/2611.25476"

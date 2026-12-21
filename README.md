@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="assets/img/favicon.svg" width="76" alt="Weight Intelligence logo">
-
-# Weight Intelligence
+# <img src="assets/img/favicon.svg" width="42" align="absmiddle" alt="Weight Intelligence logo"> Weight Intelligence
 
 **Neural network capabilities can be *written*, not only trained.**<br>
 **神经网络的能力，可以写进去，而不只是训练出来。**

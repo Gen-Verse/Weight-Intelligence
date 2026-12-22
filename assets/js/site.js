@@ -1,4 +1,4 @@
-/* Weight Intelligence: page behaviour (language, nav, reveal, counters, tabs, charts). No dependencies. */
+/* Weight Intelligence: page behaviour (nav, reveal, counters, tabs, charts). No dependencies. */
 (function () {
   'use strict';
 
@@ -10,28 +10,9 @@
 
   var WI = window.WI = {
     REDUCED: REDUCED,
-    STILL: STILL,
-    lang: function () { return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
+    STILL: STILL
   };
   if (STILL) root.classList.add('still');
-
-  /* ---------- language ---------- */
-  var TITLES = {
-    en: 'Weight Intelligence: capabilities written into neural networks',
-    zh: 'Weight Intelligence：把能力写进神经网络'
-  };
-  function setLang(l, save) {
-    root.setAttribute('data-lang', l);
-    root.lang = l === 'zh' ? 'zh-CN' : 'en';
-    $$('[data-lang-btn]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang-btn') === l); });
-    if (save) { try { localStorage.setItem('wi-lang', l); } catch (e) { /* private mode */ } }
-    document.title = TITLES[l];
-    placeInk();
-    document.dispatchEvent(new CustomEvent('wi:lang', { detail: l }));
-  }
-  $$('[data-lang-btn]').forEach(function (b) {
-    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang-btn'), true); });
-  });
 
   /* ---------- nav: solid after hero, progress, active section ---------- */
   var nav = $('#nav'), hero = $('.hero'), bar = $('.nav-progress i');
@@ -164,7 +145,7 @@
       var done = function () {
         var old = b.innerHTML;
         b.classList.add('ok');
-        b.textContent = WI.lang() === 'zh' ? '已复制' : 'Copied';
+        b.textContent = 'Copied';
         setTimeout(function () { b.classList.remove('ok'); b.innerHTML = old; }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -179,6 +160,6 @@
     s.removeAllRanges();
   }
 
-  setLang(WI.lang(), false);
+  placeInk();
   onScroll();
 })();

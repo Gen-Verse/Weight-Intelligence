@@ -3,9 +3,8 @@
 (function () {
   'use strict';
 
-  var WI = window.WI || { REDUCED: false, lang: function () { return 'en'; } };
+  var WI = window.WI || { REDUCED: false };
   var REDUCED = !!WI.REDUCED;
-  var L = function (en, zh) { return WI.lang() === 'zh' ? zh : en; };
 
   /* ---------- math and colour ---------- */
   var TAU = Math.PI * 2;
@@ -27,7 +26,7 @@
     text: hex('#13161F'), muted: hex('#5A6170'), faint: hex('#8A909C'), line: hex('#E3E5EA'),
     cellLo: hex('#ECEEF2'), cellHi: hex('#B3B9C5'), white: [255, 255, 255]
   };
-  var SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+  var SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   var MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
   function font(px, w, mono) { return (w || 500) + ' ' + px + 'px ' + (mono ? MONO : SANS); }
 
@@ -101,7 +100,6 @@
   }
   function redrawAll() { anims.forEach(function (a) { a.drawn = false; }); kick(); }
   window.addEventListener('resize', redrawAll);
-  document.addEventListener('wi:lang', function () { anims.forEach(function (a) { if (a.onLang) a.onLang(); }); redrawAll(); });
   var byName = {};
   document.addEventListener('wi:seg', function (e) {
     var a = byName[e.detail.name];
@@ -189,7 +187,6 @@
       kick();
     }, { passive: true });
     add(cv, {
-      onLang: function () { layer = null; dirty = true; },
       draw: function () {
         var w = cv.clientWidth, h = cv.clientHeight;
         if (w !== lw || h !== lh) { lw = w; lh = h; layer = null; dirty = true; }
@@ -227,24 +224,24 @@
     var NET_R = NX + (NC - 1) * CP + CS, NET_B = rowY(NR - 1) + CS;
     var ACTS = [
       { col: C.wcL, rows: [0, NR - 1],
-        label: ['task knowledge', '任务知识'], know: [['rule:  x twice \u2192 x x'], ['规则：x twice \u2192 x x']], mono: true,
-        net: ['trained Transformer', '训练好的 Transformer'],
-        r1: ['weights written', '改写的权重'], v1: 257,
+        label: 'task knowledge', know: ['rule:  x twice \u2192 x x'], mono: true,
+        net: 'trained Transformer',
+        r1: 'weights written', v1: 257,
         in1: 'jump twice', bad: '\u2717', good: 'JUMP JUMP \u2713',
-        line2: ['walk twice \u2192 WALK WALK \u2713   unchanged', 'walk twice \u2192 WALK WALK \u2713   不变'],
-        stat: ['exact match 0% \u2192 99.8%', '完全匹配 0% \u2192 99.8%'] },
+        line2: 'walk twice \u2192 WALK WALK \u2713   unchanged',
+        stat: 'exact match 0% \u2192 99.8%' },
       { col: C.mcL, module: true,
-        label: ['task knowledge', '任务知识'], know: [['rule: 8 states \u00d7 4 operations'], ['规则：8 个状态 \u00d7 4 种操作']],
-        net: ['frozen host LLM', '冻结的宿主 LLM'],
+        label: 'task knowledge', know: ['rule: 8 states \u00d7 4 operations'],
+        net: 'frozen host LLM',
         in1: 'A J K', bad: '\u2717', good: 'G \u2713',
-        line2: ['prompting, LoRA, weight rewrites: \u2264 1.4%', 'prompt、LoRA、改权重：\u2264 1.4%'],
-        stat: ['3 of 4 LLMs: 100%', '4 个 LLM 中 3 个：100%'] },
+        line2: 'prompting, LoRA, weight rewrites: \u2264 1.4%',
+        stat: '3 of 4 LLMs: 100%' },
       { col: C.bioL, rows: [3], thumb: true,
-        label: ['task knowledge', '任务知识'], know: [['labelled images of', 'a new tumour type'], ['新肿瘤类型的', '标注图像']],
-        net: ['pathology ViT, 32 blocks', '病理 ViT，32 个块'],
-        r1: ['block written', '写入的块'], v1: '23 / 32',
+        label: 'task knowledge', know: ['labelled images of', 'a new tumour type'],
+        net: 'pathology ViT, 32 blocks',
+        r1: 'block written', v1: '23 / 32',
         in1: 'mitosis AUROC', auroc: true,
-        line2: ['tumour type it already handled: no measurable damage', '原有肿瘤类型：无可测损伤'] }
+        line2: 'tumour type it already handled: no measurable damage' }
     ];
     function setAct(k, now) {
       act = k; t0 = now;
@@ -266,7 +263,6 @@
 
     A = add(cv, {
       still: 6,
-      onLang: function () {},
       draw: function (T) {
         var lt;
         if (REDUCED) lt = 6;
@@ -294,16 +290,16 @@
         ctx.fillStyle = 'rgba(255,255,255,.05)'; rrect(ctx, 290, 16, 154, 64, 12); ctx.fill();
         ctx.strokeStyle = busy ? rgb(AC, 0.5 + 0.3 * Math.sin(T * 6)) : 'rgba(255,255,255,.12)'; ctx.lineWidth = busy ? 1.6 : 1; ctx.stroke();
         txt(ctx, 'LLM', 367, 46, 17, 750, WHITE, 0.95, 'center');
-        var sub = lt > 3.3 ? L('not needed at run time', '运行时不需要') : busy ? L('writes program p', '编写程序 p') : L('frozen', '冻结');
+        var sub = lt > 3.3 ? 'not needed at run time' : busy ? 'writes program p' : 'frozen';
         txt(ctx, sub, 367, 66, 11.5, 550, busy ? AC : WHITE, busy ? 0.9 : 0.5, 'center');
         ctx.globalAlpha = 1;
         // arrow card -> LLM
         arrow(ctx, 250, 48, 282, 48, 'rgba(255,255,255,.22)', 1.2, 6);
 
         // ---- network base
-        txt(ctx, L(D.net[0], D.net[1]), NX, 102, 11.5, 600, WHITE, 0.45 * fa + 0.1);
-        txt(ctx, L('out', '输出'), NX - 8, rowY(0) + 11, 10.5, 600, WHITE, 0.3, 'right');
-        txt(ctx, L('in', '输入'), NX - 8, rowY(NR - 1) + 11, 10.5, 600, WHITE, 0.3, 'right');
+        txt(ctx, D.net, NX, 102, 11.5, 600, WHITE, 0.45 * fa + 0.1);
+        txt(ctx, 'out', NX - 8, rowY(0) + 11, 10.5, 600, WHITE, 0.3, 'right');
+        txt(ctx, 'in', NX - 8, rowY(NR - 1) + 11, 10.5, 600, WHITE, 0.3, 'right');
         var pulseY = lerp(rowY(NR - 1) + 7, rowY(0) + 7, tp), pulseOn = tp > 0 && tp < 1;
         for (var r = 0; r < NR; r++) for (var c = 0; c < NC; c++) {
           var x = NX + c * CP, y = rowY(r), v = BASE[r][c];
@@ -317,10 +313,10 @@
         ctx.globalAlpha = fa * kA;
         var kx = 30;
         if (D.thumb) { thumb(ctx, 28, 30, 36); kx = 76; }
-        txt(ctx, L(D.label[0], D.label[1]), kx, D.know[0].length > 1 ? 36 : 38, 11, 650, WHITE, 0.42);
-        var lines = L(D.know[0], D.know[1]);
+        txt(ctx, D.label, kx, D.know.length > 1 ? 36 : 38, 11, 650, WHITE, 0.42);
+        var lines = D.know;
         if (lines.length > 1) { txt(ctx, lines[0], kx, 55, 13, 600, WHITE, 0.92); txt(ctx, lines[1], kx, 71, 13, 600, WHITE, 0.92); }
-        else txt(ctx, lines[0], kx, 63, 14, 600, WHITE, 0.92, 'left', !!D.mono && WI.lang() === 'en');
+        else txt(ctx, lines[0], kx, 63, 14, 600, WHITE, 0.92, 'left', !!D.mono);
         ctx.globalAlpha = fa;
         // knowledge flowing into the LLM
         if (flow > 0 && flow < 1.6) for (var k = 0; k < 3; k++) {
@@ -356,10 +352,10 @@
             if (wr >= 1) { ctx.strokeStyle = rgb(AC, 0.55); ctx.lineWidth = 1; rrect(ctx, NX - 3, rowY(rw) - 3, NET_R - NX + 6, CS + 6, 5); ctx.stroke(); }
           });
           // readout
-          txt(ctx, L(D.r1[0], D.r1[1]), 330, 140, 11.5, 600, WHITE, 0.5);
+          txt(ctx, D.r1, 330, 140, 11.5, 600, WHITE, 0.5);
           var v1 = typeof D.v1 === 'number' ? Math.round(D.v1 * ease(wr)).toLocaleString('en-US') : (wr > 0.5 ? D.v1 : '\u2013');
           txt(ctx, v1, 330, 174, 30, 750, AC, 1);
-          txt(ctx, L('gradient steps', '梯度更新'), 330, 212, 11.5, 600, WHITE, 0.5);
+          txt(ctx, 'gradient steps', 330, 212, 11.5, 600, WHITE, 0.5);
           txt(ctx, '0', 330, 246, 30, 750, WHITE, 0.95);
           if (D.thumb && wr > 0) {
             ctx.strokeStyle = rgb(AC, 0.6 * wr); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
@@ -375,27 +371,27 @@
           ctx.beginPath(); ctx.moveTo(ml, my + 24); ctx.bezierCurveTo(ml - 22, my + 24, NET_R + 26, yOut, NET_R + 4, yOut); ctx.stroke();
           ctx.fillStyle = 'rgba(122,81,149,.28)'; rrect(ctx, ml, my, mw, mh, 12); ctx.fill();
           ctx.strokeStyle = rgb(AC); ctx.lineWidth = 1.6; ctx.stroke();
-          txt(ctx, L('new module', '新模块'), mx, my + 26, 13, 700, AC, 1, 'center');
+          txt(ctx, 'new module', mx, my + 26, 13, 700, AC, 1, 'center');
           txt(ctx, 's\u2032 = T \u00b7 vec(o \u2297 s)', mx, my + 50, 11, 500, WHITE, 0.75, 'center');
           var stIdx = tp > 0 ? [0, 3, 6][Math.min(2, Math.floor(tp * 3))] : (af > 0 ? 6 : -1);
           for (var k2 = 0; k2 < 8; k2++) {
             ctx.fillStyle = k2 === stIdx ? rgb(AC) : 'rgba(195,155,230,.18)';
             rrect(ctx, mx - 45 + k2 * 11.5, my + 66, 9, 9, 2.5); ctx.fill();
           }
-          txt(ctx, L('state', '状态'), mx, my + 100, 10.5, 600, AC, 0.7, 'center');
+          txt(ctx, 'state', mx, my + 100, 10.5, 600, AC, 0.7, 'center');
           ctx.globalAlpha = fa;
-          txt(ctx, L('host weights unchanged', '宿主权重不变'), mx, my + mh + 28, 11, 600, WHITE, 0.5 * m, 'center');
-          txt(ctx, L('0 gradient steps', '0 次梯度更新'), mx, my + mh + 45, 11, 600, WHITE, 0.5 * m, 'center');
+          txt(ctx, 'host weights unchanged', mx, my + mh + 28, 11, 600, WHITE, 0.5 * m, 'center');
+          txt(ctx, '0 gradient steps', mx, my + mh + 45, 11, 600, WHITE, 0.5 * m, 'center');
         }
 
         // ---- test
         var after = af > 0;
         var lx = 32, ly = 352;
         if (D.auroc) {
-          txt(ctx, L('mitosis AUROC', '有丝分裂 AUROC'), lx, ly, 14.5, 650, WHITE, 0.85);
+          txt(ctx, 'mitosis AUROC', lx, ly, 14.5, 650, WHITE, 0.85);
           var val = after ? lerp(0.70, 0.84, ease(af)) : 0.70;
           txt(ctx, val.toFixed(2), lx + 150, ly, 17, 750, after ? AC : WHITE, after ? 1 : 0.85, 'left', true);
-          if (after) txt(ctx, L('was 0.70', '原为 0.70'), lx + 204, ly, 12, 600, WHITE, 0.45 * af);
+          if (after) txt(ctx, 'was 0.70', lx + 204, ly, 12, 600, WHITE, 0.45 * af);
         } else {
           ctx.font = font(15, 600, true);
           var w1 = ctx.measureText(D.in1).width;
@@ -404,9 +400,9 @@
           var rx = lx + w1 + 34;
           if (!after) txt(ctx, D.bad, rx, ly, 16, 700, RED, 1, 'left', true);
           else { ctx.globalAlpha = fa * af; txt(ctx, D.good, rx, ly, 15, 700, AC, 1, 'left', true); ctx.globalAlpha = fa; }
-          if (D.stat) txt(ctx, L(D.stat[0], D.stat[1]), 430, ly, 12.5, 650, AC, after ? af : 0, 'right');
+          if (D.stat) txt(ctx, D.stat, 430, ly, 12.5, 650, AC, after ? af : 0, 'right');
         }
-        txt(ctx, L(D.line2[0], D.line2[1]), lx, ly + 34, 12, 500, WHITE, 0.45);
+        txt(ctx, D.line2, lx, ly + 34, 12, 500, WHITE, 0.45);
         ctx.globalAlpha = 1;
       }
     });
@@ -469,21 +465,20 @@
     for (j = 0; j < D; j++) { dvec.push(clamp(Math.sin(j * 0.95 + 0.4) * 0.85 + 0.12 * Math.cos(j * 2.3), -1, 1)); offv.push(clamp(-Math.cos(j * 0.72 + 0.3) * 0.8, -1, 1)); }
 
     var MSG = {
-      read: ['reading the network and the task knowledge', '读取网络与任务知识'],
-      free: ['found two idle units: j1, j2', '找到两个闲置单元：j1、j2'],
-      w1: ['writing a noise detector into unit j1', '把噪声检测器写进单元 j1'],
-      b1: ['setting the gate threshold t', '设置门控阈值 t'],
-      w2: ['writing the correction', '写入校正项'],
-      done: ['W\u2032 = p(W, I)  \u00b7  0 gradient steps  \u00b7  runs without the LLM', 'W\u2032 = p(W, I)  \u00b7  0 次梯度更新  \u00b7  运行时不需要 LLM']
+      read: 'reading the network and the task knowledge',
+      free: 'found two idle units: j1, j2',
+      w1: 'writing a noise detector into unit j1',
+      b1: 'setting the gate threshold t',
+      w2: 'writing the correction',
+      done: 'W\u2032 = p(W, I)  \u00b7  0 gradient steps  \u00b7  runs without the LLM'
     };
     function setMsg(k) {
-      var m = L(MSG[k][0], MSG[k][1]);
+      var m = MSG[k];
       if (m !== lastMsg) { lastMsg = m; st.querySelector('.txt').textContent = m; st.classList.toggle('done', k === 'done'); }
     }
 
     add(document.getElementById('progIde') || cv, {
       still: END + 0.5,
-      onLang: function () { lastMsg = ''; },
       draw: function (T) {
         var lt = REDUCED ? END + 0.5 : T % PERIOD;
         var fade = REDUCED ? 1 : clamp((PERIOD - lt) / 0.6);
@@ -559,7 +554,7 @@
           ctx.strokeStyle = rgb(C.wcL, 0.8 * pc); ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
           ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lerp(ax, bx, pc), by); ctx.stroke(); ctx.setLineDash([]);
           if (pc >= 1) {
-            ctx.font = font(10.5, 600); var lb = L('gate', '门控');
+            ctx.font = font(10.5, 600); var lb = 'gate';
             var lw = ctx.measureText(lb).width + 12, lx = (ax + bx) / 2 - lw / 2;
             ctx.fillStyle = 'rgba(10,15,30,.9)'; rrect(ctx, lx, ay - 9, lw, 18, 5); ctx.fill();
             text(ctx, lb, (ax + bx) / 2, ay + 4, font(10.5, 600), rgb(C.wcL), 'center');
@@ -600,8 +595,8 @@
           ctx.globalAlpha = 1;
         }
         arrow(ctx, G.x - 26, G.y + G.mh / 2, G.x - 9, G.y + G.mh / 2, rgb(C.faint, 0.8), 1.4, 6);
-        text(ctx, L('input: rule, examples, question', '输入：规则、示例、问题'), 14, 24, font(11.5, 600), rgb(C.faint));
-        text(ctx, L('W unchanged', '权重 W 不变'), G.x + G.mw, G.y + G.mh + 22, font(11.5, 600), rgb(C.faint), 'right');
+        text(ctx, 'input: rule, examples, question', 14, 24, font(11.5, 600), rgb(C.faint));
+        text(ctx, 'W unchanged', G.x + G.mw, G.y + G.mh + 22, font(11.5, 600), rgb(C.faint), 'right');
       }
     });
   })();
@@ -635,9 +630,9 @@
         ctx.strokeStyle = rgb(C.sand); ctx.lineWidth = 1.6; ctx.beginPath();
         for (var k = 0; k < loss.length; k++) { var X = lx + (k / 120) * lw, Y = ly + lh - clamp(loss[k]) * lh; if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y); }
         ctx.stroke();
-        text(ctx, L('loss', '损失'), lx + lw, ly + 10, font(11, 600), rgb(C.faint), 'right');
-        text(ctx, L('gradient steps: ', '梯度步：') + steps.toLocaleString('en-US'), 14, 24, font(11.5, 600), rgb(C.faint));
-        text(ctx, L('many weights move a little', '大量权重各动一点'), G.x + G.mw, G.y + G.mh + 22, font(11.5, 600), rgb(C.sand), 'right');
+        text(ctx, 'loss', lx + lw, ly + 10, font(11, 600), rgb(C.faint), 'right');
+        text(ctx, 'gradient steps: ' + steps.toLocaleString('en-US'), 14, 24, font(11.5, 600), rgb(C.faint));
+        text(ctx, 'many weights move a little', G.x + G.mw, G.y + G.mh + 22, font(11.5, 600), rgb(C.sand), 'right');
       }
     });
   })();
@@ -671,8 +666,8 @@
         ctx.fillStyle = 'rgba(10,15,30,.92)'; rrect(ctx, 10, cy, cwid, 26, 7); ctx.fill();
         text(ctx, CODE.slice(0, n), 19, cy + 17.5, font(fs, 600, true), rgb(C.wcL));
         if (pw > 0) arrow(ctx, 10 + cwid + 4, cy + 13, G.x - 7, cy + 13, rgb(C.wc, 0.75 * (1 - undo)), 1.4, 6);
-        var label = undo > 0.3 ? L('unloaded: original weights restored', '卸载：恢复原权重') : L('1 program run, 0 gradient steps', '运行 1 次程序，0 次梯度更新');
-        text(ctx, L('program: one row, exact values', '程序：只写一行，数值精确'), 14, 24, font(11.5, 600), rgb(C.faint));
+        var label = undo > 0.3 ? 'unloaded: original weights restored' : '1 program run, 0 gradient steps';
+        text(ctx, 'program: one row, exact values', 14, 24, font(11.5, 600), rgb(C.faint));
         text(ctx, label, G.x + G.mw, G.y + G.mh + 22, font(11.5, 650), rgb(undo > 0.3 ? C.faint : C.wc), 'right');
       }
     });
@@ -691,7 +686,7 @@
         var half = w / 2, cols = 6, rows = 4;
         [0, 1].forEach(function (side) {
           var ox = side * half, u = Math.min((half - 36) / cols, (h - 52) / rows), gx = ox + (half - cols * u) / 2, gy = 30;
-          text(ctx, side ? L('after', '之后') : L('before', '之前'), ox + half / 2, 18, font(11.5, 650), side ? rgb(C.wc) : rgb(C.faint), 'center');
+          text(ctx, side ? 'after' : 'before', ox + half / 2, 18, font(11.5, 650), side ? rgb(C.wc) : rgb(C.faint), 'center');
           ctx.strokeStyle = rgb(C.line); ctx.lineWidth = 1;
           for (var i = 0; i <= cols; i++) { ctx.beginPath(); ctx.moveTo(gx + i * u, gy); ctx.lineTo(gx + i * u, gy + rows * u); ctx.stroke(); }
           for (var j = 0; j <= rows; j++) { ctx.beginPath(); ctx.moveTo(gx, gy + j * u); ctx.lineTo(gx + cols * u, gy + j * u); ctx.stroke(); }
@@ -709,7 +704,7 @@
           ctx.beginPath(); ctx.moveTo(cx + s, cy); ctx.lineTo(cx - s * 0.8, cy - s * 0.85); ctx.lineTo(cx - s * 0.8, cy + s * 0.85); ctx.closePath(); ctx.fill();
           if (done && lt > 4.4) {
             var ok = side === 1;
-            text(ctx, ok ? '\u2713 ' + L('picks it up', '拾取') : '\u2717 ' + L('stops', '停下'), ox + half / 2, gy + rows * u + 18, font(12, 700), ok ? rgb(C.wc) : rgb(C.red), 'center');
+            text(ctx, ok ? '\u2713 ' + 'picks it up' : '\u2717 ' + 'stops', ox + half / 2, gy + rows * u + 18, font(12, 700), ok ? rgb(C.wc) : rgb(C.red), 'center');
           }
         });
         ctx.strokeStyle = rgb(C.line); ctx.beginPath(); ctx.moveTo(half, 12); ctx.lineTo(half, h - 10); ctx.stroke();
@@ -740,8 +735,8 @@
           ctx.fillStyle = v > 0.5 ? 'rgba(255,255,255,' + (amp * (v - 0.5) * 1.6).toFixed(3) + ')' : 'rgba(20,24,40,' + (amp * (0.5 - v) * 1.6).toFixed(3) + ')';
           ctx.fillRect(x2 + i * q, y + j * q, q, q);
         }
-        text(ctx, L('clean', '干净'), x1 + s / 2, 16, font(11.5, 650), rgb(C.faint), 'center');
-        text(ctx, L('Gaussian noise', '高斯噪声'), x2 + s / 2, 16, font(11.5, 650), rgb(C.faint), 'center');
+        text(ctx, 'clean', x1 + s / 2, 16, font(11.5, 650), rgb(C.faint), 'center');
+        text(ctx, 'Gaussian noise', x2 + s / 2, 16, font(11.5, 650), rgb(C.faint), 'center');
       }
     });
   })();
@@ -772,8 +767,8 @@
         // source
         var su = narrow ? 8 : Math.floor(clamp(Math.min((w * 0.3) / COLS, (h * 0.42) / ROWS), 6, 13)), scs = su - 2;
         var sx = 22, sy = narrow ? 50 : (h - ROWS * su) / 2 + 18;
-        if (narrow) text(ctx, L('source ViT-Lite', '源 ViT-Lite'), sx + 100, sy - 22, font(11.5, 650), rgb(C.faint));
-        else text(ctx, L('source ViT-Lite', '源 ViT-Lite'), sx, sy - 12, font(11.5, 650), rgb(C.faint));
+        if (narrow) text(ctx, 'source ViT-Lite', sx + 100, sy - 22, font(11.5, 650), rgb(C.faint));
+        else text(ctx, 'source ViT-Lite', sx, sy - 12, font(11.5, 650), rgb(C.faint));
         for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
           ctx.fillStyle = r === SRC_ROW ? writeCol(dsrc[c]) : baseCol(src[r][c]);
           rrect(ctx, sx + c * su, sy + r * su, scs, scs, 2); ctx.fill();
@@ -782,13 +777,13 @@
         var px = sx, py = narrow ? 10 : sy - 52, pw = 92;
         ctx.fillStyle = rerun ? 'rgba(10,15,30,.92)' : rgb(C.line);
         rrect(ctx, px, py, pw, 26, 7); ctx.fill();
-        text(ctx, rerun ? 'program p' : '\u0394W ' + L('copied', '复制'), px + pw / 2, py + 17, font(12, 650, true), rerun ? rgb(C.wcL) : rgb(C.muted), 'center');
+        text(ctx, rerun ? 'program p' : '\u0394W ' + 'copied', px + pw / 2, py + 17, font(12, 650, true), rerun ? rgb(C.wcL) : rgb(C.muted), 'center');
         // targets
         var tx0 = narrow ? sx : sx + COLS * su + 48, avail = w - tx0 - 16;
         var per = narrow ? 5 : 3, gapX = narrow ? 8 : 14;
         var tu = Math.floor(clamp(Math.min((avail - (per - 1) * gapX) / per / COLS, (h - 130) / 2 / ROWS), 4, 11)), tcs = tu - (narrow ? 1 : 1.5);
         var tw = COLS * tu, th = ROWS * tu, ty0 = narrow ? sy + ROWS * su + 40 : 44;
-        text(ctx, L('5 independently trained ViT-Lites', '5 个独立训练的 ViT-Lite'), tx0, narrow ? ty0 - 18 : 26, font(11.5, 650), rgb(C.faint));
+        text(ctx, '5 independently trained ViT-Lites', tx0, narrow ? ty0 - 18 : 26, font(11.5, 650), rgb(C.faint));
         var sumY = 0;
         tg.forEach(function (t, k) {
           var gx = tx0 + (k % per) * (tw + gapX), gy = ty0 + Math.floor(k / per) * (th + 36);
@@ -819,12 +814,12 @@
         });
         // summary bar
         var sb = clamp((lt - 0.5 - 5 * 0.85 - 0.6) / 0.8), by = Math.min(h - 40, sumY + (narrow ? 38 : 44)), bx = tx0, bw = Math.max(100, w - tx0 - 92);
-        text(ctx, L('mean gain over the five networks', '五个网络上的平均增益'), bx, by - 10, font(11.5, 650), rgb(C.faint));
+        text(ctx, 'mean gain over the five networks', bx, by - 10, font(11.5, 650), rgb(C.faint));
         ctx.fillStyle = rgb(C.line); rrect(ctx, bx, by, bw, 12, 6); ctx.fill();
         var val = rerun ? 28.14 : -0.10, frac = rerun ? 28.14 / 32 : 0.004;
         ctx.fillStyle = rerun ? rgb(C.wc) : rgb(C.gray); rrect(ctx, bx, by, Math.max(3, bw * frac * ease(sb)), 12, 6); ctx.fill();
         text(ctx, (val > 0 ? '+' : '\u2212') + Math.abs(val * ease(sb)).toFixed(2) + ' pt', bx + bw + 8, by + 11, font(14, 700), rerun ? rgb(C.wc) : rgb(C.muted));
-        text(ctx, rerun ? L('the program measures each network, then writes its own edit', '程序先测量每个网络，再写出属于它的改动') : L('the same numbers land on units that do other jobs', '同样的数值落在了负责别的功能的单元上'),
+        text(ctx, rerun ? 'the program measures each network, then writes its own edit' : 'the same numbers land on units that do other jobs',
           sx, h - 14, font(11.5, 500), rgb(C.muted));
       }
     });
@@ -859,15 +854,15 @@
         ctx.stroke();
         ctx.setLineDash([4, 4]); ctx.strokeStyle = rgb(C.text, 0.35); ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(X(T0), gy0 - 18); ctx.lineTo(X(T0), h - 26); ctx.stroke(); ctx.setLineDash([]);
-        text(ctx, L('threshold t', '阈值 t'), X(T0) + 6, gy0 - 22, font(11.5, 650), rgb(C.text, 0.6));
-        text(ctx, L('gate g', '门控 g'), x0, gy0 - 22, font(11.5, 650), rgb(C.wc));
-        text(ctx, L('closed', '关闭'), x0, base - 8, font(11, 600), rgb(C.faint));
-        text(ctx, L('open', '打开'), x1, base - gh * 0.92 - 8, font(11, 600), rgb(C.wc), 'right');
+        text(ctx, 'threshold t', X(T0) + 6, gy0 - 22, font(11.5, 650), rgb(C.text, 0.6));
+        text(ctx, 'gate g', x0, gy0 - 22, font(11.5, 650), rgb(C.wc));
+        text(ctx, 'closed', x0, base - 8, font(11, 600), rgb(C.faint));
+        text(ctx, 'open', x1, base - gh * 0.92 - 8, font(11, 600), rgb(C.wc), 'right');
         // lanes
         ctx.strokeStyle = rgb(C.line); ctx.lineWidth = 1;
         [laneC, laneN].forEach(function (y) { ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); });
-        text(ctx, L('clean', '干净'), x0 - 10, laneC + 4, font(11.5, 650), rgb(C.faint), 'right');
-        text(ctx, L('noisy', '噪声'), x0 - 10, laneN + 4, font(11.5, 650), rgb(C.faint), 'right');
+        text(ctx, 'clean', x0 - 10, laneC + 4, font(11.5, 650), rgb(C.faint), 'right');
+        text(ctx, 'noisy', x0 - 10, laneN + 4, font(11.5, 650), rgb(C.faint), 'right');
         var inP = function (p) { return clamp((lt - p.d * 0.9) / 0.5); };
         clean.forEach(function (p) {
           var a = inP(p); if (a <= 0) return;
@@ -880,8 +875,8 @@
           if (shift > 0 && p.x > T0) { ctx.strokeStyle = rgb(C.wcL, 0.35 * (1 - shift * 0.5)); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(p.x), laneN + (p.j - 0.5) * 16); ctx.lineTo(X(xx), laneN + (p.j - 0.5) * 16); ctx.stroke(); }
           ctx.fillStyle = rgb(col, 0.9 * a); ctx.beginPath(); ctx.arc(X(xx), laneN + (p.j - 0.5) * 16 - (1 - ease(a)) * 30, 4, 0, TAU); ctx.fill();
         });
-        if (shift > 0.5) text(ctx, L('noise shift removed', '噪声偏移被减去'), X(2.2), laneN + 26, font(11.5, 650), rgb(C.wc, clamp((shift - 0.5) * 2)), 'center');
-        text(ctx, L('token projection on the noise direction, d\u1d40z \u2192', 'token 在噪声方向上的投影 d\u1d40z \u2192'), x1, h - 10, font(11, 500), rgb(C.faint), 'right');
+        if (shift > 0.5) text(ctx, 'noise shift removed', X(2.2), laneN + 26, font(11.5, 650), rgb(C.wc, clamp((shift - 0.5) * 2)), 'center');
+        text(ctx, 'token projection on the noise direction, d\u1d40z \u2192', x1, h - 10, font(11, 500), rgb(C.faint), 'right');
       }
     });
   })();
@@ -911,8 +906,8 @@
         P1.forEach(function (rw) { ctx.strokeRect(mx - 4, my + rw * u - 4, COLS * u + 5, u + 5); });
         ctx.setLineDash([]);
         var nrw = w < 470;
-        text(ctx, L('program 1: noise gate (kept)', '程序 1：噪声门控（保留）'), mx, my - (nrw ? 30 : 14), font(11.5, 650), rgb(C.wc));
-        if (p2 > 0) text(ctx, L('program 2: contrast', '程序 2：对比度'), nrw ? mx : mx + COLS * u, my - 14, font(11.5, 650), rgb(C.mc), nrw ? 'left' : 'right');
+        text(ctx, 'program 1: noise gate (kept)', mx, my - (nrw ? 30 : 14), font(11.5, 650), rgb(C.wc));
+        if (p2 > 0) text(ctx, 'program 2: contrast', nrw ? mx : mx + COLS * u, my - 14, font(11.5, 650), rgb(C.mc), nrw ? 'left' : 'right');
         // result bars
         var LW = w < 470 ? 0 : 150, lx = w < 470 ? 18 : mx;
         var by = my + ROWS * u + 30, bw = Math.max(90, Math.min(w - lx - LW - 150, 360));
@@ -927,8 +922,8 @@
         }
         var sc = (bw * 0.85) / 15;
         var gapY = LW ? 28 : 36;
-        hbar(by, L('contrast robustness', '对比度鲁棒性'), 5.23, 14.5, C.mc, sc);
-        hbar(by + gapY, L('noise robustness', '噪声鲁棒性'), -0.17, 0.23, C.wc, sc);
+        hbar(by, 'contrast robustness', 5.23, 14.5, C.mc, sc);
+        hbar(by + gapY, 'noise robustness', -0.17, 0.23, C.wc, sc);
         if (bars > 0) {
           ctx.globalAlpha = bars;
           text(ctx, '+5.23 \u2026 +14.50 pt', lx + LW + bw + 10, by + 9, font(12, 700), rgb(C.mc));
@@ -962,11 +957,11 @@
           text(ctx, label, hx, y + bh / 2 + 4, font(12, 600), rgb(C.text), 'center');
           if (sub && !narrow) text(ctx, sub, hx - bw / 2 - 10, y + bh / 2 + 4, font(11, 500), rgb(C.faint), 'right');
         }
-        box(yEmb, L('token embeddings', 'token 嵌入'), L('frozen', '冻结'));
-        box(yB1, L('block 1', '第 1 块'));
+        box(yEmb, 'token embeddings', 'frozen');
+        box(yB1, 'block 1');
         text(ctx, '\u22ee', hx, yB1 - 12, font(16, 700), rgb(C.faint), 'center');
-        box(yBL, L('block L', '第 L 块'), L('frozen host', '冻结的宿主'));
-        box(yOut, L('output projection', '输出投影'));
+        box(yBL, 'block L', 'frozen host');
+        box(yOut, 'output projection');
         // input tokens
         var tw = 30, tx0 = hx - (sq.ops.length * (tw + 6)) / 2;
         sq.ops.forEach(function (o, i) {
@@ -983,7 +978,7 @@
         ctx.fillStyle = loaded ? rgb(C.mcS, 0.55) : 'rgba(255,255,255,0)'; ctx.strokeStyle = rgb(C.mc); ctx.lineWidth = 1.6;
         if (!loaded) ctx.setLineDash([5, 4]);
         rrect(ctx, mx - mw / 2, my, mw, mh, 12); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
-        text(ctx, L('added: recurrent scan', '新增：循环扫描'), mx, my + 18, font(narrow ? 10.5 : 11.5, 700), rgb(C.mc), 'center');
+        text(ctx, 'added: recurrent scan', mx, my + 18, font(narrow ? 10.5 : 11.5, 700), rgb(C.mc), 'center');
         text(ctx, 's \u2190 T\u00b7vec(o \u2297 s)', mx, my + 36, font(narrow ? 10 : 11.5, 600, true), rgb(C.mc), 'center');
         // one-hot state
         var step = Math.min(2, Math.floor(clamp((lt - 0.2) / 0.55, 0, 2.999)));
@@ -993,7 +988,7 @@
           ctx.fillStyle = on ? rgb(C.mc) : rgb(C.mc, 0.14);
           rrect(ctx, sx + k * (cs8 + 2), my + 52, cs8, cs8, 3); ctx.fill();
         }
-        text(ctx, L('state', '状态'), mx, my + mh - 6, font(10.5, 600), rgb(C.mc, 0.8), 'center');
+        text(ctx, 'state', mx, my + mh - 6, font(10.5, 600), rgb(C.mc, 0.8), 'center');
         ctx.globalAlpha = 1;
         // wires: embeddings -> module, module -> before output
         var wcol = loaded ? rgb(C.mc, 0.8) : rgb(C.mc, 0.25);
@@ -1021,7 +1016,7 @@
           ctx.fillStyle = good ? rgb(C.mc) : rgb(C.line);
           rrect(ctx, ox - 22, oy - 14, 44, 28, 8); ctx.fill();
           text(ctx, good ? sq.out : '?', ox, oy + 5, font(15, 700, true), good ? '#fff' : rgb(C.muted), 'center');
-          text(ctx, good ? '\u2713 ' + sq.ops.join(' ') + ' \u2192 ' + sq.out : L('bare host: 0% of pairs', '原始模型：0% 答对'), ox + 34, oy + 5, font(12, 650), good ? rgb(C.mc) : rgb(C.red));
+          text(ctx, good ? '\u2713 ' + sq.ops.join(' ') + ' \u2192 ' + sq.out : 'bare host: 0% of pairs', ox + 34, oy + 5, font(12, 650), good ? rgb(C.mc) : rgb(C.red));
           ctx.globalAlpha = 1;
         }
       }
@@ -1049,7 +1044,7 @@
         var left = 34, u = Math.max(6, Math.floor((w - left - 18) / 32)), cs = u - 2, gridH = 8 * u;
         var top = Math.max(64, Math.round((h - gridH) / 2 - 12)), opsW = 8 * u;
         text(ctx, 'T  (8 \u00d7 32)', left, top - 38, font(13, 700, true), rgb(C.mc));
-        text(ctx, L('columns: operation \u00d7 current state \u00b7 rows: next state', '列：操作 \u00d7 当前状态 \u00b7 行：下一个状态'), left, top - 20, font(11, 500), rgb(C.faint));
+        text(ctx, 'columns: operation \u00d7 current state \u00b7 rows: next state', left, top - 20, font(11, 500), rgb(C.faint));
         ['J', 'K', 'L', 'M'].forEach(function (o, i) {
           ctx.fillStyle = i % 2 ? 'rgba(122,81,149,0.035)' : 'rgba(122,81,149,0.07)';
           ctx.fillRect(left + i * opsW - 1, top - 4, opsW, gridH + 8);
@@ -1063,8 +1058,8 @@
           ctx.fillStyle = rgb(C.mc); rrect(ctx, left + c * u, y, cs, cs, 2); ctx.fill();
         }
         var done = p > 0.9;
-        var msg = cur === 0 ? L('decoded from the program: 32 / 32 transitions read', '从程序中解码：读出全部 32 条转移')
-                            : L('same graph, new T: every pair solved, no search', '计算图不变，换上新的 T：全部答对，无需搜索');
+        var msg = cur === 0 ? 'decoded from the program: 32 / 32 transitions read'
+                            : 'same graph, new T: every pair solved, no search';
         ctx.globalAlpha = done ? 1 : 0.35;
         text(ctx, (cur === 0 ? '' : '\u2713 ') + msg, left, top + gridH + 52, font(12.5, 650), rgb(cur === 0 ? C.muted : C.mc));
         ctx.globalAlpha = 1;
@@ -1082,13 +1077,12 @@
     var last = rows.map(function () { return -1; }), PER = 5;
     function seq(mode) {
       var s = [{ t: 'A' }, { t: 'J' }, { t: 'K' }, { t: '\u2192', c: 'arr' }, { t: 'G', c: 'g' }];
-      if (mode === 'ok') s.push({ t: L('end', '结束'), c: 'end' });
+      if (mode === 'ok') s.push({ t: 'end', c: 'end' });
       else { for (var i = 0; i < 9; i++) s.push({ t: 'G', c: 'bad' }); s.push({ t: '\u2026', c: 'bad' }); }
       return s;
     }
     add(box, {
       still: 4.5,
-      onLang: function () { last = rows.map(function () { return -1; }); },
       draw: function (T) {
         var lt = REDUCED ? 4.5 : T % PER;
         rows.forEach(function (el, i) {
@@ -1153,7 +1147,7 @@
         var narrow = w < 470;
         var S = Math.floor(Math.min(h - 70, w - (narrow ? 150 : 200))), x0 = 22, y0 = 40;
         if (!tile || tileS !== S) { tile = buildTile(S); tileS = S; }
-        text(ctx, L('tissue tile, new tumour type', '组织图像，新肿瘤类型'), x0, 26, font(11.5, 650), rgb(C.faint));
+        text(ctx, 'tissue tile, new tumour type', x0, 26, font(11.5, 650), rgb(C.faint));
         ctx.save(); rrect(ctx, x0, y0, S, S, 12); ctx.clip(); ctx.drawImage(tile, x0, y0, S, S);
         var N = 6, ps = S / N, scan = REDUCED ? 1 : clamp(lt / 3.2), cur = Math.floor(scan * N * N);
         ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1;
@@ -1172,10 +1166,10 @@
             ctx.beginPath(); ctx.arc(x0 + m[0] * S, y0 + m[1] * S, 17 + (1 - ease(age)) * 10, 0, TAU); ctx.stroke();
           }
         });
-        text(ctx, L('\u25cb dividing cell (mitosis)', '\u25cb 正在分裂的细胞（有丝分裂）'), x0, y0 + S + 22, font(11.5, 650), rgb(C.bio));
+        text(ctx, '\u25cb dividing cell (mitosis)', x0, y0 + S + 22, font(11.5, 650), rgb(C.bio));
         // model stack
         var sx = x0 + S + (narrow ? 26 : 40), sw = Math.max(28, Math.min(46, w - sx - 104)), sy = y0 + 4, sh = S - 70, bh = sh / 32;
-        text(ctx, 'ViT, 32 ' + L('blocks', '块'), sx, 26, font(11.5, 650), rgb(C.faint));
+        text(ctx, 'ViT, 32 ' + 'blocks', sx, 26, font(11.5, 650), rgb(C.faint));
         var wr = REDUCED ? 1 : clamp((lt - 3.4) / 0.9);
         for (var b = 0; b < 32; b++) {
           var yb = sy + (31 - b) * bh, isW = b === 22;
@@ -1185,12 +1179,12 @@
         var y23 = sy + (31 - 22) * bh;
         if (wr > 0) {
           ctx.strokeStyle = rgb(C.bio, wr); ctx.lineWidth = 1.5; ctx.strokeRect(sx - 3, y23 - 3, sw + 6, bh + 4);
-          text(ctx, L('write', '写入'), sx + sw + 8, y23 + bh / 2 - 2, font(11, 700), rgb(C.bio, wr));
-          text(ctx, L('block 23', '第 23 块'), sx + sw + 8, y23 + bh / 2 + 11, font(11, 700), rgb(C.bio, wr));
+          text(ctx, 'write', sx + sw + 8, y23 + bh / 2 - 2, font(11, 700), rgb(C.bio, wr));
+          text(ctx, 'block 23', sx + sw + 8, y23 + bh / 2 + 11, font(11, 700), rgb(C.bio, wr));
         }
         // arrow from tile to stack
         arrow(ctx, x0 + S + 6, sy + sh - 10, sx - 6, sy + sh - 10, rgb(C.faint), 1.3, 6);
-        text(ctx, L('patches', 'patch'), (x0 + S + sx) / 2, sy + sh - 16, font(10, 600), rgb(C.faint), 'center');
+        text(ctx, 'patches', (x0 + S + sx) / 2, sy + sh - 16, font(10, 600), rgb(C.faint), 'center');
         // AUROC readout
         var au = REDUCED ? 1 : ease(clamp((lt - 4.5) / 1.4));
         var val = 0.70 + (0.84 - 0.70) * au, ry = sy + sh + 26;

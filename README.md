@@ -57,12 +57,12 @@ new capability straight into the network.
 ### 🖥️ The page
 
 A static site with no build step: `index.html`, `assets/css/site.css`, `assets/js/site.js`
-(language toggle, reveals, charts) and `assets/js/anim.js` (canvas animations).
+(navigation, reveals, charts) and `assets/js/anim.js` (canvas animations).
 It loads no external fonts, scripts or trackers.
 
 ```bash
 python -m http.server 8000
-# open http://localhost:8000/            English: ?lang=en   Chinese: ?lang=zh
+# open http://localhost:8000/
 # ?still renders every animation in its final frame
 ```
 
@@ -100,12 +100,12 @@ GitHub Pages serves the `main` branch from the repository root.
 
 ### 🖥️ 网页
 
-静态网站，无需构建：`index.html`、`assets/css/site.css`、`assets/js/site.js`（语言切换、滚动显现、图表）
+静态网站，无需构建：`index.html`、`assets/css/site.css`、`assets/js/site.js`（导航、滚动显现、图表）
 和 `assets/js/anim.js`（canvas 动画）。不加载任何外部字体、脚本或统计代码。
 
 ```bash
 python -m http.server 8000
-# 打开 http://localhost:8000/            英文：?lang=en   中文：?lang=zh
+# 打开 http://localhost:8000/
 # 加 ?still 时，所有动画直接显示最后一帧
 ```
 

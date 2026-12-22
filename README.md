@@ -389,7 +389,7 @@ If you use WeightCode, please cite the [paper](https://arxiv.org/abs/2611.25476)
 ```bibtex
 @misc{li2026weightcode,
   title         = {WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming},
-  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and Chengyang Zhang and Yang Zhang and Pheng Ann Heng and Wanli Ouyang and Zhenfei Yin and Yingcheng Wu and Ling Yang},
+  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and Chengyang Zhang and Yang Zhang and Pheng Ann Heng and Wanli Ouyang and Pengfei Li and Luxia Zhang and Zhenfei Yin and Yingcheng Wu and Ling Yang},
   year          = {2026},
   eprint        = {2611.25476},
   archivePrefix = {arXiv},

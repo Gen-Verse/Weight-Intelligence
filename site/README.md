@@ -1,6 +1,6 @@
 # Website
 
-The source of the [Weight Intelligence project page](https://gen-verse.github.io/Weight-Intelligence/). Static files, no build step, no external fonts, scripts or
+The source of the [Weight Intelligence project page](https://boom5426.github.io/Weight-Intelligence/). Static files, no build step, no external fonts, scripts or
 trackers.
 
 ```bash
@@ -13,5 +13,5 @@ on that project's branch:
 
 | Address | Source |
 |:--|:--|
-| [`/`](https://gen-verse.github.io/Weight-Intelligence/) | `site/` on `main` |
-| [`/weightcode/`](https://gen-verse.github.io/Weight-Intelligence/weightcode/) | [`homepage/` on `WeightCode`](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode/homepage) |
+| [`/`](https://boom5426.github.io/Weight-Intelligence/) | `site/` on `main` |
+| [`/weightcode/`](https://boom5426.github.io/Weight-Intelligence/weightcode/) | [`homepage/` on `WeightCode`](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode/homepage) |

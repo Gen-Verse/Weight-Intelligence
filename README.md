@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://github.com/Gen-Verse/Weight-Intelligence"><b>Weight Intelligence</b></a> &nbsp;›&nbsp;
+  <a href="https://github.com/Boom5426/Weight-Intelligence"><b>Weight Intelligence</b></a> &nbsp;›&nbsp;
   🔵 <b>WeightCode</b> <sub>(this branch)</sub> &nbsp;·&nbsp;
-  🟣 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/ModelCode">ModelCode</a> &nbsp;·&nbsp;
-  🟢 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/BioCode">BioCode</a>
+  🟣 <a href="https://github.com/Boom5426/Weight-Intelligence/tree/main/projects/ModelCode">ModelCode</a> &nbsp;·&nbsp;
+  🟢 <a href="https://github.com/Boom5426/Weight-Intelligence/tree/main/projects/BioCode">BioCode</a>
 </p>
 
 <h1 align="center">🧠 WeightCode</h1>
@@ -70,7 +70,7 @@ Mechanism and copied-edit numbers are on a held-out analysis split; the rest are
 🖥️ Needs **Linux x86-64** and [uv](https://docs.astral.sh/uv/). No GPU, no API key, no root and no sandbox setup.
 
 ```bash
-git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode && cd WeightCode
+git clone -b WeightCode https://github.com/Boom5426/Weight-Intelligence.git WeightCode && cd WeightCode
 uv sync --locked
 uv run weightcode reproduce scan
 ```
@@ -215,7 +215,7 @@ First inspect compatibility and propose the run budget.
 
 ```text
 Use $skill-installer to install the skill at
-https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode/skills/weightcode
+https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode/skills/weightcode
 ```
 
 📘 The [command walkthrough](skills/weightcode/references/workflow.md) lists every `weightcode` command for your own
@@ -381,7 +381,7 @@ then pass credentials with `--api-key-file`. Live sessions cost API credit, and 
 | 📜 [`scripts/`](scripts/) | Demos and the drivers for data, training, sessions, reuse and successive programs. |
 | 🧪 [`tests/`](tests/) | Unit and integration tests on synthetic stores. |
 | 📄 [`assets/`](assets/) | The paper (`WeightCode.pdf`) and Figure 1. |
-| 🌐 [`homepage/`](homepage/) | The [project page](https://boom5426.github.io/Weight-Intelligence/#weightcode), published together with the [Weight Intelligence site](https://boom5426.github.io/Weight-Intelligence/) by the workflow on [`main`](https://github.com/Gen-Verse/Weight-Intelligence). |
+| 🌐 [`homepage/`](homepage/) | The [project page](https://boom5426.github.io/Weight-Intelligence/#weightcode), published together with the [Weight Intelligence site](https://boom5426.github.io/Weight-Intelligence/) by the workflow on [`main`](https://github.com/Boom5426/Weight-Intelligence). |
 | 🤗 [Hugging Face dataset](https://huggingface.co/datasets/Boom5426/WeightCode) | The data, hosted separately from this repository. |
 
 ## ⚖️ License

@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://github.com/Gen-Verse/Weight-Intelligence/blob/main/README.zh-CN.md"><b>Weight Intelligence</b></a> &nbsp;›&nbsp;
+  <a href="https://github.com/Boom5426/Weight-Intelligence/blob/main/README.zh-CN.md"><b>Weight Intelligence</b></a> &nbsp;›&nbsp;
   🔵 <b>WeightCode</b> <sub>（当前分支）</sub> &nbsp;·&nbsp;
-  🟣 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/ModelCode">ModelCode</a> &nbsp;·&nbsp;
-  🟢 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/BioCode">BioCode</a>
+  🟣 <a href="https://github.com/Boom5426/Weight-Intelligence/tree/main/projects/ModelCode">ModelCode</a> &nbsp;·&nbsp;
+  🟢 <a href="https://github.com/Boom5426/Weight-Intelligence/tree/main/projects/BioCode">BioCode</a>
 </p>
 
 <h1 align="center">🧠 WeightCode</h1>
@@ -69,7 +69,7 @@
 🖥️ 只需要 **Linux x86-64** 和 [uv](https://docs.astral.sh/uv/)。不需要 GPU、API key、root 权限，也不需要配置沙箱。
 
 ```bash
-git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode && cd WeightCode
+git clone -b WeightCode https://github.com/Boom5426/Weight-Intelligence.git WeightCode && cd WeightCode
 uv sync --locked
 uv run weightcode reproduce scan
 ```
@@ -207,7 +207,7 @@ uv run weightcode apply --task work/task --program work/program --program-sha256
 
 ```text
 使用 $skill-installer 安装这个技能：
-https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode/skills/weightcode
+https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode/skills/weightcode
 ```
 
 📘 [命令详解](skills/weightcode/references/workflow.md)列出了在你自己的模型上使用的全部 `weightcode` 命令。
@@ -366,7 +366,7 @@ export WEIGHTCODE_RUNS=/path/to/store/runs
 | 📜 [`scripts/`](scripts/) | 示例脚本，以及数据、训练、会话、复用和接续程序的驱动脚本。 |
 | 🧪 [`tests/`](tests/) | 基于合成存储的单元测试和集成测试。 |
 | 📄 [`assets/`](assets/) | 论文（`WeightCode.pdf`）和图 1。 |
-| 🌐 [`homepage/`](homepage/) | [项目主页](https://boom5426.github.io/Weight-Intelligence/#weightcode)，由 [`main`](https://github.com/Gen-Verse/Weight-Intelligence) 分支上的工作流与 [Weight Intelligence 网站](https://boom5426.github.io/Weight-Intelligence/)一起发布。 |
+| 🌐 [`homepage/`](homepage/) | [项目主页](https://boom5426.github.io/Weight-Intelligence/#weightcode)，由 [`main`](https://github.com/Boom5426/Weight-Intelligence) 分支上的工作流与 [Weight Intelligence 网站](https://boom5426.github.io/Weight-Intelligence/)一起发布。 |
 | 🤗 [Hugging Face 数据集](https://huggingface.co/datasets/Boom5426/WeightCode) | 数据，独立于本仓库托管。 |
 
 ## ⚖️ 许可证

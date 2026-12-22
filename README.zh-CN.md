@@ -10,7 +10,7 @@
 <h3 align="center">🧬 通过权重空间编程为神经网络安装新能力</h3>
 
 <p align="center">
-  <a href="https://gen-verse.github.io/Weight-Intelligence/weightcode/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA-E0963A?style=for-the-badge" alt="项目主页，含交互演示"></a>
+  <a href="https://boom5426.github.io/Weight-Intelligence/#weightcode"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA-E0963A?style=for-the-badge" alt="项目主页，含交互演示"></a>
   <a href="#try-it"><img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E8%AF%95%E7%94%A8-%E5%A4%8D%E5%88%B6%E5%8D%B3%E8%B7%91-258D88?style=for-the-badge" alt="复制命令，在本地运行 WeightCode"></a>
   <a href="#agent-skill"><img src="https://img.shields.io/badge/%E6%99%BA%E8%83%BD%E4%BD%93%E6%8A%80%E8%83%BD-weightcode-405D96?style=for-the-badge" alt="把 WeightCode 当作智能体技能使用"></a>
   <a href="https://arxiv.org/abs/2611.25476"><img src="https://img.shields.io/badge/arXiv-2611.25476-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="在 arXiv 阅读论文"></a>
@@ -366,7 +366,7 @@ export WEIGHTCODE_RUNS=/path/to/store/runs
 | 📜 [`scripts/`](scripts/) | 示例脚本，以及数据、训练、会话、复用和接续程序的驱动脚本。 |
 | 🧪 [`tests/`](tests/) | 基于合成存储的单元测试和集成测试。 |
 | 📄 [`assets/`](assets/) | 论文（`WeightCode.pdf`）和图 1。 |
-| 🌐 [`homepage/`](homepage/) | [项目主页](https://gen-verse.github.io/Weight-Intelligence/weightcode/)，由 [`main`](https://github.com/Gen-Verse/Weight-Intelligence) 分支上的工作流与 [Weight Intelligence 网站](https://gen-verse.github.io/Weight-Intelligence/)一起发布。 |
+| 🌐 [`homepage/`](homepage/) | [项目主页](https://boom5426.github.io/Weight-Intelligence/#weightcode)，由 [`main`](https://github.com/Gen-Verse/Weight-Intelligence) 分支上的工作流与 [Weight Intelligence 网站](https://boom5426.github.io/Weight-Intelligence/)一起发布。 |
 | 🤗 [Hugging Face 数据集](https://huggingface.co/datasets/Boom5426/WeightCode) | 数据，独立于本仓库托管。 |
 
 ## ⚖️ 许可证

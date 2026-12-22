@@ -23,6 +23,14 @@
   <a href="#citation">📝&nbsp;引用</a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="site/assets/img/map-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/map-dark.svg">
+    <img src="site/assets/img/map-light.svg" width="1000" alt="语言模型写出程序 p，运行 p 就把新能力写进训练好的网络，不做梯度更新。WeightCode 改写已有权重：803,975 个权重里写 257 个，完全匹配率从 0% 到 99.8%。ModelCode 增加新的计算：4 个 LLM 中的 3 个从不超过 0.6% 到 100%。BioCode 写进科学模型：AUROC 从 0.70 到 0.84。">
+  </picture>
+</p>
+
 > [!IMPORTANT]
 > **在找 WeightCode 的代码？** 本仓库原名 `Gen-Verse/WeightCode`。代码现在位于
 > **[`WeightCode` 分支](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode)**，提交历史完整保留：
@@ -31,12 +39,12 @@
 > git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode
 > ```
 
+模型训练好之后，想再教它一件新事，通常只能再训一遍：攒数据、跑梯度，还可能把原来会的弄坏。
+我们换一种做法：让语言模型读懂这个网络和要学的东西，写出一段**程序**，把新能力写进网络。
+
 <p align="center">
   <img src="site/assets/img/hero-demo.gif" width="540" alt="动画：语言模型读懂任务，写出程序 p；p 把新能力写进训练好的网络，不做梯度更新。依次展示 WeightCode、ModelCode 和 BioCode。">
 </p>
-
-模型训练好之后，想再教它一件新事，通常只能再训一遍：攒数据、跑梯度，还可能把原来会的弄坏。
-我们换一种做法：让语言模型读懂这个网络和要学的东西，写出一段**程序**，把新能力写进网络。
 
 - ✍️ **由程序写入。** 语言模型只写一次，运行程序时不做梯度更新。
 - 🛡️ **原有能力要过检查。** 保留一次修改之前，先测量网络原来会的有没有受影响。
@@ -45,13 +53,6 @@
 <a id="projects"></a>
 
 ## 🧩 三个项目，同一个想法
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/map-dark.svg">
-    <img src="site/assets/img/map-light.svg" width="1000" alt="项目关系图：main 是总入口和网站；WeightCode 写权重；ModelCode 增加新的运算；BioCode 把这个思路用到科学模型上。">
-  </picture>
-</p>
 
 | | 项目 | 程序写什么 | 论文 | 代码 |
 |:-:|:--|:--|:--|:--|
@@ -68,9 +69,9 @@ BioCode 把这套做法用到科学模型上，从病理图像开始。
 
 | | 关键数字 | 发生了什么 |
 |:--|:-:|:--|
-| 🔵 **WeightCode** | **0% → 99.8%**<br><sub>完全匹配</sub> | 一个只单独见过某个动词的 Transformer，靠一条语法规则学会在组合命令里使用它。程序只写了 257 个权重。 |
-| 🟣 **ModelCode** | **100%** 对比 **≤ 1.4%**<br><sub>答对的测试对</sub> | 写入的模块让 4 个 LLM 中的 3 个答对了状态追踪任务的全部测试对；提示词、LoRA 和改权重都不超过 1.4%。 |
-| 🟢 **BioCode**<br><sub>进行中</sub> | **0.70 → 0.84**<br><sub>AUROC</sub> | 一个病理图像基础模型，在其检测头从未训练过的肿瘤类型上，更能找出正在分裂的细胞。 |
+| 🔵&nbsp;**WeightCode** | **0% → 99.8%**<br><sub>完全匹配</sub> | 一个只单独见过某个动词的 Transformer，靠一条语法规则学会在组合命令里使用它。程序只写了 257 个权重。 |
+| 🟣&nbsp;**ModelCode** | **100%** 对比 **≤&nbsp;1.4%**<br><sub>答对的测试对</sub> | 写入的模块让 4 个 LLM 中的 3 个答对了状态追踪任务的全部测试对；提示词、LoRA 和改权重都不超过 1.4%。 |
+| 🟢&nbsp;**BioCode**<br><sub>进行中</sub> | **0.70 → 0.84**<br><sub>AUROC</sub> | 一个病理图像基础模型，在其检测头从未训练过的肿瘤类型上，更能找出正在分裂的细胞。 |
 
 更多结果、对比和实验条件见[项目主页](https://boom5426.github.io/Weight-Intelligence/)。
 

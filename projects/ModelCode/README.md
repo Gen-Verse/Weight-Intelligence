@@ -21,6 +21,7 @@ step of a sequence. A *model program* specifies new operations, where they attac
 
 | | Qwen3.5-9B | Qwen3-14B | Qwen3.5-27B | Olmo-3-7B |
 |:--|:-:|:-:|:-:|:-:|
+| Unmodified model | 0.0 | 0.0 | 0.6 | 0.0 |
 | Rule and examples in the prompt | 0.0 | 0.0 | 0.0 | 0.0 |
 | LoRA on the teaching examples | 0.2 | 0.8 | 1.4 | 0.2 |
 | Rewriting output rows (weights only) | 0.7 | 0.3 | 0.4 | 0.3 |

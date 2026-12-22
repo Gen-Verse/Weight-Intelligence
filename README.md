@@ -23,6 +23,14 @@
   <a href="#citation">📝&nbsp;Citation</a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="site/assets/img/map-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/map-dark.svg">
+    <img src="site/assets/img/map-light.svg" width="1000" alt="An LLM writes a program p, and running p writes a new capability into a trained network with no gradient steps. WeightCode rewrites existing weights: 0% to 99.8% exact match with 257 of 803,975 weights. ModelCode adds new computation: at most 0.6% to 100% of pairs solved on 3 of 4 LLMs. BioCode writes into scientific models: AUROC 0.70 to 0.84.">
+  </picture>
+</p>
+
 > [!IMPORTANT]
 > **Looking for the WeightCode code?** This repository used to be `Gen-Verse/WeightCode`. The code now lives on the
 > **[`WeightCode` branch](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode)**, with its full history:
@@ -31,13 +39,13 @@
 > git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode
 > ```
 
-<p align="center">
-  <img src="site/assets/img/hero-demo.gif" width="540" alt="Animation: an LLM reads the task knowledge and writes a program p; p writes the new capability into a trained network with no gradient steps. Shown for WeightCode, ModelCode and BioCode.">
-</p>
-
 Once a model is trained, teaching it one more thing usually means training it again: collect data, run gradient steps,
 and risk breaking what already worked. Here a language model reads the network and what it should learn, then writes a
 **program** that puts the new capability into the network.
+
+<p align="center">
+  <img src="site/assets/img/hero-demo.gif" width="540" alt="Animation: an LLM reads the task knowledge and writes a program p; p writes the new capability into a trained network with no gradient steps. Shown for WeightCode, ModelCode and BioCode.">
+</p>
 
 - ✍️ **Written by a program.** An LLM writes it once; running it takes no gradient steps.
 - 🛡️ **Existing behaviour is checked.** What the network already does is measured before an edit is kept.
@@ -46,13 +54,6 @@ and risk breaking what already worked. Here a language model reads the network a
 <a id="projects"></a>
 
 ## 🧩 Three projects, one idea
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/map-dark.svg">
-    <img src="site/assets/img/map-light.svg" width="1000" alt="Project map. main holds the overview and the website. WeightCode writes weights. ModelCode adds operations. BioCode applies the idea to scientific models.">
-  </picture>
-</p>
 
 | | Project | What the program writes | Paper | Code |
 |:-:|:--|:--|:--|:--|
@@ -70,9 +71,9 @@ models, starting with pathology.
 
 | | Headline | What happened |
 |:--|:-:|:--|
-| 🔵 **WeightCode** | **0% → 99.8%**<br><sub>exact match</sub> | A Transformer that had seen a verb only on its own learns to use it inside commands, from a grammar rule. The program writes 257 weights. |
-| 🟣 **ModelCode** | **100%** vs **≤ 1.4%**<br><sub>test pairs solved</sub> | A written module makes 3 of 4 LLMs solve every test pair of a state-tracking task. Prompting, LoRA and weight rewrites stay at or below 1.4%. |
-| 🟢 **BioCode**<br><sub>in progress</sub> | **0.70 → 0.84**<br><sub>AUROC</sub> | A pathology foundation model finds dividing cells better in a tumour type its detector was never trained on. |
+| 🔵&nbsp;**WeightCode** | **0% → 99.8%**<br><sub>exact match</sub> | A Transformer that had seen a verb only on its own learns to use it inside commands, from a grammar rule. The program writes 257 weights. |
+| 🟣&nbsp;**ModelCode** | **100%** vs **≤&nbsp;1.4%**<br><sub>test pairs solved</sub> | A written module makes 3 of 4 LLMs solve every test pair of a state-tracking task. Prompting, LoRA and weight rewrites stay at or below 1.4%. |
+| 🟢&nbsp;**BioCode**<br><sub>in progress</sub> | **0.70 → 0.84**<br><sub>AUROC</sub> | A pathology foundation model finds dividing cells better in a tumour type its detector was never trained on. |
 
 More results, with the comparisons and the conditions, are on the [project page](https://boom5426.github.io/Weight-Intelligence/).
 

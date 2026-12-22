@@ -4,8 +4,9 @@
 
 <p align="center">
   <picture>
+    <source media="(max-width: 600px)" srcset="../site/assets/img/map-phone.svg">
     <source media="(prefers-color-scheme: dark)" srcset="../site/assets/img/map-dark.svg">
-    <img src="../site/assets/img/map-light.svg" width="1000" alt="Project map: WeightCode writes weights, ModelCode adds operations, BioCode applies the idea to scientific models.">
+    <img src="../site/assets/img/map-light.svg" width="1000" alt="An LLM writes a program p, and running p writes a new capability into a trained network with no gradient steps. WeightCode rewrites existing weights: 0% to 99.8% exact match with 257 of 803,975 weights. ModelCode adds new computation: at most 0.6% to 100% of pairs solved on 3 of 4 LLMs. BioCode writes into scientific models: AUROC 0.70 to 0.84.">
   </picture>
 </p>
 

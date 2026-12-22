@@ -14,20 +14,51 @@
   };
   if (STILL) root.classList.add('still');
 
-  /* ---------- nav: solid after hero, progress, active section ---------- */
-  var nav = $('#nav'), hero = $('.hero'), bar = $('.nav-progress i');
+  /* ---------- theme: follows the system until the reader picks one; index.html sets it before the first paint ---------- */
+  var KEY = 'wi-theme', sysDark = window.matchMedia('(prefers-color-scheme: dark)'), themeBtn = $('#theme');
+  var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';   // the target, ahead of the page while a transition runs
+  function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function applyTheme() {
+    var t = theme;
+    root.setAttribute('data-theme', t);
+    $('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0A0F1E' : '#FBFCFE');
+    var label = 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' theme';
+    themeBtn.setAttribute('aria-label', label); themeBtn.title = label;
+    document.dispatchEvent(new CustomEvent('wi:theme', { detail: t }));
+  }
+  function changeTheme(t) {
+    theme = t;
+    if (!document.startViewTransition || REDUCED) { applyTheme(); return; }
+    var v = document.startViewTransition(applyTheme), skip = function () { /* a newer switch replaced this one */ };
+    v.ready.catch(skip); v.finished.catch(skip);
+  }
+  themeBtn.addEventListener('click', function () {
+    var t = theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, t); } catch (e) { /* private mode: the choice lasts for this page */ }
+    changeTheme(t);
+  });
+  sysDark.addEventListener('change', function (e) { if (!saved()) changeTheme(e.matches ? 'dark' : 'light'); });
+  applyTheme();
+
+  /* ---------- nav: solid once the page moves, progress, active section ---------- */
+  var nav = $('#nav'), bar = $('.nav-progress i');
   var links = $$('.nav-links a');
   var targets = links.map(function (a) { return $(a.getAttribute('href')); });
+  var chapters = [['weightcode', 'wc'], ['modelcode', 'mc'], ['biocode', 'bio']].map(function (c) { return [document.getElementById(c[0]), c[1]]; });
   var ticking = false;
   function onScroll() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
-    nav.classList.toggle('solid', y > hero.offsetHeight - 90);
+    nav.classList.toggle('solid', y > 24);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
     var cur = -1;
     targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < window.innerHeight * 0.38) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    // the light behind the page follows the chapter that fills the middle of the screen
+    var mid = window.innerHeight * 0.55, ch = '';
+    chapters.forEach(function (c) { if (!c[0]) return; var r = c[0].getBoundingClientRect(); if (r.top < mid && r.bottom > mid) ch = c[1]; });
+    if (ch !== (root.getAttribute('data-ch') || '')) { if (ch) root.setAttribute('data-ch', ch); else root.removeAttribute('data-ch'); }
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
@@ -114,7 +145,7 @@
     $$('button', s).forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-mode') === String(mode)); });
   };
 
-  /* ---------- heat table: white numbers on full bars ---------- */
+  /* ---------- heat table: mark full bars ---------- */
   $$('.heat-top i').forEach(function (i) {
     if (parseFloat(i.style.getPropertyValue('--v')) >= 90) i.classList.add('hi');
   });

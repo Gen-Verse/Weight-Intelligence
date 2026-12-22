@@ -26,7 +26,7 @@
 })();
 </script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=5">
+<link rel="stylesheet" href="assets/css/site.css?v=6">
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><i class="am-all"></i><i class="am-wc"></i><i class="am-mc"></i><i class="am-bio"></i></div>
@@ -46,6 +46,7 @@
     <a href="#weightcode" class="nl-wc">WeightCode</a>
     <a href="#modelcode" class="nl-mc">ModelCode</a>
     <a href="#biocode" class="nl-bio">BioCode</a>
+    <a href="#next">Next</a>
     <a href="#papers">Papers</a>
   </nav>
   <div class="nav-right">
@@ -74,12 +75,8 @@
       </h1>
       <p class="lede">Once a model is trained, teaching it one more thing usually means training it again: collect data, run gradient steps, and risk breaking what already worked. Here a language model reads the network and what it should learn, then writes a program that puts the new capability straight into the network. No gradient steps, and what it already does is largely kept. The program stays, and reruns on other networks.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://arxiv.org/abs/2611.25476">WeightCode paper<b>arXiv</b></a>
-        <a class="btn btn-line" href="https://github.com/Gen-Verse/Weight-Intelligence">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-        <a class="btn btn-ghost" href="#idea">How it works ↓</a>
+        <a class="btn btn-primary" href="#papers"><span class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Papers and code</a>
+        <a class="btn btn-line" href="#idea">How it works ↓</a>
       </div>
     </div>
 
@@ -90,6 +87,7 @@
           <button type="button" class="on" data-act="0" style="--c: var(--wc)"><b>WeightCode</b>writes weights<i></i></button>
           <button type="button" data-act="1" style="--c: var(--mc)"><b>ModelCode</b>adds computation<i></i></button>
           <button type="button" data-act="2" style="--c: var(--bio)"><b>BioCode</b>scientific models<i></i></button>
+          <a class="act-more" href="#next"><b>More</b>to come</a>
         </div>
       </div>
       <p class="hero-note">
@@ -103,7 +101,7 @@
 <!-- ============================== THREE LAYERS ============================== -->
 <section class="band" id="results">
   <div class="wrap">
-    <p class="kicker reveal">One idea, three layers</p>
+    <p class="kicker reveal">One idea, three projects so far</p>
     <h2 class="reveal">
       Write the weights. Write the computation. Write into scientific models.
     </h2>
@@ -515,7 +513,49 @@
 <section class="band band-next" id="next">
   <div class="wrap">
     <p class="kicker reveal">Where this goes</p>
-    <h2 class="reveal">From installing capabilities to the principles of programming them.</h2>
+    <h2 class="reveal">Three projects so far. <span class="nb">This is only the start.</span></h2>
+    <p class="lead reveal">The filled tiles are the projects on this page. The dashed ones are what we are working on and the questions we want to answer next.</p>
+
+    <div class="slots reveal">
+      <a class="slot on" style="--c: var(--wc)" href="#weightcode">
+        <span class="slot-top"><em>01</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>WeightCode</b><span class="slot-d">Programs write new values into existing weights.</span><span class="slot-s">Paper and code</span>
+      </a>
+      <a class="slot on" style="--c: var(--mc)" href="#modelcode">
+        <span class="slot-top"><em>02</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>ModelCode</b><span class="slot-d">Programs add new computation to a language model.</span><span class="slot-s">Paper coming soon</span>
+      </a>
+      <a class="slot on" style="--c: var(--bio)" href="#biocode">
+        <span class="slot-top"><em>03</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>BioCode</b><span class="slot-d">Programs write into scientific foundation models.</span><span class="slot-s">First result</span>
+      </a>
+      <div class="slot">
+        <span class="slot-top"><em>Open question</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>What can be written</b><span class="slot-d">What can be programmed directly, and when is a readout enough?</span>
+      </div>
+      <div class="slot">
+        <span class="slot-top"><em>Open question</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>Where to write it</b><span class="slot-d">Which part of a network should hold a new capability?</span>
+      </div>
+      <div class="slot">
+        <span class="slot-top"><em>Open question</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>How edits combine</b><span class="slot-d">When do edits compose, and what keeps them from disturbing what already works?</span>
+      </div>
+      <div class="slot wip">
+        <span class="slot-top"><em>In progress</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>Protein language models</b><span class="slot-d">The same approach, tried on models of protein sequences.</span>
+      </div>
+      <div class="slot wip">
+        <span class="slot-top"><em>In progress</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>Single-cell models</b><span class="slot-d">The same approach, tried on models of single cells.</span>
+      </div>
+      <div class="slot etc">
+        <span class="slot-top"><em>To come</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>And so on</b><span class="slot-d">More networks and more kinds of capability.</span>
+      </div>
+    </div>
+
+    <h3 class="road-h reveal">From installing capabilities to the principles of programming them</h3>
     <div class="road reveal">
       <div class="road-step done"><b>Install</b>a rule, demos or images become a capability</div>
       <div class="road-step done"><b>Reuse</b>one program, new networks, no LLM</div>
@@ -523,7 +563,6 @@
       <div class="road-step done"><b>Reprogram</b>swap one matrix, run a new rule</div>
       <div class="road-step"><b>Principles</b>what can be programmed, and where</div>
     </div>
-    <p class="lead lead-next reveal">What can be programmed directly, and when does a readout suffice? Where should a capability be written? How do we keep an edit from interfering with what already works, and when do edits compose? These are the questions we are working on next.</p>
   </div>
 </section>
 
@@ -597,16 +636,17 @@
       </div>
     </div>
     <nav class="footer-links">
-      <a href="https://arxiv.org/abs/2611.25476">arXiv</a>
-      <a href="https://github.com/Gen-Verse/WeightCode">WeightCode code</a>
-      <a href="https://huggingface.co/datasets/Boom5426/WeightCode">Hugging Face</a>
-      <a href="https://github.com/Gen-Verse/Weight-Intelligence">GitHub</a>
+      <a href="#weightcode">WeightCode</a>
+      <a href="#modelcode">ModelCode</a>
+      <a href="#biocode">BioCode</a>
+      <a href="#next">What is next</a>
+      <a href="#papers">Papers and code</a>
       <a href="#top">Back to top ↑</a>
     </nav>
   </div>
 </footer>
 
 <script src="assets/js/site.js?v=5" defer></script>
-<script src="assets/js/anim.js?v=9" defer></script>
+<script src="assets/js/anim.js?v=10" defer></script>
 </body>
 </html>

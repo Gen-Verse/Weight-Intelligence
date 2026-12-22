@@ -106,7 +106,7 @@
   function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
   function loop(now) {
     raf = 0;
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;   // a frame can carry a time from before kick()
     var any = false;
     for (var i = 0; i < anims.length; i++) {
       var a = anims[i];

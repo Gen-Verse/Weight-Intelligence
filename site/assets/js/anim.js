@@ -18,14 +18,33 @@
   function mix(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
   function rgb(c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a === undefined ? 1 : a) + ')'; }
 
-  var C = {
-    wc: hex('#3C5488'), wcL: hex('#86A6F4'), wcS: hex('#D5DEF3'),
-    mc: hex('#7A5195'), mcL: hex('#C39BE6'), mcS: hex('#E7DAF1'),
-    bio: hex('#1F8077'), bioL: hex('#5FD0C2'),
-    red: hex('#C8483F'), sand: hex('#C29A5B'), gray: hex('#A3A9B4'),
-    text: hex('#13161F'), muted: hex('#5A6170'), faint: hex('#8A909C'), line: hex('#E3E5EA'),
-    cellLo: hex('#ECEEF2'), cellHi: hex('#B3B9C5'), white: [255, 255, 255]
+  // one palette per theme; C always holds the one on screen
+  // wcD / mcD = low end of a written value on the matrices, wcS / mcS = the same, softer; on = text on a filled accent
+  var PAL = {
+    light: {
+      wc: hex('#3D5FBF'), wcD: hex('#B9C9F2'), wcS: hex('#D3DEF8'),
+      mc: hex('#7D4FA8'), mcD: hex('#DCC8EE'), mcS: hex('#E8DBF4'),
+      bio: hex('#15776D'),
+      red: hex('#C2413A'), sand: hex('#9A6F22'), sandF: hex('#DDBB78'), gray: hex('#9AA3B5'),
+      text: hex('#161A26'), muted: hex('#4F586C'), faint: hex('#5F687D'), line: hex('#DDE3EE'),
+      cellLo: hex('#EBEEF5'), cellHi: hex('#B1B9C9'),
+      fg: [19, 28, 58], on: [255, 255, 255], card: [255, 255, 255], chip: [255, 255, 255], low: hex('#DCE4F4'), halo: [255, 255, 255], boost: 0.75
+    },
+    dark: {
+      wc: hex('#86A6F4'), wcD: hex('#3C5488'), wcS: hex('#33457C'),
+      mc: hex('#C39BE6'), mcD: hex('#7A5195'), mcS: hex('#4C3769'),
+      bio: hex('#5FD0C2'),
+      red: hex('#F08276'), sand: hex('#DDB06A'), sandF: hex('#C79A55'), gray: hex('#8B94AB'),
+      text: hex('#EEF1FA'), muted: hex('#AAB3C9'), faint: hex('#8A94AD'), line: hex('#2B344E'),
+      cellLo: hex('#1A2138'), cellHi: hex('#4B5574'),
+      fg: [255, 255, 255], on: hex('#0A0F1E'), card: hex('#161D34'), chip: [6, 9, 20], low: [30, 40, 80], halo: [6, 30, 34], boost: 0
+    }
   };
+  var C = { white: [255, 255, 255] };
+  function setPalette() { var p = PAL[document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light']; for (var k in p) C[k] = p[k]; }
+  setPalette();
+  function fg(a) { return rgb(C.fg, a); }                                   // tints and hairlines
+  function ink(a) { return rgb(C.fg, a * (1 + C.boost * (1 - a))); }         // text: dark ink on white needs more weight than white on dark
   var SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
   var MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
   function font(px, w, mono) { return (w || 500) + ' ' + px + 'px ' + (mono ? MONO : SANS); }
@@ -58,6 +77,10 @@
     ctx.lineTo(x1 - hl * Math.cos(a + 0.45), y1 - hl * Math.sin(a + 0.45));
     ctx.closePath(); ctx.fill();
   }
+  function chip(ctx, x, y, w, h, col) {   // label that carries code
+    ctx.fillStyle = rgb(C.chip, 0.92); ctx.strokeStyle = rgb(col, 0.45); ctx.lineWidth = 1;
+    rrect(ctx, x, y, w, h, 7); ctx.fill(); ctx.stroke();
+  }
   function makeMat(rows, cols, seed, sd) {
     var r = rng(seed), m = [];
     for (var i = 0; i < rows; i++) { var row = []; for (var j = 0; j < cols; j++) row.push(clamp(randn(r) * (sd || 0.42), -1, 1)); m.push(row); }
@@ -88,6 +111,7 @@
     for (var i = 0; i < anims.length; i++) {
       var a = anims[i];
       if (!a.visible) continue;
+      if (!a.el.clientWidth) { any = any || !REDUCED; continue; }   // inside a closed tab, until the observer reports it
       if (REDUCED) {
         if (!a.drawn) { a.draw(a.still || 0, 0); a.drawn = true; }
         continue;
@@ -100,6 +124,7 @@
   }
   function redrawAll() { anims.forEach(function (a) { a.drawn = false; }); kick(); }
   window.addEventListener('resize', redrawAll);
+  document.addEventListener('wi:theme', function () { setPalette(); redrawAll(); });
   var byName = {};
   document.addEventListener('wi:seg', function (e) {
     var a = byName[e.detail.name];
@@ -118,7 +143,8 @@
     var host = cv.parentElement;
     var P = 22, S = 16, RAD = 3.5;
     var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-    var HUES = [C.wcL, C.mcL, C.bioL];
+    var HUES = ['wc', 'mc', 'bio'];
+    document.addEventListener('wi:theme', function () { layer = null; dirty = true; });
     var layer = null, lw = 0, lh = 0, ox = 0, oy = 4, dirty = true, blips = [], lastKey = '', free = {};
     function keepOut() {
       // content boxes, in canvas coordinates, that the cells stay clear of
@@ -165,15 +191,15 @@
         var col, a;
         if (I > th * 0.9 + 0.12) {
           var tint = hsh(i + 7.1, j + 3.3);
-          col = tint < 0.05 ? C.mcL : tint < 0.075 ? C.bioL : [112, 132, 226];
+          col = tint < 0.05 ? C.mc : tint < 0.075 ? C.bio : [112, 132, 226];
           a = I > 0.8 ? 0.2 : I > 0.6 ? 0.14 : I > 0.4 ? 0.09 : 0.055;
-        } else { col = [255, 255, 255]; a = 0.018; }
+        } else { col = C.fg; a = C.boost ? 0.026 : 0.018; }
         c.fillStyle = rgb(col, a); rrect(c, x, y, S, S, RAD); c.fill();
       }
     }
     function blip(i, j, dur, peak) {
       if (!free[i + ',' + j]) return;
-      blips.push({ x: ox + i * P, y: oy + j * P, t0: performance.now() / 1000, dur: dur, peak: peak, col: HUES[(Math.random() * 3) | 0] });
+      blips.push({ x: ox + i * P, y: oy + j * P, t0: performance.now() / 1000, dur: dur, peak: peak, col: C[HUES[(Math.random() * 3) | 0]] });
       if (blips.length > 40) blips.shift();
     }
     var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
@@ -216,27 +242,26 @@
     if (!cv) return;
     var btns = Array.prototype.slice.call(document.querySelectorAll('#heroStage [data-act]'));
     var VW = 460, ACT = 7.6, act = 0, t0 = 0, A = null;
-    var RED = [240, 130, 118], WHITE = [255, 255, 255];
     var NR = 10, NC = 14, NX = 52, NY = 112, CP = 18, CS = 14;
     var BASE = makeMat(NR, NC, 61, 0.45);
     var WV = []; for (var q = 0; q < NC; q++) WV.push(0.45 + 0.55 * Math.abs(Math.sin(q * 0.83 + 0.4)));
     function rowY(r) { return NY + r * 16 + 7 * Math.floor(r / 2); }
     var NET_R = NX + (NC - 1) * CP + CS, NET_B = rowY(NR - 1) + CS;
     var ACTS = [
-      { col: C.wcL, rows: [0, NR - 1],
+      { col: 'wc', rows: [0, NR - 1],
         label: 'task knowledge', know: ['rule:  x twice \u2192 x x'], mono: true,
         net: 'trained Transformer',
         r1: 'weights written', v1: 257,
         in1: 'jump twice', bad: '\u2717', good: 'JUMP JUMP \u2713',
         line2: 'walk twice \u2192 WALK WALK \u2713   unchanged',
         stat: 'exact match 0% \u2192 99.8%' },
-      { col: C.mcL, module: true,
+      { col: 'mc', module: true,
         label: 'task knowledge', know: ['rule: 8 states \u00d7 4 operations'],
         net: 'frozen host LLM',
         in1: 'A J K', bad: '\u2717', good: 'G \u2713',
         line2: 'prompting, LoRA, weight rewrites: \u2264 1.4%',
         stat: '3 of 4 LLMs: 100%' },
-      { col: C.bioL, rows: [3], thumb: true,
+      { col: 'bio', rows: [3], thumb: true,
         label: 'task knowledge', know: ['labelled images of', 'a new tumour type'],
         net: 'pathology ViT, 32 blocks',
         r1: 'block written', v1: '23 / 32',
@@ -250,7 +275,7 @@
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () { setAct(i, A ? A.t : 0); if (A) A.drawn = false; kick(); });
     });
-    function txt(ctx, s, x, y, px, w, col, al, align, mono) { text(ctx, s, x, y, font(px, w, mono), rgb(col, al), align); }
+    function txt(ctx, s, x, y, px, w, col, al, align, mono) { text(ctx, s, x, y, font(px, w, mono), col === C.fg ? ink(al) : rgb(col, al), align); }
     function thumb(ctx, x, y, s) {
       ctx.save(); rrect(ctx, x, y, s, s, 5); ctx.clip();
       ctx.fillStyle = '#EBC3D8'; ctx.fillRect(x, y, s, s);
@@ -258,7 +283,7 @@
       for (var i = 0; i < 9; i++) { ctx.fillStyle = 'rgba(96,62,150,.8)'; ctx.beginPath(); ctx.ellipse(x + r() * s, y + r() * s, 2.4 + r() * 1.6, 1.8 + r(), r() * 3, 0, TAU); ctx.fill(); }
       ctx.fillStyle = 'rgba(40,22,84,.95)'; for (i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(x + s * 0.62 + (i - 2.5) * 1.6, y + s * 0.4 + Math.sin(i) * 1.5, 1.3, 0, TAU); ctx.fill(); }
       ctx.restore();
-      ctx.strokeStyle = rgb(C.bioL, 0.9); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x + s * 0.62, y + s * 0.4, 6.5, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = rgb(C.bio, 0.9); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x + s * 0.62, y + s * 0.4, 6.5, 0, TAU); ctx.stroke();
     }
 
     A = add(cv, {
@@ -271,7 +296,7 @@
           if (lt >= ACT) { setAct((act + 1) % ACTS.length, t0 + ACT * Math.floor(lt / ACT)); lt = T - t0; }
           if (btns[act]) btns[act].style.setProperty('--p', clamp(lt / ACT).toFixed(3));
         }
-        var D = ACTS[act], AC = D.col;
+        var D = ACTS[act], AC = C[D.col], WHITE = C.fg, RED = C.red;
         var g = fit(cv), ctx = g.ctx, s = g.w / VW;
         ctx.scale(s, s);
 
@@ -281,20 +306,20 @@
         var busy = lt > 0.6 && lt < 3.3;
 
         // ---- frames that stay between acts
-        ctx.fillStyle = 'rgba(255,255,255,.035)'; ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1;
+        ctx.fillStyle = fg(0.035); ctx.strokeStyle = fg(0.1); ctx.lineWidth = 1;
         rrect(ctx, 16, 16, 226, 64, 12); ctx.fill(); ctx.stroke();
         rrect(ctx, 16, 318, 428, 86, 12); ctx.fill(); ctx.stroke();
         // LLM box
         var llmA = 1 - 0.62 * dm * fa;
         ctx.globalAlpha = llmA;
-        ctx.fillStyle = 'rgba(255,255,255,.05)'; rrect(ctx, 290, 16, 154, 64, 12); ctx.fill();
-        ctx.strokeStyle = busy ? rgb(AC, 0.5 + 0.3 * Math.sin(T * 6)) : 'rgba(255,255,255,.12)'; ctx.lineWidth = busy ? 1.6 : 1; ctx.stroke();
+        ctx.fillStyle = fg(0.05); rrect(ctx, 290, 16, 154, 64, 12); ctx.fill();
+        ctx.strokeStyle = busy ? rgb(AC, 0.5 + 0.3 * Math.sin(T * 6)) : fg(0.13); ctx.lineWidth = busy ? 1.6 : 1; ctx.stroke();
         txt(ctx, 'LLM', 367, 46, 17, 750, WHITE, 0.95, 'center');
         var sub = lt > 3.3 ? 'not needed at run time' : busy ? 'writes program p' : 'frozen';
         txt(ctx, sub, 367, 66, 11.5, 550, busy ? AC : WHITE, busy ? 0.9 : 0.5, 'center');
         ctx.globalAlpha = 1;
         // arrow card -> LLM
-        arrow(ctx, 250, 48, 282, 48, 'rgba(255,255,255,.22)', 1.2, 6);
+        arrow(ctx, 250, 48, 282, 48, ink(0.24), 1.2, 6);
 
         // ---- network base
         txt(ctx, D.net, NX, 102, 11.5, 600, WHITE, 0.45 * fa + 0.1);
@@ -304,7 +329,7 @@
         for (var r = 0; r < NR; r++) for (var c = 0; c < NC; c++) {
           var x = NX + c * CP, y = rowY(r), v = BASE[r][c];
           var al = 0.05 + 0.17 * Math.abs(v), pk = pulseOn ? Math.max(0, 1 - Math.abs(y + 7 - pulseY) / 18) * fa : 0;
-          ctx.fillStyle = pk > 0 ? rgb(mix(WHITE, AC, 0.6), al + 0.5 * pk) : 'rgba(255,255,255,' + al.toFixed(3) + ')';
+          ctx.fillStyle = pk > 0 ? rgb(mix(WHITE, AC, 0.6), al + 0.5 * pk) : fg(al.toFixed(3));
           rrect(ctx, x, y, CS, CS, 3); ctx.fill();
         }
 
@@ -333,7 +358,7 @@
           var px = (1 - e) * (1 - e) * sx0 + 2 * (1 - e) * e * cx + e * e * tx, py = (1 - e) * (1 - e) * sy0 + 2 * (1 - e) * e * cy + e * e * ty;
           ctx.globalAlpha = fa * (1 - wr);
           ctx.shadowColor = rgb(AC, 0.8); ctx.shadowBlur = 14;
-          ctx.fillStyle = 'rgba(10,15,30,.96)'; rrect(ctx, px - 20, py - 13, 40, 26, 8); ctx.fill();
+          ctx.fillStyle = rgb(C.chip, 0.96); rrect(ctx, px - 20, py - 13, 40, 26, 8); ctx.fill();
           ctx.shadowBlur = 0;
           ctx.strokeStyle = rgb(AC); ctx.lineWidth = 1.5; ctx.stroke();
           txt(ctx, 'p', px, py + 5, 15, 700, AC, 1, 'center', true);
@@ -346,7 +371,7 @@
             for (var c2 = 0; c2 < NC; c2++) {
               if (wr <= c2 / NC) continue;
               var fl = clamp(1 - (wr - c2 / NC) * 4) * 0.7;
-              var col = mix(mix([30, 40, 80], AC, WV[c2]), WHITE, fl);
+              var col = mix(mix(C.low, AC, WV[c2]), C.white, fl);
               ctx.fillStyle = rgb(col, 0.95); rrect(ctx, NX + c2 * CP, rowY(rw), CS, CS, 3); ctx.fill();
             }
             if (wr >= 1) { ctx.strokeStyle = rgb(AC, 0.55); ctx.lineWidth = 1; rrect(ctx, NX - 3, rowY(rw) - 3, NET_R - NX + 6, CS + 6, 5); ctx.stroke(); }
@@ -369,13 +394,13 @@
           ctx.strokeStyle = rgb(AC, 0.75); ctx.lineWidth = 1.4;
           ctx.beginPath(); ctx.moveTo(NET_R + 4, yIn); ctx.bezierCurveTo(NET_R + 26, yIn, ml - 22, my + mh - 24, ml, my + mh - 24); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(ml, my + 24); ctx.bezierCurveTo(ml - 22, my + 24, NET_R + 26, yOut, NET_R + 4, yOut); ctx.stroke();
-          ctx.fillStyle = 'rgba(122,81,149,.28)'; rrect(ctx, ml, my, mw, mh, 12); ctx.fill();
+          ctx.fillStyle = rgb(AC, 0.14); rrect(ctx, ml, my, mw, mh, 12); ctx.fill();
           ctx.strokeStyle = rgb(AC); ctx.lineWidth = 1.6; ctx.stroke();
           txt(ctx, 'new module', mx, my + 26, 13, 700, AC, 1, 'center');
           txt(ctx, 's\u2032 = T \u00b7 vec(o \u2297 s)', mx, my + 50, 11, 500, WHITE, 0.75, 'center');
           var stIdx = tp > 0 ? [0, 3, 6][Math.min(2, Math.floor(tp * 3))] : (af > 0 ? 6 : -1);
           for (var k2 = 0; k2 < 8; k2++) {
-            ctx.fillStyle = k2 === stIdx ? rgb(AC) : 'rgba(195,155,230,.18)';
+            ctx.fillStyle = k2 === stIdx ? rgb(AC) : rgb(AC, 0.2);
             rrect(ctx, mx - 45 + k2 * 11.5, my + 66, 9, 9, 2.5); ctx.fill();
           }
           txt(ctx, 'state', mx, my + 100, 10.5, 600, AC, 0.7, 'center');
@@ -511,16 +536,16 @@
         var cs = u - 2, totalW = (D + 1 + H) * u + 70, x0 = Math.max(4, (w - totalW) / 2), y0 = 22;
         var xb = x0 + D * u + 14, x2 = xb + u + 56;
         var pf = clamp((lt - actT.free) / 0.35), p1 = clamp((lt - actT.w1) / 0.8), pb = clamp((lt - actT.b1) / 0.35), p2 = clamp((lt - actT.w2) / 0.8);
-        var lab = 'rgba(255,255,255,.5)';
+        var lab = ink(0.5);
         text(ctx, 'W1', x0, 12, font(11, 600, true), lab);
         text(ctx, 'b1', xb, 12, font(11, 600, true), lab);
         text(ctx, 'W2', x2, 12, font(11, 600, true), lab);
         function cell(x, y, v, wr, flash, col) {
           if (wr) {
-            var c = mix(col ? C.mc : C.wc, col ? C.mcL : C.wcL, 0.3 + 0.7 * Math.abs(v));
+            var c = mix(col ? C.mcD : C.wcD, col ? C.mc : C.wc, 0.3 + 0.7 * Math.abs(v));
             if (flash > 0) c = mix(c, C.white, flash * 0.7);
             ctx.fillStyle = rgb(c, 0.96);
-          } else ctx.fillStyle = 'rgba(255,255,255,' + (0.05 + 0.2 * Math.abs(v)).toFixed(3) + ')';
+          } else ctx.fillStyle = fg((0.05 + 0.2 * Math.abs(v)).toFixed(3));
           ctx.fillRect(x, y, cs, cs);
         }
         // W1
@@ -537,27 +562,27 @@
         }
         // idle-unit outlines
         if (pf > 0) {
-          ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,' + (0.55 * pf) + ')';
+          ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.strokeStyle = ink(0.55 * pf);
           [J1, J2].forEach(function (jj) {
             ctx.strokeRect(x0 - 2.5, y0 + jj * u - 2.5, D * u + 3, u + 3);
             ctx.strokeRect(x2 + jj * u - 2.5, y0 - 2.5, u + 3, D * u + 3);
           });
           ctx.setLineDash([]);
-          text(ctx, 'j1', x0 - 6, y0 + J1 * u + cs - 1, font(10, 600, true), 'rgba(255,255,255,' + 0.7 * pf + ')', 'right');
-          text(ctx, 'j2', x0 - 6, y0 + J2 * u + cs - 1, font(10, 600, true), 'rgba(255,255,255,' + 0.45 * pf + ')', 'right');
-          text(ctx, 'j1', x2 + J1 * u + cs / 2, y0 + D * u + 12, font(10, 600, true), 'rgba(255,255,255,' + 0.7 * pf + ')', 'center');
+          text(ctx, 'j1', x0 - 6, y0 + J1 * u + cs - 1, font(10, 600, true), ink(0.7 * pf), 'right');
+          text(ctx, 'j2', x0 - 6, y0 + J2 * u + cs - 1, font(10, 600, true), ink(0.45 * pf), 'right');
+          text(ctx, 'j1', x2 + J1 * u + cs / 2, y0 + D * u + 12, font(10, 600, true), ink(0.7 * pf), 'center');
         }
         // connector: unit j1 becomes a gate
         var pc = clamp((lt - actT.w2 - 0.85) / 0.6);
         if (pc > 0) {
           var ax = xb + u + 6, ay = y0 + J1 * u + cs / 2, bx = x2 - 8, by = ay;
-          ctx.strokeStyle = rgb(C.wcL, 0.8 * pc); ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = rgb(C.wc, 0.8 * pc); ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
           ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lerp(ax, bx, pc), by); ctx.stroke(); ctx.setLineDash([]);
           if (pc >= 1) {
             ctx.font = font(10.5, 600); var lb = 'gate';
             var lw = ctx.measureText(lb).width + 12, lx = (ax + bx) / 2 - lw / 2;
-            ctx.fillStyle = 'rgba(10,15,30,.9)'; rrect(ctx, lx, ay - 9, lw, 18, 5); ctx.fill();
-            text(ctx, lb, (ax + bx) / 2, ay + 4, font(10.5, 600), rgb(C.wcL), 'center');
+            ctx.fillStyle = rgb(C.chip, 0.92); rrect(ctx, lx, ay - 9, lw, 18, 5); ctx.fill();
+            text(ctx, lb, (ax + bx) / 2, ay + 4, font(10.5, 600), rgb(C.wc), 'center');
           }
         }
         ctx.globalAlpha = 1;
@@ -619,7 +644,7 @@
         }
         for (var i = 0; i < G.rows; i++) for (var j = 0; j < G.cols; j++) {
           var base = mix(C.cellLo, C.cellHi, Math.min(1, Math.abs(M[i][j]) * 1.15));
-          var col = mix(base, C.sand, clamp(cum[i][j] * 1.6) * 0.75);
+          var col = mix(base, C.sandF, clamp(cum[i][j] * 1.6) * 0.75);
           if (!REDUCED && lt < PER - 1.2 && r() < 0.18) col = mix(col, C.white, 0.35);
           ctx.fillStyle = rgb(col); rrect(ctx, G.x + j * G.u, G.y + i * G.u, G.cs, G.cs, 2); ctx.fill();
         }
@@ -663,8 +688,8 @@
         var fs = w < 330 ? 10.5 : 11.5;
         ctx.font = font(fs, 600, true);
         var cwid = Math.min(ctx.measureText(CODE).width + 18, G.x - 36), cy = G.y + ROW * G.u + G.cs / 2 - 13;
-        ctx.fillStyle = 'rgba(10,15,30,.92)'; rrect(ctx, 10, cy, cwid, 26, 7); ctx.fill();
-        text(ctx, CODE.slice(0, n), 19, cy + 17.5, font(fs, 600, true), rgb(C.wcL));
+        chip(ctx, 10, cy, cwid, 26, C.wc);
+        text(ctx, CODE.slice(0, n), 19, cy + 17.5, font(fs, 600, true), rgb(C.wc));
         if (pw > 0) arrow(ctx, 10 + cwid + 4, cy + 13, G.x - 7, cy + 13, rgb(C.wc, 0.75 * (1 - undo)), 1.4, 6);
         var label = undo > 0.3 ? 'unloaded: original weights restored' : '1 program run, 0 gradient steps';
         text(ctx, 'program: one row, exact values', 14, 24, font(11.5, 600), rgb(C.faint));
@@ -775,9 +800,8 @@
         }
         // program chip
         var px = sx, py = narrow ? 10 : sy - 52, pw = 92;
-        ctx.fillStyle = rerun ? 'rgba(10,15,30,.92)' : rgb(C.line);
-        rrect(ctx, px, py, pw, 26, 7); ctx.fill();
-        text(ctx, rerun ? 'program p' : '\u0394W ' + 'copied', px + pw / 2, py + 17, font(12, 650, true), rerun ? rgb(C.wcL) : rgb(C.muted), 'center');
+        chip(ctx, px, py, pw, 26, rerun ? C.wc : C.gray);
+        text(ctx, rerun ? 'program p' : '\u0394W ' + 'copied', px + pw / 2, py + 17, font(12, 650, true), rerun ? rgb(C.wc) : rgb(C.muted), 'center');
         // targets
         var tx0 = narrow ? sx : sx + COLS * su + 48, avail = w - tx0 - 16;
         var per = narrow ? 5 : 3, gapX = narrow ? 8 : 14;
@@ -808,7 +832,7 @@
             var mxp = (fx0 + fx1) / 2, myp = Math.min(fy0, fy1) - 40;
             var qx = (1 - e) * (1 - e) * fx0 + 2 * (1 - e) * e * mxp + e * e * fx1, qy = (1 - e) * (1 - e) * fy0 + 2 * (1 - e) * e * myp + e * e * fy1;
             ctx.fillStyle = rerun ? rgb(C.wc) : rgb(C.muted); ctx.beginPath(); ctx.arc(qx, qy, 4, 0, TAU); ctx.fill();
-            ctx.fillStyle = rerun ? rgb(C.wcL, 0.25) : rgb(C.muted, 0.15); ctx.beginPath(); ctx.arc(qx, qy, 9, 0, TAU); ctx.fill();
+            ctx.fillStyle = rerun ? rgb(C.wc, 0.25) : rgb(C.muted, 0.15); ctx.beginPath(); ctx.arc(qx, qy, 9, 0, TAU); ctx.fill();
           }
           if (wr >= 1) text(ctx, rerun ? '\u2713' : '\u2248 0', gx + tw + 2, gy - 4, font(12, 700), rerun ? rgb(C.wc) : rgb(C.red), 'right');
         });
@@ -872,7 +896,7 @@
           var a = inP(p); if (a <= 0) return;
           var on = p.x > T0 ? open : 0, xx = p.x - (p.x > T0 ? shift * 3.75 : 0);
           var col = mix(C.gray, C.wc, on);
-          if (shift > 0 && p.x > T0) { ctx.strokeStyle = rgb(C.wcL, 0.35 * (1 - shift * 0.5)); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(p.x), laneN + (p.j - 0.5) * 16); ctx.lineTo(X(xx), laneN + (p.j - 0.5) * 16); ctx.stroke(); }
+          if (shift > 0 && p.x > T0) { ctx.strokeStyle = rgb(C.wc, 0.35 * (1 - shift * 0.5)); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(p.x), laneN + (p.j - 0.5) * 16); ctx.lineTo(X(xx), laneN + (p.j - 0.5) * 16); ctx.stroke(); }
           ctx.fillStyle = rgb(col, 0.9 * a); ctx.beginPath(); ctx.arc(X(xx), laneN + (p.j - 0.5) * 16 - (1 - ease(a)) * 30, 4, 0, TAU); ctx.fill();
         });
         if (shift > 0.5) text(ctx, 'noise shift removed', X(2.2), laneN + 26, font(11.5, 650), rgb(C.wc, clamp((shift - 0.5) * 2)), 'center');
@@ -952,7 +976,7 @@
         // stream
         ctx.strokeStyle = rgb(C.line); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hx, yEmb); ctx.lineTo(hx, yOut + bh); ctx.stroke();
         function box(y, label, sub, col) {
-          ctx.fillStyle = '#fff'; ctx.strokeStyle = col || rgb(C.line); ctx.lineWidth = 1.2;
+          ctx.fillStyle = rgb(C.card); ctx.strokeStyle = col || fg(0.17); ctx.lineWidth = 1.2;
           rrect(ctx, hx - bw / 2, y, bw, bh, 8); ctx.fill(); ctx.stroke();
           text(ctx, label, hx, y + bh / 2 + 4, font(12, 600), rgb(C.text), 'center');
           if (sub && !narrow) text(ctx, sub, hx - bw / 2 - 10, y + bh / 2 + 4, font(11, 500), rgb(C.faint), 'right');
@@ -968,14 +992,14 @@
           var a = clamp((lt - 0.2 - i * 0.55) / 0.3);
           ctx.globalAlpha = a; ctx.fillStyle = i === 0 ? rgb(C.text) : rgb(C.mc, 0.12); ctx.strokeStyle = rgb(C.mc, 0.4);
           rrect(ctx, tx0 + i * (tw + 6), yIn - 12 + (1 - a) * 8, tw, 24, 6); ctx.fill(); if (i) ctx.stroke();
-          text(ctx, o, tx0 + i * (tw + 6) + tw / 2, yIn + 4 + (1 - a) * 8, font(13, 700, true), i === 0 ? '#fff' : rgb(C.mc), 'center');
+          text(ctx, o, tx0 + i * (tw + 6) + tw / 2, yIn + 4 + (1 - a) * 8, font(13, 700, true), i === 0 ? rgb(C.on) : rgb(C.mc), 'center');
           ctx.globalAlpha = 1;
         });
         arrow(ctx, hx, yIn - 16, hx, yEmb + bh + 4, rgb(C.faint), 1.3, 6);
         // module
         var mw = narrow ? 130 : 156, mx = w - mw / 2 - (narrow ? 12 : 26), my = yBL - 4, mh = 92, ma = loaded ? 1 : 0.35;
         ctx.globalAlpha = ma;
-        ctx.fillStyle = loaded ? rgb(C.mcS, 0.55) : 'rgba(255,255,255,0)'; ctx.strokeStyle = rgb(C.mc); ctx.lineWidth = 1.6;
+        ctx.fillStyle = loaded ? rgb(C.mcS, 0.5) : 'rgba(255,255,255,0)'; ctx.strokeStyle = rgb(C.mc); ctx.lineWidth = 1.6;
         if (!loaded) ctx.setLineDash([5, 4]);
         rrect(ctx, mx - mw / 2, my, mw, mh, 12); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
         text(ctx, 'added: recurrent scan', mx, my + 18, font(narrow ? 10.5 : 11.5, 700), rgb(C.mc), 'center');
@@ -1015,7 +1039,7 @@
           var good = loaded;
           ctx.fillStyle = good ? rgb(C.mc) : rgb(C.line);
           rrect(ctx, ox - 22, oy - 14, 44, 28, 8); ctx.fill();
-          text(ctx, good ? sq.out : '?', ox, oy + 5, font(15, 700, true), good ? '#fff' : rgb(C.muted), 'center');
+          text(ctx, good ? sq.out : '?', ox, oy + 5, font(15, 700, true), good ? rgb(C.on) : rgb(C.muted), 'center');
           text(ctx, good ? '\u2713 ' + sq.ops.join(' ') + ' \u2192 ' + sq.out : 'bare host: 0% of pairs', ox + 34, oy + 5, font(12, 650), good ? rgb(C.mc) : rgb(C.red));
           ctx.globalAlpha = 1;
         }
@@ -1046,7 +1070,7 @@
         text(ctx, 'T  (8 \u00d7 32)', left, top - 38, font(13, 700, true), rgb(C.mc));
         text(ctx, 'columns: operation \u00d7 current state \u00b7 rows: next state', left, top - 20, font(11, 500), rgb(C.faint));
         ['J', 'K', 'L', 'M'].forEach(function (o, i) {
-          ctx.fillStyle = i % 2 ? 'rgba(122,81,149,0.035)' : 'rgba(122,81,149,0.07)';
+          ctx.fillStyle = i % 2 ? rgb(C.mc, 0.028) : rgb(C.mc, 0.06);
           ctx.fillRect(left + i * opsW - 1, top - 4, opsW, gridH + 8);
           text(ctx, o, left + i * opsW + opsW / 2, top + gridH + 22, font(12, 700, true), rgb(C.mc), 'center');
         });
@@ -1155,15 +1179,16 @@
         if (scan < 1) {
           var cx = cur % N, cy = Math.floor(cur / N);
           ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(x0 + cx * ps, y0 + cy * ps, ps, ps);
-          ctx.strokeStyle = rgb(C.bio); ctx.lineWidth = 2; ctx.strokeRect(x0 + cx * ps + 1, y0 + cy * ps + 1, ps - 2, ps - 2);
+          ctx.strokeStyle = 'rgba(6,30,34,.85)'; ctx.lineWidth = 2; ctx.strokeRect(x0 + cx * ps + 1, y0 + cy * ps + 1, ps - 2, ps - 2);
         }
         ctx.restore();
         mitoses.forEach(function (m) {
           var idx = Math.floor(m[1] * N) * N + Math.floor(m[0] * N);
           if (idx <= cur || scan >= 1) {
             var age = REDUCED ? 1 : clamp((scan * N * N - idx) / 3);
-            ctx.strokeStyle = rgb(C.bio, 0.9); ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(x0 + m[0] * S, y0 + m[1] * S, 17 + (1 - ease(age)) * 10, 0, TAU); ctx.stroke();
+            ctx.beginPath(); ctx.arc(x0 + m[0] * S, y0 + m[1] * S, 17 + (1 - ease(age)) * 10, 0, TAU);
+            ctx.strokeStyle = rgb(C.halo, 0.8); ctx.lineWidth = 5; ctx.stroke();
+            ctx.strokeStyle = rgb(C.bio); ctx.lineWidth = 2.2; ctx.stroke();
           }
         });
         text(ctx, '\u25cb dividing cell (mitosis)', x0, y0 + S + 22, font(11.5, 650), rgb(C.bio));

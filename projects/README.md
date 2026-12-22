@@ -12,6 +12,6 @@
 
 | Project | What the program writes | Status |
 |:--|:--|:--|
-| 🔵 [WeightCode](WeightCode) | New values for weights the network already has | [paper](https://arxiv.org/abs/2611.25476), [code](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode) and [data](https://huggingface.co/datasets/Boom5426/WeightCode) are out |
+| 🔵 [WeightCode](WeightCode) | New values for weights the network already has | [paper](https://arxiv.org/abs/2611.25476), [code](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode) and [data](https://huggingface.co/datasets/Boom5426/WeightCode) are out |
 | 🟣 [ModelCode](ModelCode) | New operations, where they attach, and their parameters | opens with the paper |
 | 🟢 [BioCode](BioCode) | The same, inside scientific foundation models | in progress |

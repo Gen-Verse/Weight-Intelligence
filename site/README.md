@@ -14,4 +14,4 @@ on that project's branch:
 | Address | Source |
 |:--|:--|
 | [`/`](https://boom5426.github.io/Weight-Intelligence/) | `site/` on `main` |
-| [`/weightcode/`](https://boom5426.github.io/Weight-Intelligence/weightcode/) | [`homepage/` on `WeightCode`](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode/homepage) |
+| [`/weightcode/`](https://boom5426.github.io/Weight-Intelligence/weightcode/) | [`homepage/` on `WeightCode`](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode/homepage) |

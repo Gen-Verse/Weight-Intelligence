@@ -3,7 +3,7 @@ message: "If you use this work, please cite the WeightCode paper below."
 title: "Weight Intelligence"
 type: software
 url: "https://boom5426.github.io/Weight-Intelligence/"
-repository-code: "https://github.com/Gen-Verse/Weight-Intelligence"
+repository-code: "https://github.com/Boom5426/Weight-Intelligence"
 authors: &authors
   - given-names: Bo
     family-names: Li

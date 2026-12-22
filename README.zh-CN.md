@@ -3,7 +3,7 @@
 <h3 align="center">神经网络的能力，可以写进去，而不只是训练出来。</h3>
 
 <p align="center">
-  <a href="https://gen-verse.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="项目主页"></a>
+  <a href="https://boom5426.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="项目主页"></a>
   <a href="https://arxiv.org/abs/2611.25476"><img src="https://img.shields.io/badge/arXiv-2611.25476-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="WeightCode 论文"></a>
   <a href="https://huggingface.co/datasets/Boom5426/WeightCode"><img src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE-Hugging_Face-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Hugging Face 数据集"></a>
   <a href="https://github.com/Gen-Verse/Weight-Intelligence"><img src="https://img.shields.io/github/stars/Gen-Verse/Weight-Intelligence?style=for-the-badge&amp;logo=github&amp;label=Stars&amp;color=181717" alt="GitHub star 数"></a>
@@ -72,7 +72,7 @@ BioCode 把这套做法用到科学模型上，从病理图像开始。
 | 🟣 **ModelCode** | **100%** 对比 **≤ 1.4%**<br><sub>答对的测试对</sub> | 写入的模块让 4 个 LLM 中的 3 个答对了状态追踪任务的全部测试对；提示词、LoRA 和改权重都不超过 1.4%。 |
 | 🟢 **BioCode**<br><sub>进行中</sub> | **0.70 → 0.84**<br><sub>AUROC</sub> | 一个病理图像基础模型，在其检测头从未训练过的肿瘤类型上，更能找出正在分裂的细胞。 |
 
-更多结果、对比和实验条件见[项目主页](https://gen-verse.github.io/Weight-Intelligence/)。
+更多结果、对比和实验条件见[项目主页](https://boom5426.github.io/Weight-Intelligence/)。
 
 <a id="try-it"></a>
 

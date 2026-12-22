@@ -9,7 +9,7 @@
 
 **Model programming for biological foundation models** &nbsp;·&nbsp; work in progress
 
-[🌐 Preview on the project page](https://gen-verse.github.io/Weight-Intelligence/#biocode)
+[🌐 Preview on the project page](https://boom5426.github.io/Weight-Intelligence/#biocode)
 
 We asked a language model to program a pathology foundation model (Virchow2, a 631M-parameter ViT) so that it finds
 dividing cells in a tumour type its detector was never trained on. The program takes no gradient steps. It builds its

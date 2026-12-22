@@ -9,7 +9,7 @@
 
 **Installing New Computation into Pretrained Language Models via Model Programming**
 
-📄 Paper: coming soon &nbsp;·&nbsp; 💻 Code: the `ModelCode` branch opens with the paper &nbsp;·&nbsp; [🌐 Preview on the project page](https://gen-verse.github.io/Weight-Intelligence/#modelcode)
+📄 Paper: coming soon &nbsp;·&nbsp; 💻 Code: the `ModelCode` branch opens with the paper &nbsp;·&nbsp; [🌐 Preview on the project page](https://boom5426.github.io/Weight-Intelligence/#modelcode)
 
 Rewriting weights redirects what a network already computes. It cannot add, for example, a state that updates at every
 step of a sequence. A *model program* specifies new operations, where they attach, and how every parameter is computed:

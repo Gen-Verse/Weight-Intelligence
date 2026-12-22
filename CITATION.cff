@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite the WeightCode paper below."
 title: "Weight Intelligence"
 type: software
-url: "https://gen-verse.github.io/Weight-Intelligence/"
+url: "https://boom5426.github.io/Weight-Intelligence/"
 repository-code: "https://github.com/Gen-Verse/Weight-Intelligence"
 authors: &authors
   - given-names: Bo

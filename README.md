@@ -3,7 +3,7 @@
 <h3 align="center">Neural network capabilities can be <em>written</em>, not only trained.</h3>
 
 <p align="center">
-  <a href="https://gen-verse.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/Project_page-Live_demo-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="Project page"></a>
+  <a href="https://boom5426.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/Project_page-Live_demo-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="Project page"></a>
   <a href="https://arxiv.org/abs/2611.25476"><img src="https://img.shields.io/badge/arXiv-2611.25476-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="WeightCode on arXiv"></a>
   <a href="https://huggingface.co/datasets/Boom5426/WeightCode"><img src="https://img.shields.io/badge/Data-Hugging_Face-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Data on Hugging Face"></a>
   <a href="https://github.com/Gen-Verse/Weight-Intelligence"><img src="https://img.shields.io/github/stars/Gen-Verse/Weight-Intelligence?style=for-the-badge&amp;logo=github&amp;label=Stars&amp;color=181717" alt="GitHub stars"></a>
@@ -74,7 +74,7 @@ models, starting with pathology.
 | 🟣 **ModelCode** | **100%** vs **≤ 1.4%**<br><sub>test pairs solved</sub> | A written module makes 3 of 4 LLMs solve every test pair of a state-tracking task. Prompting, LoRA and weight rewrites stay at or below 1.4%. |
 | 🟢 **BioCode**<br><sub>in progress</sub> | **0.70 → 0.84**<br><sub>AUROC</sub> | A pathology foundation model finds dividing cells better in a tumour type its detector was never trained on. |
 
-More results, with the comparisons and the conditions, are on the [project page](https://gen-verse.github.io/Weight-Intelligence/).
+More results, with the comparisons and the conditions, are on the [project page](https://boom5426.github.io/Weight-Intelligence/).
 
 <a id="try-it"></a>
 

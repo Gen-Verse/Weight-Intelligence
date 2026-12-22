@@ -10,7 +10,7 @@ always run in the sandbox. Only reuse of one fixed program can skip it, when the
 (see "Reuse without the sandbox").
 
 ```bash
-git clone https://github.com/Gen-Verse/WeightCode.git
+git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode
 cd WeightCode
 uv sync --locked --extra train --extra dev
 bash scripts/setup_sandbox_venv.sh

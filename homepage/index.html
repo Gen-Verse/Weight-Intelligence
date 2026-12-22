@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming</title>
 <meta name="description" content="A frozen language model writes executable weight programs that install new capabilities into trained neural networks without gradient training. The updated network runs on its own; the program reruns on other networks.">
-<link rel="canonical" href="https://gen-verse.github.io/WeightCode/">
+<link rel="canonical" href="https://gen-verse.github.io/Weight-Intelligence/weightcode/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WeightCode: install new capabilities into trained networks by running a program">
 <meta property="og:description" content="SCAN 0% to 99.8% with 257 weights. BabyAI 0% to 98.4% from 8 demonstrations. ImageNet ResNet-18 +17.62 pt net gain under noise. Programs rerun on other networks; copied weight edits do not.">
-<meta property="og:url" content="https://gen-verse.github.io/WeightCode/">
-<meta property="og:image" content="https://gen-verse.github.io/WeightCode/assets/fig1.png">
+<meta property="og:url" content="https://gen-verse.github.io/Weight-Intelligence/weightcode/">
+<meta property="og:image" content="https://gen-verse.github.io/Weight-Intelligence/weightcode/assets/fig1.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#top">WeightCode <span class="glyph">p(W, I)</span></a>
+    <div class="brand"><a class="up" href="../">Weight Intelligence</a><span class="sep" aria-hidden="true">/</span><a href="#top">WeightCode</a> <span class="glyph">p(W, I)</span></div>
     <nav class="topnav" aria-label="Sections">
       <a href="#install">Install</a>
       <a href="#compare">vs fine-tuning</a>
@@ -33,7 +33,7 @@
       <a href="#paper">Paper</a>
     </nav>
     <div class="toplinks">
-      <a class="btn small" href="https://github.com/Gen-Verse/WeightCode">GitHub</a>
+      <a class="btn small" href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode">GitHub</a>
       <a class="btn small" href="https://huggingface.co/datasets/Boom5426/WeightCode">🤗 Data</a>
     </div>
   </div>
@@ -51,19 +51,20 @@
   <div class="authors">
     Bo Li<sup>1,2,∗</sup>, Taoyong Cui<sup>3,∗,†</sup>, Bob Zhang<sup>1,‡</sup>, Mengran Li<sup>4</sup>,
     Chengyang Zhang<sup>5</sup>, Yang Zhang<sup>2</sup>, Pheng Ann Heng<sup>3</sup>, Wanli Ouyang<sup>3</sup>,
-    Zhenfei Yin<sup>6,‡</sup>, Yingcheng Wu<sup>7,‡</sup>, Ling Yang<sup>8,‡</sup>
+    Pengfei Li<sup>6</sup>, Luxia Zhang<sup>7</sup>,
+    Zhenfei Yin<sup>8,‡</sup>, Yingcheng Wu<sup>9,‡</sup>, Ling Yang<sup>7,‡</sup>
   </div>
   <div class="affils">
     <span><sup>1</sup>University of Macau</span><span><sup>2</sup>National University of Singapore</span>
     <span><sup>3</sup>The Chinese University of Hong Kong</span><span><sup>4</sup>Sun Yat-sen University</span>
-    <span><sup>5</sup>Sichuan University</span><span><sup>6</sup>University of Oxford</span>
-    <span><sup>7</sup>Stanford University</span><span><sup>8</sup>Peking University</span>
+    <span><sup>5</sup>Sichuan University</span><span><sup>6</sup>Beijing Medical University</span>
+    <span><sup>7</sup>Peking University</span><span><sup>8</sup>University of Oxford</span><span><sup>9</sup>Stanford University</span>
     <br><span><sup>∗</sup>Equal contribution</span><span><sup>†</sup>Project lead</span><span><sup>‡</sup>Corresponding authors</span>
   </div>
 
   <div class="ctas">
     <a class="btn primary" href="https://arxiv.org/abs/2611.25476">📄 Paper (arXiv)</a>
-    <a class="btn" href="https://github.com/Gen-Verse/WeightCode">💻 Code</a>
+    <a class="btn" href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode">💻 Code</a>
     <a class="btn" href="https://huggingface.co/datasets/Boom5426/WeightCode">🤗 Data</a>
     <a class="btn" href="#skill">🧩 Use it from your agent</a>
   </div>
@@ -329,8 +330,9 @@
     <div class="steps3">
       <div>
         <div class="n">STEP 1</div><h3>Install the engine and the skill</h3>
-        <p>Linux, uv, Python 3.14 under /usr, bubblewrap 0.11+. No API key needed.</p>
-        <div class="copyblock"><pre id="cb-install">git clone https://github.com/Gen-Verse/WeightCode.git && cd WeightCode
+        <p>Linux x86-64, uv and bubblewrap 0.8+. No API key needed.</p>
+        <div class="copyblock"><pre id="cb-install">git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode
+cd WeightCode
 uv sync --locked --extra train --extra dev
 bash scripts/setup_sandbox_venv.sh
 mkdir -p ~/.claude/skills && cp -r skills/weightcode ~/.claude/skills/</pre><button class="copy" data-copy="cb-install">Copy</button></div>
@@ -370,7 +372,7 @@ uv run python scripts/demo/skill_cli_walkthrough.py --root out/skill_cli</pre><b
           Ouyang, Zhenfei Yin, Yingcheng Wu, Ling Yang</p>
         <div class="ctas" style="margin-top:14px">
           <a class="btn primary" href="https://arxiv.org/abs/2611.25476">📄 Read the paper</a>
-          <a class="btn" href="https://github.com/Gen-Verse/WeightCode">💻 Code</a>
+          <a class="btn" href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode">💻 Code</a>
         </div>
         <h4 style="margin:26px 0 4px">🤗 Data on Hugging Face</h4>
         <p class="meta">Datasets, trained networks and session records:
@@ -383,8 +385,8 @@ uv run python scripts/demo/skill_cli_walkthrough.py --root out/skill_cli</pre><b
                    Neural Networks via Weight-Space Programming},
   author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li
                    and Chengyang Zhang and Yang Zhang and Pheng Ann Heng
-                   and Wanli Ouyang and Zhenfei Yin and Yingcheng Wu
-                   and Ling Yang},
+                   and Wanli Ouyang and Pengfei Li and Luxia Zhang
+                   and Zhenfei Yin and Yingcheng Wu and Ling Yang},
   year          = {2026},
   eprint        = {2611.25476},
   archivePrefix = {arXiv},
@@ -400,7 +402,7 @@ uv run python scripts/demo/skill_cli_walkthrough.py --root out/skill_cli</pre><b
 <footer>
   <div class="wrap">
     <span>WeightCode · capabilities as programs, not gradient steps.</span>
-    <span><a href="https://arxiv.org/abs/2611.25476">arXiv</a> · <a href="https://github.com/Gen-Verse/WeightCode">GitHub</a> · <a href="https://huggingface.co/datasets/Boom5426/WeightCode">Hugging Face</a> · <a href="https://github.com/Gen-Verse/WeightCode/blob/main/README.zh-CN.md">中文 README</a> · <a href="#top">Back to top ↑</a></span>
+    <span><a href="https://arxiv.org/abs/2611.25476">arXiv</a> · <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode">GitHub</a> · <a href="https://huggingface.co/datasets/Boom5426/WeightCode">Hugging Face</a> · <a href="https://github.com/Gen-Verse/Weight-Intelligence/blob/WeightCode/README.zh-CN.md">README (Chinese)</a> · <a href="../">Weight Intelligence</a> · <a href="#top">Back to top ↑</a></span>
   </div>
 </footer>
 

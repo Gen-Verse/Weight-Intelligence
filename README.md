@@ -1,8 +1,16 @@
+<p align="center">
+  <a href="https://github.com/Gen-Verse/Weight-Intelligence"><b>Weight Intelligence</b></a> &nbsp;›&nbsp;
+  🔵 <b>WeightCode</b> <sub>(this branch)</sub> &nbsp;·&nbsp;
+  🟣 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/ModelCode">ModelCode</a> &nbsp;·&nbsp;
+  🟢 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/BioCode">BioCode</a>
+</p>
+
 <h1 align="center">🧠 WeightCode</h1>
 
 <h3 align="center">🧬 Installing New Capabilities into Neural Networks via Weight-Space Programming</h3>
 
 <p align="center">
+  <a href="https://gen-verse.github.io/Weight-Intelligence/weightcode/"><img src="https://img.shields.io/badge/Project_page-Interactive-E0963A?style=for-the-badge" alt="Project page with an interactive demo"></a>
   <a href="#try-it"><img src="https://img.shields.io/badge/Try_it-Copy_%26_run-258D88?style=for-the-badge" alt="Copy the commands and run WeightCode locally"></a>
   <a href="#agent-skill"><img src="https://img.shields.io/badge/Agent_Skill-weightcode-405D96?style=for-the-badge" alt="Use WeightCode as an agent skill"></a>
   <a href="https://arxiv.org/abs/2611.25476"><img src="https://img.shields.io/badge/arXiv-2611.25476-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Read the paper on arXiv"></a>
@@ -62,7 +70,7 @@ Mechanism and copied-edit numbers are on a held-out analysis split; the rest are
 🖥️ Needs **Linux x86-64** and [uv](https://docs.astral.sh/uv/). No GPU, no API key, no root and no sandbox setup.
 
 ```bash
-git clone https://github.com/Gen-Verse/WeightCode.git && cd WeightCode
+git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode && cd WeightCode
 uv sync --locked
 uv run weightcode reproduce scan
 ```
@@ -207,7 +215,7 @@ First inspect compatibility and propose the run budget.
 
 ```text
 Use $skill-installer to install the skill at
-https://github.com/Gen-Verse/WeightCode/tree/main/skills/weightcode
+https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode/skills/weightcode
 ```
 
 📘 The [command walkthrough](skills/weightcode/references/workflow.md) lists every `weightcode` command for your own
@@ -373,7 +381,7 @@ then pass credentials with `--api-key-file`. Live sessions cost API credit, and 
 | 📜 [`scripts/`](scripts/) | Demos and the drivers for data, training, sessions, reuse and successive programs. |
 | 🧪 [`tests/`](tests/) | Unit and integration tests on synthetic stores. |
 | 📄 [`assets/`](assets/) | The paper (`WeightCode.pdf`) and Figure 1. |
-| 🌐 [`homepage/`](homepage/) | The [project page](https://gen-verse.github.io/WeightCode/), deployed to GitHub Pages by `.github/workflows/pages.yml`. |
+| 🌐 [`homepage/`](homepage/) | The [project page](https://gen-verse.github.io/Weight-Intelligence/weightcode/), published together with the [Weight Intelligence site](https://gen-verse.github.io/Weight-Intelligence/) by the workflow on [`main`](https://github.com/Gen-Verse/Weight-Intelligence). |
 | 🤗 [Hugging Face dataset](https://huggingface.co/datasets/Boom5426/WeightCode) | The data, hosted separately from this repository. |
 
 ## ⚖️ License
@@ -389,7 +397,7 @@ If you use WeightCode, please cite the [paper](https://arxiv.org/abs/2611.25476)
 ```bibtex
 @misc{li2026weightcode,
   title         = {WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming},
-  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and Chengyang Zhang and Yang Zhang and Pheng Ann Heng and Wanli Ouyang and Zhenfei Yin and Yingcheng Wu and Ling Yang},
+  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and Chengyang Zhang and Yang Zhang and Pheng Ann Heng and Wanli Ouyang and Pengfei Li and Luxia Zhang and Zhenfei Yin and Yingcheng Wu and Ling Yang},
   year          = {2026},
   eprint        = {2611.25476},
   archivePrefix = {arXiv},

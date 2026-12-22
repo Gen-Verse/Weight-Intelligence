@@ -54,6 +54,16 @@ img { max-width: 100%; }
 .topbar .wrap { display: flex; align-items: center; gap: 22px; height: 62px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 20px var(--serif); color: var(--ink); letter-spacing: -.01em; }
 .brand:hover { text-decoration: none; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; }
+.brand .up { font: 500 14.5px var(--sans); letter-spacing: 0; color: var(--ink-2, #5b6472); white-space: nowrap; }
+.brand .up:hover { color: var(--blue-ink); }
+.brand .sep { font: 400 15px var(--sans); color: #b9b2a6; }
+@media (max-width: 560px) {
+  .brand .sep { display: none; }
+  .brand .up { font-size: 0; }
+  .brand .up::before { content: "←"; font: 500 19px var(--sans); }
+}
 .brand .glyph {
   font: 600 12px var(--mono); color: var(--blue-ink); background: var(--blue-bg);
   border: 1px solid #d6e2f2; border-radius: 6px; padding: 2px 7px; white-space: nowrap;
@@ -63,7 +73,7 @@ img { max-width: 100%; }
 .topnav a:hover { color: var(--ink); background: var(--bg-2); text-decoration: none; }
 .topnav a.active { color: var(--blue-ink); background: var(--blue-bg); }
 .toplinks { display: flex; gap: 8px; }
-@media (max-width: 900px) { .topnav { display: none; } .toplinks { margin-left: auto; } }
+@media (max-width: 1080px) { .topnav { display: none; } .toplinks { margin-left: auto; } }
 
 /* ---------- buttons ---------- */
 .btn {

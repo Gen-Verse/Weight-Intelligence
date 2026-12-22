@@ -1,9 +1,16 @@
+<p align="center">
+  <a href="https://github.com/Gen-Verse/Weight-Intelligence/blob/main/README.zh-CN.md"><b>Weight Intelligence</b></a> &nbsp;›&nbsp;
+  🔵 <b>WeightCode</b> <sub>（当前分支）</sub> &nbsp;·&nbsp;
+  🟣 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/ModelCode">ModelCode</a> &nbsp;·&nbsp;
+  🟢 <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/BioCode">BioCode</a>
+</p>
+
 <h1 align="center">🧠 WeightCode</h1>
 
 <h3 align="center">🧬 通过权重空间编程为神经网络安装新能力</h3>
 
 <p align="center">
-  <a href="https://gen-verse.github.io/WeightCode/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA-E0963A?style=for-the-badge" alt="项目主页，含交互演示"></a>
+  <a href="https://gen-verse.github.io/Weight-Intelligence/weightcode/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E4%BA%A4%E4%BA%92%E6%BC%94%E7%A4%BA-E0963A?style=for-the-badge" alt="项目主页，含交互演示"></a>
   <a href="#try-it"><img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E8%AF%95%E7%94%A8-%E5%A4%8D%E5%88%B6%E5%8D%B3%E8%B7%91-258D88?style=for-the-badge" alt="复制命令，在本地运行 WeightCode"></a>
   <a href="#agent-skill"><img src="https://img.shields.io/badge/%E6%99%BA%E8%83%BD%E4%BD%93%E6%8A%80%E8%83%BD-weightcode-405D96?style=for-the-badge" alt="把 WeightCode 当作智能体技能使用"></a>
   <a href="https://arxiv.org/abs/2611.25476"><img src="https://img.shields.io/badge/arXiv-2611.25476-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="在 arXiv 阅读论文"></a>
@@ -62,7 +69,7 @@
 🖥️ 只需要 **Linux x86-64** 和 [uv](https://docs.astral.sh/uv/)。不需要 GPU、API key、root 权限，也不需要配置沙箱。
 
 ```bash
-git clone https://github.com/Gen-Verse/WeightCode.git && cd WeightCode
+git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode && cd WeightCode
 uv sync --locked
 uv run weightcode reproduce scan
 ```
@@ -200,7 +207,7 @@ uv run weightcode apply --task work/task --program work/program --program-sha256
 
 ```text
 使用 $skill-installer 安装这个技能：
-https://github.com/Gen-Verse/WeightCode/tree/main/skills/weightcode
+https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode/skills/weightcode
 ```
 
 📘 [命令详解](skills/weightcode/references/workflow.md)列出了在你自己的模型上使用的全部 `weightcode` 命令。
@@ -359,7 +366,7 @@ export WEIGHTCODE_RUNS=/path/to/store/runs
 | 📜 [`scripts/`](scripts/) | 示例脚本，以及数据、训练、会话、复用和接续程序的驱动脚本。 |
 | 🧪 [`tests/`](tests/) | 基于合成存储的单元测试和集成测试。 |
 | 📄 [`assets/`](assets/) | 论文（`WeightCode.pdf`）和图 1。 |
-| 🌐 [`homepage/`](homepage/) | [项目主页](https://gen-verse.github.io/WeightCode/)，由 `.github/workflows/pages.yml` 部署到 GitHub Pages。 |
+| 🌐 [`homepage/`](homepage/) | [项目主页](https://gen-verse.github.io/Weight-Intelligence/weightcode/)，由 [`main`](https://github.com/Gen-Verse/Weight-Intelligence) 分支上的工作流与 [Weight Intelligence 网站](https://gen-verse.github.io/Weight-Intelligence/)一起发布。 |
 | 🤗 [Hugging Face 数据集](https://huggingface.co/datasets/Boom5426/WeightCode) | 数据，独立于本仓库托管。 |
 
 ## ⚖️ 许可证
@@ -375,7 +382,7 @@ export WEIGHTCODE_RUNS=/path/to/store/runs
 ```bibtex
 @misc{li2026weightcode,
   title         = {WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming},
-  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and Chengyang Zhang and Yang Zhang and Pheng Ann Heng and Wanli Ouyang and Zhenfei Yin and Yingcheng Wu and Ling Yang},
+  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and Chengyang Zhang and Yang Zhang and Pheng Ann Heng and Wanli Ouyang and Pengfei Li and Luxia Zhang and Zhenfei Yin and Yingcheng Wu and Ling Yang},
   year          = {2026},
   eprint        = {2611.25476},
   archivePrefix = {arXiv},

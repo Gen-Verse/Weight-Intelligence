@@ -1,12 +1,12 @@
-name: Deploy homepage to GitHub Pages
+name: Publish the website
 
+# The site is site/ from main, plus each project's own page from its branch.
+# A push to a project branch does not start this run: use "Run workflow" on the Actions tab after editing a project page.
 on:
   push:
     branches: [main]
     paths:
-      - "homepage/**"
-      - "assets/WeightCode.pdf"
-      - "assets/fig1.png"
+      - "site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -27,12 +27,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      # The site is homepage/ plus the two published assets the page links to (the paper PDF and Figure 1).
+      - uses: actions/checkout@v6
+        with:
+          ref: WeightCode
+          path: _weightcode
       - name: Assemble the site
         run: |
-          mkdir -p _site/assets
-          cp -r homepage/. _site/
-          cp assets/WeightCode.pdf assets/fig1.png _site/assets/
+          mkdir -p _site/weightcode/assets
+          cp -r site/. _site/
+          rm -f _site/README.md
+          cp -r _weightcode/homepage/. _site/weightcode/
+          cp _weightcode/assets/WeightCode.pdf _weightcode/assets/fig1.png _site/weightcode/assets/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

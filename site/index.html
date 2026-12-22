@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Intelligence: capabilities written into neural networks</title>
+<meta name="description" content="A language model writes executable programs that change a trained network's weights and computation directly, with no gradient steps. WeightCode, ModelCode and BioCode.">
+<link rel="canonical" href="https://gen-verse.github.io/Weight-Intelligence/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weight Intelligence: neural network capabilities can be written, not only trained">
+<meta property="og:description" content="A language model writes programs that change a trained network's weights and computation directly. No gradient steps. WeightCode · ModelCode · BioCode.">
+<meta property="og:url" content="https://gen-verse.github.io/Weight-Intelligence/">
+<meta property="og:image" content="https://gen-verse.github.io/Weight-Intelligence/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Weight Intelligence: neural network capabilities can be written, not only trained.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1020">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Weight Intelligence">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+      <rect x="2" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg1"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg2"/><rect x="16.5" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg3"/>
+      <rect x="2" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+    </svg>
+    <span>Weight Intelligence</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#idea">Idea</a>
+    <a href="#weightcode" class="nl-wc">WeightCode</a>
+    <a href="#modelcode" class="nl-mc">ModelCode</a>
+    <a href="#biocode" class="nl-bio">BioCode</a>
+    <a href="#papers">Papers</a>
+  </nav>
+  <div class="nav-right">
+    <a class="gh" href="https://github.com/Gen-Verse/Weight-Intelligence" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </div>
+  <div class="nav-progress"><i></i></div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" id="top">
+  <canvas class="hero-field" id="heroField" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Weight Intelligence</p>
+      <h1>
+        Neural network capabilities can be <em>written</em>, not only trained.
+      </h1>
+      <p class="lede">Once a model is trained, teaching it one more thing usually means training it again: collect data, run gradient steps, and risk breaking what already worked. Here a language model reads the network and what it should learn, then writes a program that puts the new capability straight into the network. No gradient steps, and what it already does is largely kept. The program stays, and reruns on other networks.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2611.25476">WeightCode paper<b>arXiv</b></a>
+        <a class="btn btn-line" href="https://github.com/Gen-Verse/Weight-Intelligence">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-ghost" href="#idea">How it works ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stage" id="heroStage">
+        <canvas id="heroAct" role="img" aria-label="Animation: a language model reads task knowledge and writes a program; the program writes a new capability into a trained network, with no gradient steps."></canvas>
+        <div class="acts" role="group" aria-label="Examples">
+          <button type="button" class="on" data-act="0" style="--c: var(--wc-l)"><b>WeightCode</b>writes weights<i></i></button>
+          <button type="button" data-act="1" style="--c: var(--mc-l)"><b>ModelCode</b>adds computation<i></i></button>
+          <button type="button" data-act="2" style="--c: var(--bio-l)"><b>BioCode</b>scientific models<i></i></button>
+        </div>
+      </div>
+      <p class="hero-note">
+        Schematic. Numbers: SCAN (WeightCode paper), a state-tracking rule on four LLMs (ModelCode paper), mitosis detection in a new tumour type (BioCode, work in progress).
+      </p>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#results" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- ============================== THREE LAYERS ============================== -->
+<section class="band band-dark" id="results">
+  <div class="wrap">
+    <p class="kicker reveal">One idea, three layers</p>
+    <h2 class="reveal">
+      Write the weights. Write the computation. Write into scientific models.
+    </h2>
+    <div class="stats">
+      <a class="stat stat-wc reveal" href="#weightcode">
+        <span class="stat-tag">01 · WeightCode <em>writes weights</em></span>
+        <span class="stat-num"><span class="count" data-to="0" data-dec="0">0</span>% <i>→</i> <span class="count" data-to="99.8" data-dec="1">0</span>%</span>
+        <span class="stat-txt">A Transformer learns to use a verb it had only seen alone, from a grammar rule. 257 weights written.</span>
+      </a>
+      <a class="stat stat-mc reveal" href="#modelcode">
+        <span class="stat-tag">02 · ModelCode <em>writes computation</em></span>
+        <span class="stat-num"><span class="count" data-to="100" data-dec="0">0</span>% <i>vs</i> ≤<span class="count" data-to="1.4" data-dec="1">0</span>%</span>
+        <span class="stat-txt">A written module makes 3 of 4 LLMs solve every test pair of a state-tracking task. Prompting, LoRA and weight rewrites stay at or below 1.4%.</span>
+      </a>
+      <a class="stat stat-bio reveal" href="#biocode">
+        <span class="stat-tag">03 · BioCode <em>writes into scientific models</em></span>
+        <span class="stat-num"><span class="count" data-to="0.70" data-dec="2">0</span> <i>→</i> <span class="count" data-to="0.84" data-dec="2">0</span> <small>AUROC</small></span>
+        <span class="stat-txt">A pathology foundation model gets better at finding dividing cells in a tumour type its detector was never trained on. No gradient steps.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== IDEA ============================== -->
+<section class="sec" id="idea">
+  <div class="wrap">
+    <p class="kicker reveal">The idea</p>
+    <h2 class="reveal">Three ways to change a trained model, side by side.</h2>
+    <p class="lead reveal">Prompting changes what a model reads. Training changes its parameters by optimizing a loss. In both, the computation the network ends up running stays implicit: a prompt can describe it and a loss can reward it. A program writes it down.</p>
+
+    <div class="ways">
+      <figure class="way reveal">
+        <div class="way-stage"><canvas data-anim="way-prompt" aria-hidden="true"></canvas></div>
+        <figcaption>
+          <h3>Prompting</h3>
+          <dl>
+            <dt>changes</dt><dd>the input</dd>
+            <dt>how</dt><dd>instruct</dd>
+          </dl>
+          <p>Weights stay the same, and a model can fail to follow a rule it is given in full.</p>
+        </figcaption>
+      </figure>
+      <figure class="way reveal">
+        <div class="way-stage"><canvas data-anim="way-train" aria-hidden="true"></canvas></div>
+        <figcaption>
+          <h3>Training <small>fine-tuning, LoRA</small></h3>
+          <dl>
+            <dt>changes</dt><dd>the parameters</dd>
+            <dt>how</dt><dd>many gradient steps on data</dd>
+          </dl>
+          <p>You get what the loss rewards, spread over many weights, and can lose what already worked.</p>
+        </figcaption>
+      </figure>
+      <figure class="way way-hl reveal">
+        <div class="way-stage"><canvas data-anim="way-program" aria-hidden="true"></canvas></div>
+        <figcaption>
+          <h3>Programming <small>WeightCode · ModelCode</small></h3>
+          <dl>
+            <dt>changes</dt><dd>chosen weights, or new computation</dd>
+            <dt>how</dt><dd>one program run, a recipe for every value</dd>
+          </dl>
+          <p>Readable, rerunnable on other networks, removable.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="defs reveal">
+      <div class="def">
+        <h4>Weight-space programming (WSP)</h4>
+        <p>A program computes new values for a trained network's existing weights, without optimizing a task loss.</p>
+      </div>
+      <div class="def">
+        <h4>Model programming</h4>
+        <p>A program may also add computation: new operations, where they attach, and how each parameter is computed. WSP is the special case with no new operations.</p>
+      </div>
+      <div class="def">
+        <h4>Weight program · model program</h4>
+        <p>The executable artifact. An LLM writes it; the edited network runs without the LLM.</p>
+      </div>
+    </div>
+    <p class="prior reveal">Changing weights without ordinary training is not new: model editing, task arithmetic and hypernetworks all do it, and in concurrent work <a href="https://rikiyat.github.io/blog/weight-space-programming/">Takehi et al.</a> show that frontier LLMs can read and write the weights of small networks, which they call weight-space programming. What our work adds is to keep the program that builds an edit: the same program recomputes an edit that fits another network, and later programs extend the edited one.</p>
+  </div>
+</section>
+
+<!-- ============================== 01 WEIGHTCODE ============================== -->
+<section class="sec chapter ch-wc" id="weightcode">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-num">01</span>
+      <div>
+        <p class="kicker">WeightCode · weight-space programming</p>
+        <h2>A rule, eight demonstrations or 128 images become a new capability.</h2>
+        <p class="lead">A frozen LLM reads a trained network and the task knowledge <i>I</i>, then writes a weight program <i>p</i>. Running <i>p</i> computes the new weights, <span class="math">W′ = p(W, I)</span>. Programs are selected by their effect on both the new and the existing behaviour.</p>
+      </div>
+    </header>
+
+    <!-- tabs: three kinds of knowledge -->
+    <div class="tabs reveal" data-tabs>
+      <div class="tab-list" role="tablist">
+        <button type="button" role="tab" class="on" data-tab="scan"><b>A rule</b> SCAN</button>
+        <button type="button" role="tab" data-tab="babyai"><b>8 demonstrations</b> BabyAI</button>
+        <button type="button" role="tab" data-tab="imagenet"><b>64 + 64 images</b> ImageNet</button>
+        <span class="tab-ink"></span>
+      </div>
+
+      <div class="tab-panel on" data-panel="scan" role="tabpanel">
+        <div class="tp">
+          <div class="tp-col tp-given">
+            <span class="tp-label">Given</span>
+            <p>The grammar, 64 old commands and the embedding row of <code>jump</code>. The Transformer had seen <code>jump</code> only on its own.</p>
+            <div class="io">
+              <div><span class="io-k">before</span><code>jump twice</code> → <span class="io-bad">✗</span></div>
+              <div><span class="io-k on">after</span><code>jump twice</code> → <code class="io-out">JUMP JUMP</code> <span class="io-ok">✓</span></div>
+            </div>
+            <p class="tp-small">The program moves <code>jump</code>'s embedding to the centroid of <code>walk</code>, <code>look</code> and <code>run</code>, and adds an output row for its action. The composition the network already computes now carries the new verb.</p>
+          </div>
+          <div class="tp-col">
+            <span class="tp-label">Exact match on commands that compose <code>jump</code></span>
+            <div class="bars">
+              <div class="bar b-base"><span class="bl">Before</span><span class="bt"><i style="--v:0"></i></span><span class="bv">0%</span></div>
+              <div class="bar b-hl"><span class="bl">Weight program</span><span class="bt"><i style="--v:99.8"></i></span><span class="bv">99.8%</span></div>
+              <div class="bar b-ref"><span class="bl">Training on grammar-generated data</span><span class="bt"><i style="--v:99.6"></i></span><span class="bv">99.6%</span></div>
+            </div>
+            <span class="tp-label tp-label2">Weights changed to get there</span>
+            <div class="wcount">
+              <div class="wc-row"><span class="wc-sq wc-prog" style="--a:257"></span><span><b>257</b> weight program</span></div>
+              <div class="wc-row"><span class="wc-sq wc-train" style="--a:152718"></span><span><b>152,718</b> training</span></div>
+            </div>
+            <p class="tp-foot">Squares drawn to scale by area. Old commands unchanged. Held-out test set.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="babyai" role="tabpanel">
+        <div class="tp">
+          <div class="tp-col tp-given">
+            <span class="tp-label">Given</span>
+            <p>Eight demonstrations and 64 old steps. The policy network was trained to go to a named object and had never used the pickup action.</p>
+            <div class="grid-demo" aria-hidden="true"><canvas data-anim="babyai"></canvas></div>
+            <div class="io">
+              <div><span class="io-k">before</span>goes to the ball, never picks it up <span class="io-bad">✗</span></div>
+              <div><span class="io-k on">after</span>goes to the ball and picks it up <span class="io-ok">✓</span></div>
+            </div>
+          </div>
+          <div class="tp-col">
+            <span class="tp-label">Success on the new pickup mission</span>
+            <div class="bars">
+              <div class="bar b-base"><span class="bl">Before</span><span class="bt"><i style="--v:0"></i></span><span class="bv">0%</span></div>
+              <div class="bar b-hl"><span class="bl">Weight program</span><span class="bt"><i style="--v:98.4"></i></span><span class="bv">98.4%</span></div>
+              <div class="bar b-ref"><span class="bl">Behaviour cloning, same 8 demos</span><span class="bt"><i style="--v:1.1"></i></span><span class="bv">≤1.1%</span></div>
+            </div>
+            <div class="chips">
+              <div class="chip"><b>21,482</b>weights changed</div>
+              <div class="chip"><b>+0.4 pt</b>on the old mission</div>
+            </div>
+            <p class="tp-foot">Held-out test set.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="imagenet" role="tabpanel">
+        <div class="tp">
+          <div class="tp-col tp-given">
+            <span class="tp-label">Given</span>
+            <p>64 labelled noisy and 64 labelled clean images, for torchvision's ResNet-18, which still classifies all 1,000 ImageNet classes afterwards.</p>
+            <div class="noise-demo" aria-hidden="true"><canvas data-anim="noise"></canvas></div>
+            <div class="chips">
+              <div class="chip"><b>21.7% → 39.7%</b>top-1 under Gaussian noise</div>
+              <div class="chip"><b>−0.25 / −0.40 pt</b>clean top-1</div>
+            </div>
+          </div>
+          <div class="tp-col">
+            <span class="tp-label">Net gain under Gaussian noise, points</span>
+            <div class="bars" data-max="20">
+              <div class="bar b-hl"><span class="bl">Weight program 2</span><span class="bt"><i style="--v:88.1"></i></span><span class="bv">+17.62</span></div>
+              <div class="bar b-hl b-hl2"><span class="bl">Weight program 1</span><span class="bt"><i style="--v:52.35"></i></span><span class="bv">+10.47</span></div>
+              <div class="bar b-ref"><span class="bl">Best of 8 fine-tuning methods</span><span class="bt"><i style="--v:43.35"></i></span><span class="bv">+8.67</span></div>
+            </div>
+            <p class="tp-small">Under contrast reduction too: two programs reach <b>+8.84</b> and <b>+14.26</b> pt against <b>+3.38</b> for the best fine-tuning. All four programs keep clean top-1 within 0.47 pt.</p>
+            <p class="tp-foot">Net gain: accuracy change on the new condition plus the change in clean accuracy. Every method got the same images, the same 8 checks and the same retention rule. Held-out test sets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- the program itself -->
+    <div class="block block-rev reveal">
+      <div class="block-text">
+        <h3>What a weight program looks like.</h3>
+        <p>An excerpt of a program an LLM wrote to make a Vision Transformer robust to Gaussian noise. It measures the network, finds two units the network barely uses on clean images, writes a noise detector into one of them, sets its threshold and writes the correction. Running it once gives the new weights; the language model is not needed after that.</p>
+        <p class="foot">WeightCode, Fig. 3. Bright lines are quoted; grey lines summarise the rest. Matrices are schematic.</p>
+      </div>
+      <div class="block-code">
+        <div class="ide" id="progIde">
+          <div class="ide-bar">
+            <i></i><i></i><i></i>
+            <span class="ide-file">weight_program.py</span>
+            <span class="ide-tag">written by an LLM</span>
+          </div>
+          <pre class="ide-code" id="progCode" aria-label="Weight program excerpt"></pre>
+          <div class="ide-mat">
+            <canvas id="progMat" aria-hidden="true"></canvas>
+          </div>
+          <div class="ide-status" id="progStatus"><span class="pulse"></span><span class="txt"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- reuse -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3>Programs travel. Copied weight edits do not.</h3>
+        <p>Independently trained networks store the same feature in different units. A program measures each network and writes that network's own edit; a copied weight delta only fits the network it came from.</p>
+        <div class="seg" data-seg="reuse" role="group">
+          <button type="button" class="on" data-mode="rerun">Rerun the program</button>
+          <button type="button" data-mode="copy">Copy the weight edit</button>
+        </div>
+        <div class="kv">
+          <div><b class="c-wc">+28.14 pt</b>noise program, rerun</div>
+          <div><b class="c-mute">−0.10 pt</b>its weight edit, copied</div>
+          <div><b class="c-wc">83–110%</b>of each program's gain kept, all ten programs, no LLM call</div>
+        </div>
+        <p class="foot">Five independently trained ViT-Lites. Rerun and copy: mean over the five networks, selection split; 83–110%: held-out test.</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="reuse" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- gate -->
+    <div class="block block-rev reveal">
+      <div class="block-text">
+        <h3>The program writes a gate you can open and measure.</h3>
+        <p>In a ViT-Lite under Gaussian noise, the program turns two idle MLP units into a ramp gate. It subtracts the measured noise shift only from tokens whose projection on a noise direction lies above the clean range. Causal interventions show this gate produces the gain, and its selectivity protects clean accuracy.</p>
+        <div class="kv">
+          <div><b class="c-wc">99.5%</b>of noisy patch tokens open the gate</div>
+          <div><b class="c-mute">0.5%</b>of clean patch tokens do</div>
+          <div><b class="c-wc">5.29 → 0.50</b>noisy-minus-clean offset</div>
+        </div>
+        <p class="foot">Gate curve drawn with illustrative constants; the program measures them on each network. Rates: selection split.</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="gate" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- stack -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3>Programs stack.</h3>
+        <p>A second LLM session writes a program for the already edited network. Six second programs added <b>+5.23 to +14.50 pt</b> of contrast robustness, while the installed noise robustness moved by only <b>−0.17 to +0.23 pt</b>. None of them writes the units that hold the noise gate.</p>
+        <p class="foot">Held-out test.</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="stack" aria-hidden="true"></canvas></div>
+    </div>
+
+    <div class="links reveal">
+      <a class="btn btn-solid c-wc-bg" href="https://arxiv.org/abs/2611.25476">Paper · arXiv</a>
+      <a class="btn btn-outline" href="weightcode/">Interactive page</a>
+      <a class="btn btn-outline" href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode">Code</a>
+      <a class="btn btn-outline" href="https://huggingface.co/datasets/Boom5426/WeightCode">Data · Hugging Face</a>
+      <a class="btn btn-outline" href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode#agent-skill">Use it from your coding agent</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 02 MODELCODE ============================== -->
+<section class="sec chapter ch-mc" id="modelcode">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-num">02</span>
+      <div>
+        <p class="kicker">ModelCode · model programming</p>
+        <h2>Programs can add computation a network lacks.</h2>
+        <p class="lead">Rewriting weights redirects what a network already computes. It cannot add, for example, a state that updates at every step of a sequence. A model program specifies new operations, where they attach and how every parameter is computed: <span class="math">(G, θ) → (G′, θ′)</span>. An editor LLM writes it; the frozen host model runs it without the editor, and unloading it restores the host.</p>
+      </div>
+    </header>
+
+    <!-- graph animation -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3>Example: tracking state through a sequence.</h3>
+        <p>Eight states and four operations that do not commute: from <b>A</b>, <b>J</b> then <b>K</b> gives <b>G</b>, but <b>K</b> then <b>J</b> gives <b>B</b>. The host sees only the start letter and the operations, so it has to track the state step by step. The editor adds a recurrent scan that reads the host's frozen token embeddings and adds the state back before the output projection.</p>
+        <div class="seg" data-seg="graph" role="group">
+          <button type="button" class="on" data-mode="on">Program loaded</button>
+          <button type="button" data-mode="off">Unload program</button>
+        </div>
+        <p class="foot">Schematic. The one-hot state cells between steps are illustrative; start and end letters are the paper's example.</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="graph" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- table -->
+    <div class="panel reveal">
+      <div class="panel-head">
+        <h3>Only added computation installed the rule.</h3>
+        <p>Exact contrastive pairs (%), mean over two eight-state rules × four independent starts.</p>
+      </div>
+      <div class="heat" data-heat>
+        <div class="heat-row heat-h"><span></span><span>Qwen3.5-9B</span><span>Qwen3-14B</span><span>Qwen3.5-27B</span><span>Olmo-3-7B</span></div>
+        <div class="heat-row"><span>Bare host</span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.6">0.6</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span>Rule in prompt</span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.4">0.4</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span>Examples in prompt</span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.2">0.2</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span>Rule and examples in prompt</span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0">0.0</i></div>
+        <div class="heat-row"><span>LoRA on the teaching examples</span><i style="--v:0.2">0.2</i><i style="--v:0.8">0.8</i><i style="--v:1.4">1.4</i><i style="--v:0.2">0.2</i></div>
+        <div class="heat-row"><span>Editor rewrites output rows (weights only)</span><i style="--v:0.7">0.7</i><i style="--v:0.3">0.3</i><i style="--v:0.4">0.4</i><i style="--v:0.3">0.3</i></div>
+        <div class="heat-row heat-hl"><span>Editor module, first program</span><i style="--v:62.5">62.5</i><i style="--v:0">0.0</i><i style="--v:62.6">62.6</i><i style="--v:87.5">87.5</i></div>
+        <div class="heat-row heat-hl heat-top"><span>Editor module, revised</span><i style="--v:100">100</i><i style="--v:75">75.0</i><i style="--v:100">100</i><i style="--v:100">100</i></div>
+        <div class="heat-row heat-ctl"><span>Revised module, parameters shuffled</span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.6">0.6</i><i style="--v:0">0.0</i></div>
+      </div>
+      <p class="foot">Shuffling the module's parameters within each tensor returns every host to its bare score: the written values carry the rule. On 14B, six of eight starts solved every pair and two stayed at the bare score.</p>
+    </div>
+
+    <!-- repair -->
+    <div class="panel reveal">
+      <div class="panel-head">
+        <h3>Repairing an agent without breaking what worked.</h3>
+        <p>A Qwen3.5-9B retail agent succeeded on 209 of 345 test dialogues. A module the editor wrote from its failures repaired 64 and broke none. Fitting the same module's parameters with AdamW repaired more, 89, but broke 11; LoRA broke 135.</p>
+      </div>
+      <div class="dv" data-dv>
+        <div class="dv-axis"><span class="dv-l">← working dialogues broken</span><span class="dv-r">failures repaired →</span></div>
+        <div class="dv-row dv-prog"><span class="dv-name">Editor module 1 <small>designated in advance</small></span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:64"></i><b>64</b></span></div>
+        <div class="dv-row dv-prog"><span class="dv-name">Editor module 2</span><span class="dv-neg"><i style="--v:6"></i><b>6</b></span><span class="dv-pos"><i style="--v:95"></i><b>95</b></span></div>
+        <div class="dv-row dv-sand"><span class="dv-name">Editor output-row edit</span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:56"></i><b>56</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">Strong prompt</span><span class="dv-neg"><i style="--v:1"></i><b>1</b></span><span class="dv-pos"><i style="--v:20"></i><b>20</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">AdamW fit of module 1</span><span class="dv-neg"><i style="--v:11"></i><b>11</b></span><span class="dv-pos"><i style="--v:89"></i><b>89</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">AdamW fit of module 2</span><span class="dv-neg"><i style="--v:56"></i><b>56</b></span><span class="dv-pos"><i style="--v:88"></i><b>88</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">LoRA</span><span class="dv-neg"><i style="--v:135"></i><b>135</b></span><span class="dv-pos"><i style="--v:23"></i><b>23</b></span></div>
+      </div>
+      <p class="foot">Counts among 345 held-out retail dialogues, relative to the unedited agent. Both sides share one scale. The repair was confirmed on Qwen3-14B with new dialogue panels.</p>
+    </div>
+
+    <!-- reprogram -->
+    <div class="block reveal">
+      <div class="block-text">
+        <h3>The program is readable: swap one matrix, run a new rule.</h3>
+        <p>In one program the editor stored the rule as an 8 × 32 matrix <i>T</i>: each column is an (operation, current state) pair, each row a next state, <span class="math">s′ = T · vec(o ⊗ s)</span>. Decoding <i>T</i> recovered all 32 transitions. Keeping the graph and replacing only <i>T</i> by hand, the program solved every pair of four new rules, with no search. A fitted edit has no such component.</p>
+        <div class="seg seg-wrap" data-seg="tmat" role="group">
+          <button type="button" class="on" data-mode="0">Learned rule</button>
+          <button type="button" data-mode="1">New rule 1</button>
+          <button type="button" data-mode="2">New rule 2</button>
+          <button type="button" data-mode="3">New rule 3</button>
+          <button type="button" data-mode="4">New rule 4</button>
+        </div>
+        <p class="foot">Transition tables drawn here are illustrative.</p>
+      </div>
+      <div class="block-vis"><canvas data-anim="tmat" aria-hidden="true"></canvas></div>
+    </div>
+
+    <!-- integrate -->
+    <div class="panel panel-split reveal">
+      <div class="panel-head">
+        <h3>Added computation has to know when to step aside.</h3>
+        <p>Hold an installed gate open after the answer and the host keeps emitting letters: correct pairs fall from 109 to 0 of 256. A generative model can end its response only if the written computation stops acting after the answer.</p>
+      </div>
+      <div class="emit" data-emit aria-hidden="true">
+        <div class="emit-row"><span class="emit-k">gate closes after the answer</span><span class="emit-out" data-emit-mode="ok"></span></div>
+        <div class="emit-row"><span class="emit-k">gate held open</span><span class="emit-out" data-emit-mode="open"></span></div>
+      </div>
+    </div>
+
+    <div class="links reveal">
+      <span class="btn btn-solid c-mc-bg is-soon" aria-disabled="true">Paper · arXiv link coming soon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 BIOCODE ============================== -->
+<section class="sec chapter ch-bio" id="biocode">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <span class="ch-num">03</span>
+      <div>
+        <p class="kicker">BioCode · preview</p>
+        <h2>A first result on a scientific foundation model.</h2>
+        <p class="lead">We asked an LLM to program a pathology foundation model, a 631M-parameter ViT, so that it finds dividing cells (mitoses) in a tumour type its mitosis detector was never trained on. The program takes no gradient steps and solves no fitting problem; it constructs its write from measured statistics of the model and labelled training images of the new tumour type.</p>
+      </div>
+    </header>
+
+    <div class="bio reveal">
+      <div class="bio-vis">
+        <canvas data-anim="bio" aria-hidden="true"></canvas>
+        <p class="foot">Illustration: a tissue tile with dividing cells circled; the program writes inside block 23 of the model's 32.</p>
+      </div>
+      <div class="bio-data">
+        <div class="bio-big">
+          <span class="bio-k">AUROC</span>
+          <span class="bio-n"><span class="count" data-to="0.70" data-dec="2">0</span><i>→</i><span class="count c-bio" data-to="0.84" data-dec="2">0</span></span>
+          <span class="bio-d">+0.147 <small>[+0.091, +0.197]</small></span>
+        </div>
+        <p class="bio-sub">Held-out test of 12 images (1,710 patches), read once after the program was frozen.</p>
+
+        <div class="ci" data-ci data-min="-0.05" data-max="0.22">
+          <div class="ci-head"><span>Change in AUROC, 95% interval</span><span class="ci-zero-l">0</span></div>
+          <div class="ci-row"><span class="ci-n">LLM session 1</span><span class="ci-t"><i data-lo="0.043" data-hi="0.095" data-m="0.069"></i></span><b>+0.069</b></div>
+          <div class="ci-row"><span class="ci-n">LLM session 2</span><span class="ci-t"><i data-lo="0.056" data-hi="0.101" data-m="0.080"></i></span><b>+0.080</b></div>
+          <div class="ci-row ci-main"><span class="ci-n">LLM session 3 <small>program of record</small></span><span class="ci-t"><i data-lo="0.091" data-hi="0.197" data-m="0.147"></i></span><b>+0.147</b></div>
+          <div class="ci-row ci-ref"><span class="ci-n">vs. a logistic probe fitted on the same images</span><span class="ci-t"><i data-lo="-0.006" data-hi="0.050" data-m="0.020"></i></span><b>+0.020 <small>on par</small></b></div>
+          <div class="ci-row ci-ref"><span class="ci-n">a tumour type it already handled, gate off</span><span class="ci-t"><i data-lo="-0.024" data-hi="0.041" data-m="0.018"></i></span><b>+0.018 <small>no measurable damage</small></b></div>
+        </div>
+        <p class="foot">Model: Virchow2 (ViT-H/14) with a mitosis head trained on other tumour types; new type: lymphoma (MIDOG++). Three independent LLM sessions, all above zero. Intervals: bootstrap over test images.</p>
+      </div>
+    </div>
+
+    <div class="next reveal">
+      <span class="next-dot"></span>
+      <p><b>In progress.</b> We are trying the same approach on protein language models and single-cell models.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== NEXT ============================== -->
+<section class="band band-dark band-next" id="next">
+  <div class="wrap">
+    <p class="kicker reveal">Where this goes</p>
+    <h2 class="reveal">From installing capabilities to the principles of programming them.</h2>
+    <div class="road reveal">
+      <div class="road-step done"><b>Install</b>a rule, demos or images become a capability</div>
+      <div class="road-step done"><b>Reuse</b>one program, new networks, no LLM</div>
+      <div class="road-step done"><b>Stack</b>a second capability keeps the first</div>
+      <div class="road-step done"><b>Reprogram</b>swap one matrix, run a new rule</div>
+      <div class="road-step"><b>Principles</b>what can be programmed, and where</div>
+    </div>
+    <p class="lead lead-dark reveal">What can be programmed directly, and when does a readout suffice? Where should a capability be written? How do we keep an edit from interfering with what already works, and when do edits compose? These are the questions we are working on next.</p>
+  </div>
+</section>
+
+<!-- ============================== PAPERS ============================== -->
+<section class="sec" id="papers">
+  <div class="wrap">
+    <p class="kicker reveal">Papers and code</p>
+    <h2 class="reveal">Read the work.</h2>
+    <div class="papers">
+      <article class="paper p-wc reveal">
+        <span class="paper-tag">01 · WeightCode</span>
+        <h3>WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming</h3>
+        <p class="authors">Bo Li<sup>1,2,*</sup>, Taoyong Cui<sup>3,*,†</sup>, Bob Zhang<sup>1,‡</sup>, Mengran Li<sup>4</sup>, Chengyang Zhang<sup>5</sup>, Yang Zhang<sup>2</sup>, Pheng Ann Heng<sup>3</sup>, Wanli Ouyang<sup>3</sup>, Pengfei Li<sup>6</sup>, Luxia Zhang<sup>7</sup>, Zhenfei Yin<sup>8,‡</sup>, Yingcheng Wu<sup>9,‡</sup>, Ling Yang<sup>7,‡</sup></p>
+        <p class="affils"><sup>1</sup>University of Macau · <sup>2</sup>National University of Singapore · <sup>3</sup>The Chinese University of Hong Kong · <sup>4</sup>Sun Yat-sen University · <sup>5</sup>Sichuan University · <sup>6</sup>Beijing Medical University · <sup>7</sup>Peking University · <sup>8</sup>University of Oxford · <sup>9</sup>Stanford University<br><sup>*</sup>Equal contribution · <sup>†</sup>Project lead · <sup>‡</sup>Corresponding authors</p>
+        <div class="paper-links">
+          <a href="https://arxiv.org/abs/2611.25476">arXiv 2611.25476</a>
+          <a href="weightcode/">Page</a>
+          <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode">Code</a>
+          <a href="https://huggingface.co/datasets/Boom5426/WeightCode">Hugging Face</a>
+        </div>
+      </article>
+      <article class="paper p-mc reveal">
+        <span class="paper-tag">02 · ModelCode</span>
+        <h3>ModelCode: Installing New Computation into Pretrained Language Models via Model Programming</h3>
+        <p class="authors muted">Authors and arXiv link coming soon.</p>
+        <div class="paper-links"><a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/ModelCode">Overview</a><span class="soon">arXiv · soon</span></div>
+      </article>
+      <article class="paper p-bio reveal">
+        <span class="paper-tag">03 · BioCode</span>
+        <h3>Model programming for biological foundation models</h3>
+        <p class="authors muted">Work in progress: pathology, protein and single-cell models.</p>
+        <div class="paper-links"><a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/main/projects/BioCode">Overview</a><span class="soon">in progress</span></div>
+      </article>
+    </div>
+
+    <div class="cite reveal">
+      <div class="cite-head">
+        <h4>Cite WeightCode</h4>
+        <button type="button" class="copy" data-copy="#bibtex">Copy</button>
+      </div>
+<pre id="bibtex">@misc{li2026weightcode,
+  title         = {WeightCode: Installing New Capabilities into Neural Networks
+                   via Weight-Space Programming},
+  author        = {Bo Li and Taoyong Cui and Bob Zhang and Mengran Li and
+                   Chengyang Zhang and Yang Zhang and Pheng Ann Heng and
+                   Wanli Ouyang and Pengfei Li and Luxia Zhang and
+                   Zhenfei Yin and Yingcheng Wu and Ling Yang},
+  year          = {2026},
+  eprint        = {2611.25476},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2611.25476}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="2" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+        <rect x="2" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg1"/><rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg2"/><rect x="16.5" y="9.25" width="5.5" height="5.5" rx="1.2" class="lg3"/>
+        <rect x="2" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="9.25" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/><rect x="16.5" y="16.5" width="5.5" height="5.5" rx="1.2" class="lg0"/>
+      </svg>
+      <div>
+        <b>Weight Intelligence</b>
+        Capabilities as programs, not gradient steps.
+      </div>
+    </div>
+    <nav class="footer-links">
+      <a href="https://arxiv.org/abs/2611.25476">arXiv</a>
+      <a href="https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode">WeightCode code</a>
+      <a href="https://huggingface.co/datasets/Boom5426/WeightCode">Hugging Face</a>
+      <a href="https://github.com/Gen-Verse/Weight-Intelligence">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=4" defer></script>
+<script src="assets/js/anim.js?v=8" defer></script>
+</body>
+</html>

@@ -321,30 +321,94 @@ h1 em {
 
 /* ---------- bands ---------- */
 .band { padding: 104px 0; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
-.stat {
-  --c: var(--wc);
-  position: relative; display: flex; flex-direction: column; gap: 14px; padding: 28px 26px 30px; border-radius: 20px;
-  background: var(--card); box-shadow: var(--shadow);
-  border: 1px solid var(--line); overflow: hidden;
-  transition: transform .35s var(--ease), border-color .35s, background .35s;
+/* project map: the same figure as the README's figure 1. An LLM writes a program p; p runs down a branch and writes
+   cells into a network. Wires are drawn by site.js from where the cards sit. */
+.map { position: relative; margin-top: 60px; padding-top: 104px; }
+.map-llm { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; }
+.map-llm b {
+  display: inline-flex; align-items: center; justify-content: center; width: 78px; height: 42px; border-radius: 21px;
+  background: var(--btn-bg); color: var(--btn-fg); font: 750 18px/1 var(--display); letter-spacing: -.01em;
 }
-.stat::before {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--c); opacity: .85;
+.map-llm span { display: none; font: 700 18px/1.3 var(--display); color: var(--strong); }
+.map-llm span i { font-family: var(--mono); font-style: normal; }
+.map-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+.mcard {
+  grid-row: 1; position: relative; display: flex; flex-direction: column; min-width: 0; padding: 22px 22px 22px;
+  border-radius: 18px; background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow); color: var(--text);
+  transition: transform .35s var(--ease), border-color .35s;
 }
-.stat::after {
-  content: ""; position: absolute; width: 260px; height: 260px; right: -90px; top: -110px; border-radius: 50%;
-  background: radial-gradient(closest-side, var(--c), transparent); opacity: .14; transition: opacity .35s;
+.mcard.solid { border: 2px solid var(--c); }
+.mcard:hover { transform: translateY(-3px); border-color: var(--c); }
+.mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.mhead b { font: 750 25px/1.15 var(--display); letter-spacing: -.02em; color: var(--c); }
+.mhead em { font: 600 14px/1.2 var(--sans); font-style: normal; white-space: nowrap; color: var(--c); }
+.mdoes { margin-top: 6px; font: 500 16px/1.35 var(--sans); color: var(--muted); }
+.mpic { --s: 13px; --g: 4px; display: flex; align-items: center; gap: 20px; margin: 20px 0 22px; }
+.mgrid { display: grid; flex: none; grid-template-columns: repeat(10, var(--s)); grid-auto-rows: var(--s); gap: var(--g); }
+.mgrid i, .mmod-cells i { position: relative; border-radius: 3px; background: rgb(var(--fg) / .085); }
+.mgrid i.v { background: rgb(var(--fg) / .15); }
+.mgrid i.w::after, .mmod-cells i::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c); opacity: calc(var(--a, 1) * var(--o, 1));
 }
-.stat:hover { transform: translateY(-4px); border-color: rgb(var(--fg) / .18); }
-.stat:hover::after { opacity: .26; }
-.stat-mc { --c: var(--mc); } .stat-bio { --c: var(--bio); }
-.stat-tag { font: 600 13px/1.3 var(--sans); color: var(--muted); letter-spacing: .02em; }
-.stat-tag em { display: block; font-style: normal; color: var(--c); margin-top: 4px; }
-.stat-num { white-space: nowrap; font: 700 clamp(30px, 2.75vw, 44px)/1 var(--display); letter-spacing: -.03em; color: var(--strong); font-variant-numeric: tabular-nums; }
-.stat-num i { font-style: normal; color: var(--c); font-weight: 500; margin: 0 .08em; }
-.stat-num small { font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--muted); margin-left: 4px; }
-.stat-txt { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.mside { display: flex; flex-direction: column; gap: 4px; font: 500 15px/1.3 var(--sans); color: var(--muted); }
+.mside b { font: 750 34px/1 var(--display); letter-spacing: -.02em; color: var(--c); font-variant-numeric: tabular-nums; }
+.mmod { display: flex; align-items: center; margin-left: -17px; opacity: var(--o, 1); }
+.mmod-wire { width: 24px; height: calc(6 * var(--s) + 5 * var(--g)); flex: none; overflow: visible; }
+.mmod-wire path { fill: none; stroke: var(--c); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.mmod-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 11px;
+  border: 2px solid var(--c); background: var(--cs); font: 700 15.5px/1.2 var(--sans); color: var(--c);
+}
+.mmod-cells { display: flex; gap: 4px; margin-top: 8px; }
+.mmod-cells i { width: 11px; height: 11px; border-radius: 2.5px; background: none; }
+.mcell { width: 92px; height: 92px; flex: none; overflow: visible; }
+.mcell-body { fill: var(--cs); stroke: var(--c); stroke-width: 2; }
+.mcell-dot { fill: var(--muted); fill-opacity: .38; }
+.mcell-split { fill: var(--c); }
+.mcell-ring { fill: none; stroke: var(--c); stroke-width: 2.4; opacity: var(--o, 1); }
+.mres { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-variant-numeric: tabular-nums; }
+.mres .ra, .mres .rr { font: 600 21px/1.1 var(--display); color: var(--muted); }
+.mres b { font: 750 34px/1.1 var(--display); letter-spacing: -.02em; color: var(--c); }
+.mres .ru { font: 500 15px/1.1 var(--sans); color: var(--muted); }
+.mtxt { margin: 10px 0 18px; font-size: 15.5px; line-height: 1.5; color: var(--text); }
+.mtxt span { color: var(--muted); }
+.mex {
+  display: block; margin-top: auto; padding: 9px 10px; border-radius: 9px; background: var(--cs); text-align: center;
+  font: 400 14.5px/1.35 var(--mono); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mex b { font-weight: 700; color: var(--c); }
+.mrel { grid-row: 2; justify-self: center; display: flex; align-items: center; height: 28px; margin-top: 30px; }
+.mrel.r1 { grid-column: 1 / 3; } .mrel.r2 { grid-column: 2 / 4; }
+.mrel span { font: 650 15.5px/1 var(--sans); color: color-mix(in srgb, var(--c) 86%, var(--strong)); }
+.mrel svg { display: none; width: 14px; height: 20px; flex: none; margin-right: 10px; }
+.mrel svg path { fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.map-wires { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; }
+.map-wires path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mw-rail { stroke: rgb(var(--fg) / .72); stroke-width: 3.5; }
+.mw-drop { stroke: var(--c); stroke-width: 3.5; }
+.mw-drop.dash { stroke-dasharray: 1 8.5; }
+.mw-link { stroke: var(--c); stroke-width: 2; }
+.mw-node { fill: var(--bg); stroke: rgb(var(--fg) / .72); stroke-width: 3; }
+.mw-dot { fill: var(--bg); stroke: var(--c); stroke-width: 3; }
+.mw-dot.solid { fill: var(--c); }
+.mw-route { stroke: none; }
+.mw-chip { opacity: 0; }
+.mw-chip circle { fill: var(--c); }
+.mw-chip text { fill: var(--on-acc); font: 700 15px/1 var(--mono); text-anchor: middle; }
+.mw-wc { --c: var(--wc); } .mw-mc { --c: var(--mc); } .mw-bio { --c: var(--bio); }
+
+/* coming in: cards one after another, then the wires are drawn from the LLM outwards */
+.map:not(.in) .mcard, .map:not(.in) .mrel, .map:not(.in) .map-wires { opacity: 0; }
+.map.in .mcard { animation: mIn .8s var(--ease) backwards; }
+.map.in .mcard[data-k="mc"] { animation-delay: .12s; } .map.in .mcard[data-k="bio"] { animation-delay: .24s; }
+.map.in .mrel { animation: mFade .6s 1.3s var(--ease) backwards; }
+.map.in .map-wires { animation: wireIn 1.5s .3s var(--ease) backwards; }
+@keyframes mIn { from { opacity: 0; transform: translateY(18px); } }
+@keyframes mFade { from { opacity: 0; } }
+@keyframes wireIn { from { clip-path: inset(-30px 100% -30px -30px); } to { clip-path: inset(-30px -30px -30px -30px); } }
+@media (prefers-reduced-motion: reduce) { .map .mcard, .map .mrel, .map .map-wires { opacity: 1; animation: none !important; } }
+.still .map .mcard, .still .map .mrel, .still .map .map-wires { opacity: 1; animation: none !important; }
 
 /* ---------- sections ---------- */
 .sec { position: relative; padding: 112px 0; }
@@ -695,6 +759,32 @@ h1 em {
   .hero-visual { max-width: 640px; }
   .ide-code { font-size: 12.5px; }
 }
+@media (max-width: 1179px) {
+  .mpic { --s: 11px; --g: 3px; gap: 16px; }
+  .mmod { margin-left: -13px; }
+  .mmod-box { width: 78px; height: 78px; font-size: 14px; }
+  .mcell { width: 80px; height: 80px; }
+  .mres b, .mside b { font-size: 30px; }
+  .mres .ra, .mres .rr { font-size: 19px; }
+  .mhead b { font-size: 23px; }
+  .mhead em { font-size: 13px; }
+  .mex { font-size: clamp(12.5px, 1.25vw, 14.5px); padding: 9px 8px; }
+}
+/* below this the three cards are stacked, and the branch becomes a line down the left */
+@media (max-width: 979px) {
+  .map { max-width: 600px; padding-top: 0; }
+  .map-llm { position: static; margin-bottom: 28px; }
+  .map-llm span { display: inline; }
+  .map-cards { display: flex; flex-direction: column; padding-left: 36px; }
+  .mrel { height: auto; margin: 16px 0; align-self: center; }
+  .mrel svg { display: block; }
+  .mpic { --s: 13px; --g: 4px; }
+  .mmod { margin-left: -17px; }
+  .mmod-box { width: 88px; height: 88px; font-size: 15.5px; }
+  .mcell { width: 92px; height: 92px; }
+  .mex { font-size: 14.5px; }
+  @keyframes wireIn { from { clip-path: inset(-30px -30px 100% -30px); } to { clip-path: inset(-30px -30px -30px -30px); } }
+}
 @media (max-width: 1080px) {
   .papers { grid-template-columns: 1fr 1fr; }
   .papers .p-wc { grid-column: 1 / -1; }
@@ -706,7 +796,7 @@ h1 em {
   .block-rev .block-text { order: 0; }
 }
 @media (max-width: 860px) {
-  .stats, .ways { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+  .ways { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
   .defs { grid-template-columns: 1fr; }
   .papers { grid-template-columns: 1fr; }
   .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -724,6 +814,18 @@ h1 em {
 }
 @media (max-width: 640px) {
   .acts button, .acts .act-more { padding: 10px 10px 12px; font-size: 11.5px; }
+  .map-llm span { font-size: 16px; }
+  .map-cards { padding-left: 30px; }
+  .mcard { padding: 18px 16px 18px; }
+  .mpic { --s: 11px; --g: 3px; gap: 14px; }
+  .mmod { margin-left: -12px; }
+  .mmod-box { width: 74px; height: 74px; font-size: 13.5px; }
+  .mmod-cells { gap: 3px; } .mmod-cells i { width: 10px; height: 10px; }
+  .mcell { width: 76px; height: 76px; }
+  .mres b, .mside b { font-size: 29px; }
+  .mres .ra, .mres .rr { font-size: 18px; }
+  .mhead b { font-size: 22px; }
+  .mex { font-size: 13px; }
   .acts .act-more b { font-size: 13px; }
   .slot { min-height: 0; padding: 16px 16px 18px; }
   .slot b { font-size: 17px; }

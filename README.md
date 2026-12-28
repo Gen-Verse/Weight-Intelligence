@@ -63,7 +63,7 @@ and risk breaking what already worked. Here a language model reads the network a
 
 **How they connect.** WeightCode is the case with no new operations: the architecture stays fixed and only weights
 change. ModelCode removes that limit and lets the program add computation. BioCode takes the approach to scientific
-models, starting with pathology.
+models across protein, single-cell and tissue scales.
 
 <a id="results"></a>
 
@@ -73,7 +73,31 @@ models, starting with pathology.
 |:--|:-:|:--|
 | 🔵&nbsp;**WeightCode** | **0% → 99.8%**<br><sub>exact match</sub> | A Transformer that had seen a verb only on its own learns to use it inside commands, from a grammar rule. The program writes 257 weights. |
 | 🟣&nbsp;**ModelCode** | **100%** vs **≤&nbsp;1.4%**<br><sub>test pairs solved</sub> | A written module makes 3 of 4 LLMs solve every test pair of a state-tracking task. Prompting, LoRA and weight rewrites stay at or below 1.4%. |
-| 🟢&nbsp;**BioCode**<br><sub>in progress</sub> | **0.70 → 0.84**<br><sub>AUROC</sub> | A pathology foundation model finds dividing cells better in a tumour type its detector was never trained on. |
+| 🟢&nbsp;**BioCode**<br><sub>in progress</sub> | **Three biological scales** | Positive effects on protein fitness, single-cell output calibration and tissue mitosis detection, each under its own evaluation protocol. |
+
+**ModelCode on question answering.** Frozen Qwen3.5-9B, bare host → GPT-6.3 Astra's repaired module; scores in percent:
+
+| Benchmark | Exact match | F1 |
+|:--|:-:|:-:|
+| SQuAD 2.0 | **70.98 → 81.14** | **77.11 → 85.50** |
+| DROP | **67.14 → 68.61** | **71.23 → 72.68** |
+
+Full development sets (11,873 and 9,536 questions), with fixed prompts, greedy responses and official evaluators.
+The paper selects the highest full-development F1 among fully evaluated modules within each editor and stage and reports
+its corresponding exact match. These are development scores, and the tasks and stages can use different designs.
+
+**BioCode across scales.** One representative result per domain:
+
+| Scale | Model and benchmark | Result |
+|:--|:--|:--|
+| Protein | ESM2-650M · ProteinGym v1.3, 19 viral test proteins | Mean Spearman **0.2814 → 0.3310**, gain **+0.0495** |
+| Single cell | scGPT · Replogle K562, 520 unseen perturbation genes | About **+0.10 Pearson Δ** over the base; **+0.022** over B4 re-centring, 95% interval **[+0.011, +0.033]** |
+| Tissue | Virchow2 · MIDOG++ lymphoma, 12 test images | AUROC **0.6965 → 0.8438**, gain **+0.1473**, 95% interval **[+0.0908, +0.1972]** |
+
+The protein gain is limited to a pre-registered viral subset; an improvement across all 97 test proteins was not established.
+The single-cell result improves output calibration, not discrimination between perturbations, and uses one construction seed.
+The tissue result is on par with a logistic probe fitted on the same training images. These results establish feasibility
+across scales, not a general advantage over strong baselines or preservation of old capabilities outside an edit's intended scope.
 
 More results, with the comparisons and the conditions, are on the [project page](https://boom5426.github.io/Weight-Intelligence/).
 

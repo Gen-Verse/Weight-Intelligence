@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weight Intelligence: capabilities written into neural networks</title>
+<meta name="author" content="Li Bo">
+<meta name="creator" content="Li Bo">
+<meta name="last-modified-by" content="Li Bo">
 <meta name="description" content="A language model writes executable programs that change a trained network's weights and computation directly, with no gradient steps. WeightCode, ModelCode and BioCode.">
 <link rel="canonical" href="https://boom5426.github.io/Weight-Intelligence/">
 <meta property="og:type" content="website">
@@ -26,7 +29,7 @@
 })();
 </script>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><i class="am-all"></i><i class="am-wc"></i><i class="am-mc"></i><i class="am-bio"></i></div>
@@ -131,7 +134,7 @@
           <div class="mdoes">writes into scientific models</div>
           <div class="mpic"><div class="mgrid" aria-hidden="true"><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i class="w" data-col="0" style="--a:0.81"></i><i class="w" data-col="1" style="--a:0.62"></i><i class="w v" data-col="2" style="--a:0.91"></i><i class="w" data-col="3" style="--a:0.71"></i><i class="w" data-col="4" style="--a:1.00"></i><i class="w" data-col="5" style="--a:0.81"></i><i class="w" data-col="6" style="--a:0.62"></i><i class="w" data-col="7" style="--a:0.91"></i><i class="w v" data-col="8" style="--a:0.71"></i><i class="w" data-col="9" style="--a:1.00"></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="v"></i><i></i><i></i><i></i><i></i></div><svg class="mcell" viewBox="0 0 96 96" aria-hidden="true"><circle class="mcell-body" cx="48" cy="48" r="45"/><circle class="mcell-dot" cx="24" cy="32" r="6"/><circle class="mcell-dot" cx="66" cy="21" r="5"/><circle class="mcell-dot" cx="76" cy="50" r="6"/><circle class="mcell-dot" cx="20" cy="61" r="5"/><circle class="mcell-dot" cx="42" cy="79" r="6"/><circle class="mcell-dot" cx="68" cy="73" r="5"/><circle class="mcell-dot" cx="46" cy="17" r="4.5"/><g class="mcell-split" transform="rotate(-24 48 48)"><rect x="37" y="40.5" width="22" height="5" rx="2.5"/><rect x="37" y="50.5" width="22" height="5" rx="2.5"/></g><circle class="mcell-ring" data-col="9" cx="48" cy="48" r="16.5"/></svg></div>
           <div class="mres"><span class="ra">0.70</span><span class="rr">→</span><b><span class="count" data-from="0.70" data-to="0.84" data-dec="2">0.70</span></b><span class="ru">AUROC</span></div>
-          <p class="mtxt">A pathology model finds dividing cells in a new tumour type.</p>
+          <p class="mtxt">Programs act across protein, cell and tissue models. <span>Shown: mitosis detection in lymphoma.</span></p>
           <code class="mex">lymphoma patch <b>→ dividing cell?</b></code>
         </a>
       </div>
@@ -426,6 +429,36 @@
       <p class="foot">Shuffling the module's parameters within each tensor returns every host to its bare score: the written values carry the rule. On 14B, six of eight starts solved every pair and two stayed at the bare score.</p>
     </div>
 
+    <!-- QA numbers: TaoyongCui/acl-model-module-editing, ModelCode branch bd5d746,
+         papers/merged/data/qa_benchmarks.csv and papers/merged/benchmarks.tex. -->
+    <div class="panel reveal" id="question-answering">
+      <div class="panel-head">
+        <h3>Written modules also improve question answering.</h3>
+        <p>The same frozen host, Qwen3.5-9B, answers SQuAD 2.0 and DROP with editor-written computation. Scores below compare the bare host with GPT-6.3 Astra's repaired modules.</p>
+      </div>
+      <div class="qa-grid">
+        <article class="qa-card" aria-labelledby="squad-title">
+          <p class="result-label">Reading comprehension · 11,873 questions</p>
+          <h4 id="squad-title">SQuAD 2.0</h4>
+          <dl class="qa-scores">
+            <div><dt>F1 (%)</dt><dd><span>77.11</span><i aria-label="to">→</i><strong>85.50</strong></dd></div>
+            <div><dt>Exact match (%)</dt><dd><span>70.98</span><i aria-label="to">→</i><strong>81.14</strong></dd></div>
+          </dl>
+          <p>Astra adjusted when the host abstains: 1,356 more correct abstentions, with 149 fewer exact answers on answerable questions, relative to the bare host.</p>
+        </article>
+        <article class="qa-card" aria-labelledby="drop-title">
+          <p class="result-label">Discrete reasoning · 9,536 questions</p>
+          <h4 id="drop-title">DROP</h4>
+          <dl class="qa-scores">
+            <div><dt>F1 (%)</dt><dd><span>71.23</span><i aria-label="to">→</i><strong>72.68</strong></dd></div>
+            <div><dt>Exact match (%)</dt><dd><span>67.14</span><i aria-label="to">→</i><strong>68.61</strong></dd></div>
+          </dl>
+          <p>The repair compares adjacent counts under constraints such as a time window. Relative to Astra's first module, it gained 33 exact numerical answers and lost eight single-span answers.</p>
+        </article>
+      </div>
+      <p class="foot">Full development sets, scored with the official evaluators on greedy responses under a fixed prompt. Each task supplied 512 teaching and 256 feedback examples; Astra's final repairs were ranked on 2,048 separate questions per task. The paper reports the highest full-development F1 among fully evaluated modules within each editor and stage, with its corresponding exact match. These are development scores; the tasks and stages can use different designs.</p>
+    </div>
+
     <!-- repair -->
     <div class="panel reveal">
       <div class="panel-head">
@@ -487,11 +520,48 @@
       <span class="ch-num">03</span>
       <div>
         <p class="kicker">BioCode · preview</p>
-        <h2>A first result on a scientific foundation model.</h2>
-        <p class="lead">We asked an LLM to program a pathology foundation model, a 631M-parameter ViT, so that it finds dividing cells (mitoses) in a tumour type its mitosis detector was never trained on. The program takes no gradient steps and solves no fitting problem; it constructs its write from measured statistics of the model and labelled training images of the new tumour type.</p>
+        <h2>Programs reach three biological scales.</h2>
+        <p class="lead">From protein fitness to cellular responses and tissue pathology, LLM-written programs change a scientific foundation model's own computation without gradient steps or a task-loss fit. Each scale has a positive result, with a different metric and a different scope.</p>
       </div>
     </header>
 
+    <!-- BioCode numbers and scope: Boom5426/scWSP, main fd07f3d,
+         reports/biomp/evidence.tsv (esm2_s2_claim2, kb2, p1r2_virchow_lymphoma)
+         and reports/biomp/COMPARISON_20261216.md. -->
+    <div class="bio-scales reveal">
+      <article class="scale-card" id="protein-result" aria-labelledby="protein-title">
+        <p class="result-label">01 · Protein</p>
+        <h3 id="protein-title">ESM2-650M</h3>
+        <p class="scale-task">ProteinGym v1.3 · 19 viral test proteins</p>
+        <p class="scale-metric">Mean Spearman correlation</p>
+        <p class="scale-score"><span>0.2814</span><i aria-label="to">→</i><strong>0.3310</strong></p>
+        <p class="scale-gain">+0.0495 over the base model</p>
+        <p class="scale-note">A pre-registered viral subset, spanning 17 clusters; the lower bound of record is +0.0176. The full 97-protein result did not establish an improvement.</p>
+      </article>
+      <article class="scale-card" id="cell-result" aria-labelledby="cell-title">
+        <p class="result-label">02 · Single cell</p>
+        <h3 id="cell-title">scGPT</h3>
+        <p class="scale-task">Replogle K562 · 520 unseen perturbation genes</p>
+        <p class="scale-metric">Pearson Δ gain over B4 re-centring</p>
+        <p class="scale-score"><strong>+0.022</strong></p>
+        <p class="scale-gain">95% interval [+0.011, +0.033]</p>
+        <p class="scale-note">About +0.10 over the base model. This is better calibration of the output level; it did not improve discrimination between perturbations. One construction seed was evaluated.</p>
+      </article>
+      <article class="scale-card" aria-labelledby="tissue-title">
+        <p class="result-label">03 · Tissue</p>
+        <h3 id="tissue-title">Virchow2</h3>
+        <p class="scale-task">MIDOG++ lymphoma · 12 test images</p>
+        <p class="scale-metric">Mitosis detection · AUROC</p>
+        <p class="scale-score"><span>0.6965</span><i aria-label="to">→</i><strong>0.8438</strong></p>
+        <p class="scale-gain">+0.1473 · 95% interval [+0.0908, +0.1972]</p>
+        <p class="scale-note">All three LLM sessions improved the model. The result is on par with a logistic probe fitted on the same training images.</p>
+      </article>
+    </div>
+
+    <div class="bio-detail reveal">
+      <h3>A closer look: finding dividing cells in a new tumour type.</h3>
+      <p>Virchow2 is a 631M-parameter ViT whose mitosis detector was trained on other tumour types. The program constructs its write from model statistics and labelled training images of lymphoma, then the model's later blocks carry that write to its own output.</p>
+    </div>
     <div class="bio reveal">
       <div class="bio-vis">
         <canvas data-anim="bio" aria-hidden="true"></canvas>
@@ -519,7 +589,7 @@
 
     <div class="next reveal">
       <span class="next-dot"></span>
-      <p><b>In progress.</b> We are trying the same approach on protein language models and single-cell models.</p>
+      <p><b>Feasibility across scales.</b> These results establish positive effects in three domains. They do not establish a general advantage over strong baselines or preservation of old capabilities: protein and cell edits caused substantial damage when applied outside their intended scope without gating.</p>
     </div>
   </div>
 </section>
@@ -529,7 +599,7 @@
   <div class="wrap">
     <p class="kicker reveal">Where this goes</p>
     <h2 class="reveal">Three projects so far. <span class="nb">This is only the start.</span></h2>
-    <p class="lead reveal">The filled tiles are the projects on this page. The dashed ones are what we are working on and the questions we want to answer next.</p>
+    <p class="lead reveal">The filled project tiles introduce the work on this page. Other tiles link to representative results and the questions we want to answer next.</p>
 
     <div class="slots reveal">
       <a class="slot on" style="--c: var(--wc)" href="#weightcode">
@@ -542,7 +612,7 @@
       </a>
       <a class="slot on" style="--c: var(--bio)" href="#biocode">
         <span class="slot-top"><em>03</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-        <b>BioCode</b><span class="slot-d">Programs write into scientific foundation models.</span><span class="slot-s">First result</span>
+        <b>BioCode</b><span class="slot-d">Programs write into protein, single-cell and tissue models.</span><span class="slot-s">Three biological scales</span>
       </a>
       <div class="slot">
         <span class="slot-top"><em>Open question</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
@@ -556,14 +626,14 @@
         <span class="slot-top"><em>Open question</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
         <b>How edits combine</b><span class="slot-d">When do edits compose, and what keeps them from disturbing what already works?</span>
       </div>
-      <div class="slot wip">
-        <span class="slot-top"><em>In progress</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-        <b>Protein language models</b><span class="slot-d">The same approach, tried on models of protein sequences.</span>
-      </div>
-      <div class="slot wip">
-        <span class="slot-top"><em>In progress</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-        <b>Single-cell models</b><span class="slot-d">The same approach, tried on models of single cells.</span>
-      </div>
+      <a class="slot result" href="#protein-result">
+        <span class="slot-top"><em>Result · viral proteins</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>Protein language models</b><span class="slot-d">ESM2-650M: +0.0495 mean Spearman on 19 viral proteins.</span>
+      </a>
+      <a class="slot result" href="#cell-result">
+        <span class="slot-top"><em>Result · output calibration</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <b>Single-cell models</b><span class="slot-d">scGPT: +0.022 Pearson Δ over re-centring on unseen K562 genes.</span>
+      </a>
       <div class="slot etc">
         <span class="slot-top"><em>To come</em><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
         <b>And so on</b><span class="slot-d">More networks and more kinds of capability.</span>

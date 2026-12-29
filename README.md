@@ -75,16 +75,15 @@ models across protein, single-cell and tissue scales.
 | 🟣&nbsp;**ModelCode** | **100%** vs **≤&nbsp;1.4%**<br><sub>test pairs solved</sub> | A written module makes 3 of 4 LLMs solve every test pair of a state-tracking task. Prompting, LoRA and weight rewrites stay at or below 1.4%. |
 | 🟢&nbsp;**BioCode**<br><sub>in progress</sub> | **Three biological scales** | Positive effects on protein fitness, single-cell output calibration and tissue mitosis detection, each under its own evaluation protocol. |
 
-**ModelCode on question answering.** Frozen Qwen3.5-9B, bare host → GPT-6.3 Astra's repaired module; scores in percent:
+**ModelCode on reading comprehension and logical reasoning.** Frozen Qwen3.5-9B, bare host → GPT-6.3 Astra's revised module; scores in percent:
 
-| Benchmark | Exact match | F1 |
-|:--|:-:|:-:|
-| SQuAD 2.0 | **70.98 → 81.14** | **77.11 → 85.50** |
-| DROP | **67.14 → 68.61** | **71.23 → 72.68** |
+| Benchmark | Primary metric | Secondary / contrastive metric |
+|:--|:--|:--|
+| SQuAD 2.0 (11,873 dev questions) | F1 **77.11 → 85.50** | Exact match **70.98 → 81.14** (+1,356 correct abstentions; −149 answerable EM) |
+| ProofWriter (600 questions, 121 pairs) | Accuracy **49.67 → 71.33** | Contrastive pairs **23.97 → 47.11** (29 → 57 pairs; negation heuristic: 0 pairs) |
 
-Full development sets (11,873 and 9,536 questions), with fixed prompts, greedy responses and official evaluators.
-The paper selects the highest full-development F1 among fully evaluated modules within each editor and stage and reports
-its corresponding exact match. These are development scores, and the tasks and stages can use different designs.
+SQuAD 2.0 selects by full-development F1 under a fixed prompt, greedy responses and the official evaluator, and reports its corresponding exact match.
+ProofWriter was revised with evaluation feedback and reports the highest test score under each setting.
 
 **BioCode across scales.** One representative result per domain:
 

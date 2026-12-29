@@ -426,56 +426,11 @@
         <div class="heat-row heat-hl heat-top"><span>Editor module, revised</span><i style="--v:100">100</i><i style="--v:75">75.0</i><i style="--v:100">100</i><i style="--v:100">100</i></div>
         <div class="heat-row heat-ctl"><span>Revised module, parameters shuffled</span><i style="--v:0">0.0</i><i style="--v:0">0.0</i><i style="--v:0.6">0.6</i><i style="--v:0">0.0</i></div>
       </div>
+      <div class="chips">
+        <div class="chip"><b>100% at 12–20 steps</b>extended from 4–8 steps, or with middle steps reordered (Qwen3.5-27B)</div>
+        <div class="chip"><b>128 planning tasks unchanged</b>performance on a separate planning test set stays identical (Qwen3.5-27B)</div>
+      </div>
       <p class="foot">Shuffling the module's parameters within each tensor returns every host to its bare score: the written values carry the rule. On 14B, six of eight starts solved every pair and two stayed at the bare score.</p>
-    </div>
-
-    <!-- QA numbers: TaoyongCui/acl-model-module-editing, ModelCode branch bd5d746,
-         papers/merged/data/qa_benchmarks.csv and papers/merged/benchmarks.tex. -->
-    <div class="panel reveal" id="question-answering">
-      <div class="panel-head">
-        <h3>Written modules also improve question answering.</h3>
-        <p>The same frozen host, Qwen3.5-9B, answers SQuAD 2.0 and DROP with editor-written computation. Scores below compare the bare host with GPT-6.3 Astra's repaired modules.</p>
-      </div>
-      <div class="qa-grid">
-        <article class="qa-card" aria-labelledby="squad-title">
-          <p class="result-label">Reading comprehension · 11,873 questions</p>
-          <h4 id="squad-title">SQuAD 2.0</h4>
-          <dl class="qa-scores">
-            <div><dt>F1 (%)</dt><dd><span>77.11</span><i aria-label="to">→</i><strong>85.50</strong></dd></div>
-            <div><dt>Exact match (%)</dt><dd><span>70.98</span><i aria-label="to">→</i><strong>81.14</strong></dd></div>
-          </dl>
-          <p>Astra adjusted when the host abstains: 1,356 more correct abstentions, with 149 fewer exact answers on answerable questions, relative to the bare host.</p>
-        </article>
-        <article class="qa-card" aria-labelledby="drop-title">
-          <p class="result-label">Discrete reasoning · 9,536 questions</p>
-          <h4 id="drop-title">DROP</h4>
-          <dl class="qa-scores">
-            <div><dt>F1 (%)</dt><dd><span>71.23</span><i aria-label="to">→</i><strong>72.68</strong></dd></div>
-            <div><dt>Exact match (%)</dt><dd><span>67.14</span><i aria-label="to">→</i><strong>68.61</strong></dd></div>
-          </dl>
-          <p>The repair compares adjacent counts under constraints such as a time window. Relative to Astra's first module, it gained 33 exact numerical answers and lost eight single-span answers.</p>
-        </article>
-      </div>
-      <p class="foot">Full development sets, scored with the official evaluators on greedy responses under a fixed prompt. Each task supplied 512 teaching and 256 feedback examples; Astra's final repairs were ranked on 2,048 separate questions per task. The paper reports the highest full-development F1 among fully evaluated modules within each editor and stage, with its corresponding exact match. These are development scores; the tasks and stages can use different designs.</p>
-    </div>
-
-    <!-- repair -->
-    <div class="panel reveal">
-      <div class="panel-head">
-        <h3>Repairing an agent without breaking what worked.</h3>
-        <p>A Qwen3.5-9B retail agent succeeded on 209 of 345 test dialogues. A module the editor wrote from its failures repaired 64 and broke none. Fitting the same module's parameters with AdamW repaired more, 89, but broke 11; LoRA broke 135.</p>
-      </div>
-      <div class="dv" data-dv>
-        <div class="dv-axis"><span class="dv-l">← working dialogues broken</span><span class="dv-r">failures repaired →</span></div>
-        <div class="dv-row dv-prog"><span class="dv-name">Editor module 1 <small>designated in advance</small></span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:64"></i><b>64</b></span></div>
-        <div class="dv-row dv-prog"><span class="dv-name">Editor module 2</span><span class="dv-neg"><i style="--v:6"></i><b>6</b></span><span class="dv-pos"><i style="--v:95"></i><b>95</b></span></div>
-        <div class="dv-row dv-sand"><span class="dv-name">Editor output-row edit</span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:56"></i><b>56</b></span></div>
-        <div class="dv-row dv-gray"><span class="dv-name">Strong prompt</span><span class="dv-neg"><i style="--v:1"></i><b>1</b></span><span class="dv-pos"><i style="--v:20"></i><b>20</b></span></div>
-        <div class="dv-row dv-gray"><span class="dv-name">AdamW fit of module 1</span><span class="dv-neg"><i style="--v:11"></i><b>11</b></span><span class="dv-pos"><i style="--v:89"></i><b>89</b></span></div>
-        <div class="dv-row dv-gray"><span class="dv-name">AdamW fit of module 2</span><span class="dv-neg"><i style="--v:56"></i><b>56</b></span><span class="dv-pos"><i style="--v:88"></i><b>88</b></span></div>
-        <div class="dv-row dv-gray"><span class="dv-name">LoRA</span><span class="dv-neg"><i style="--v:135"></i><b>135</b></span><span class="dv-pos"><i style="--v:23"></i><b>23</b></span></div>
-      </div>
-      <p class="foot">Counts among 345 held-out retail dialogues, relative to the unedited agent. Both sides share one scale. The repair was confirmed on Qwen3-14B with new dialogue panels.</p>
     </div>
 
     <!-- reprogram -->
@@ -505,6 +460,54 @@
         <div class="emit-row"><span class="emit-k">gate closes after the answer</span><span class="emit-out" data-emit-mode="ok"></span></div>
         <div class="emit-row"><span class="emit-k">gate held open</span><span class="emit-out" data-emit-mode="open"></span></div>
       </div>
+    </div>
+
+    <!-- Reading comprehension & logical reasoning (SQuAD 2.0 & ProofWriter) -->
+    <div class="panel reveal" id="question-answering">
+      <div class="panel-head">
+        <h3>From reading comprehension to logical reasoning.</h3>
+        <p>With Qwen3.5-9B frozen, GPT-6.3 Astra writes and revises a module for each task. Reading-comprehension F1 rises by 8.39 points, and single-question logical-reasoning accuracy rises by 21.66 points.</p>
+      </div>
+      <div class="qa-grid">
+        <article class="qa-card" aria-labelledby="squad-title">
+          <p class="result-label">Reading comprehension · 11,873 dev questions</p>
+          <h4 id="squad-title">SQuAD 2.0</h4>
+          <dl class="qa-scores">
+            <div><dt>F1 (%)</dt><dd><span>77.11</span><i aria-label="to">→</i><strong>85.50</strong></dd></div>
+            <div><dt>Exact match (%)</dt><dd><span>70.98</span><i aria-label="to">→</i><strong>81.14</strong></dd></div>
+          </dl>
+          <p>Astra adjusted when the host abstains: 1,356 more correct abstentions on unanswerable questions, with 149 fewer exact matches on answerable ones, relative to the bare host.</p>
+        </article>
+        <article class="qa-card" aria-labelledby="proofwriter-title">
+          <p class="result-label">Logical reasoning · 600 questions · 121 contrastive pairs</p>
+          <h4 id="proofwriter-title">ProofWriter</h4>
+          <dl class="qa-scores">
+            <div><dt>Single-question accuracy (%)</dt><dd><span>49.67</span><i aria-label="to">→</i><strong>71.33</strong></dd></div>
+            <div><dt>Contrastive pairs solved (%)</dt><dd><span>23.97</span><i aria-label="to">→</i><strong>47.11</strong></dd></div>
+          </dl>
+          <p>Each contrastive pair asks the same question under altered premises with opposite answers. A negation-word heuristic answers 62.67% of single questions but solves 0 of 121 pairs; the revised module raises solved pairs from 29 to 57.</p>
+        </article>
+      </div>
+      <p class="foot">Frozen Qwen3.5-9B host, bare model versus GPT-6.3 Astra's revised module. SQuAD 2.0 selects by full-development F1 (11,873 questions) and reports its corresponding exact match under a fixed prompt, greedy responses and the official evaluator. ProofWriter (600 test questions, including 121 contrastive pairs) was revised with evaluation feedback and reports the highest test score under each setting.</p>
+    </div>
+
+    <!-- repair -->
+    <div class="panel reveal">
+      <div class="panel-head">
+        <h3>Repairing an agent without breaking what worked.</h3>
+        <p>A Qwen3.5-9B retail agent succeeded on 209 of 345 test dialogues. A pre-selected module the editor wrote from its failures kept all 209 working dialogues and repaired 64, reaching 273 in total. Fitting the same module's parameters with AdamW repaired 89 but broke 11; LoRA repaired 23 and broke 135, leaving 97 working dialogues.</p>
+      </div>
+      <div class="dv" data-dv>
+        <div class="dv-axis"><span class="dv-l">← working dialogues broken</span><span class="dv-r">failures repaired →</span></div>
+        <div class="dv-row dv-prog"><span class="dv-name">Editor module 1 <small>designated in advance</small></span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:64"></i><b>64</b></span></div>
+        <div class="dv-row dv-prog"><span class="dv-name">Editor module 2</span><span class="dv-neg"><i style="--v:6"></i><b>6</b></span><span class="dv-pos"><i style="--v:95"></i><b>95</b></span></div>
+        <div class="dv-row dv-sand"><span class="dv-name">Editor output-row edit</span><span class="dv-neg"><i style="--v:0"></i><b>0</b></span><span class="dv-pos"><i style="--v:56"></i><b>56</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">Strong prompt</span><span class="dv-neg"><i style="--v:1"></i><b>1</b></span><span class="dv-pos"><i style="--v:20"></i><b>20</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">AdamW fit of module 1</span><span class="dv-neg"><i style="--v:11"></i><b>11</b></span><span class="dv-pos"><i style="--v:89"></i><b>89</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">AdamW fit of module 2</span><span class="dv-neg"><i style="--v:56"></i><b>56</b></span><span class="dv-pos"><i style="--v:88"></i><b>88</b></span></div>
+        <div class="dv-row dv-gray"><span class="dv-name">LoRA</span><span class="dv-neg"><i style="--v:135"></i><b>135</b></span><span class="dv-pos"><i style="--v:23"></i><b>23</b></span></div>
+      </div>
+      <p class="foot">Counts among 345 held-out retail dialogues, relative to the unedited agent. Both sides share one scale. The repair was confirmed on Qwen3-14B with new dialogue panels.</p>
     </div>
 
     <div class="links reveal">

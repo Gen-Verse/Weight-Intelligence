@@ -28,26 +28,33 @@ step of a sequence. A *model program* specifies new operations, where they attac
 | **Written module, revised** | **100** | **75.0** | **100** | **100** |
 
 Mean over two rules and four independent starts. On the 14B model, six of eight starts solved every pair and two stayed
-at the bare score.
+at the bare score. On Qwen3.5-27B, extending sequences from 4–8 steps to 12–20 steps or reordering intermediate steps
+keeps exact contrastive pairs at **100%**, while performance on **128 separate planning test problems** stays unchanged.
+Shuffling parameters within each tensor returns all four models to their bare scores. In one program, all 32 state
+transitions live in a single 8 × 32 table; replacing only that table solves four new rules at **100%** with no search.
+Holding an installed gate open after the answer causes the model to keep emitting letters, dropping full-response exact
+pairs from **109 to 0 of 256**.
 
-**Question answering.** On the same frozen Qwen3.5-9B host, bare model → GPT-6.3 Astra's repaired module (scores in %):
+**Reading comprehension and logical reasoning.** On the same frozen Qwen3.5-9B host, bare model → GPT-6.3 Astra's
+revised module (scores in %):
 
-| Benchmark | Exact match | F1 | Full development set |
-|:--|:-:|:-:|:-:|
-| SQuAD 2.0 | **70.98 → 81.14** | **77.11 → 85.50** | 11,873 questions |
-| DROP | **67.14 → 68.61** | **71.23 → 72.68** | 9,536 questions |
+| Benchmark | Primary metric | Secondary / contrastive metric | Evaluation set |
+|:--|:--|:--|:--|
+| SQuAD 2.0 | F1 **77.11 → 85.50** | Exact match **70.98 → 81.14** | 11,873 dev questions |
+| ProofWriter | Accuracy **49.67 → 71.33** | Contrastive pairs **23.97 → 47.11** | 600 questions (121 pairs) |
 
-Fixed prompts, greedy responses and official evaluators. Each task provided 512 teaching and 256 feedback examples;
-Astra's final repairs were ranked on 2,048 separate questions per task before full-development evaluation. Within each
-editor and stage, the paper reports the highest full-development F1 among fully evaluated modules, with its corresponding
-exact match. These are development scores; tasks and stages can use different designs.
+SQuAD 2.0 selects by full-development F1 under a fixed prompt, greedy responses and the official evaluator, and reports
+its corresponding exact match. ProofWriter was revised with evaluation feedback and reports the highest test score under
+each setting.
 
-On SQuAD 2.0, the repaired module correctly abstained on 1,356 more questions than the bare model, while giving 149
-fewer exact answers on answerable questions. On DROP, the repair compares adjacent counts under constraints such as a
-time window; relative to Astra's first module, it gained 33 exact numerical answers and lost eight single-span answers.
+On SQuAD 2.0, the revised module correctly abstained on 1,356 more unanswerable questions than the bare model, while
+giving 149 fewer exact matches on answerable questions. On ProofWriter, each of the 121 contrastive pairs asks the same
+question under altered premises with opposite answers: a negation-word heuristic answers 62.67% of single questions but
+solves **0** pairs, whereas the revised module raises solved pairs from **29 to 57**.
 
-**Repairing an agent.** On 345 held-out retail dialogues, a module written from the failures of a Qwen3.5-9B agent
-repaired 64 and broke none. Fitting the same module with AdamW repaired 89 and broke 11.
+**Repairing an agent.** On 345 held-out retail dialogues, the unedited Qwen3.5-9B agent succeeded on 209. A pre-selected
+module written from its failures kept all 209 working dialogues and repaired 64, reaching **273** in total. Fitting the
+same module with AdamW repaired 89 and broke 11; LoRA repaired 23 and broke 135, leaving **97**.
 
 <p align="center">
   <img src="agent-repair.png" width="860" alt="Working dialogues broken and failures repaired, out of 345. Editor module 1: 0 broken, 64 repaired. Editor module 2: 6 and 95. Editor output-row edit: 0 and 56. Strong prompt: 1 and 20. AdamW fit of module 1: 11 and 89. AdamW fit of module 2: 56 and 88. LoRA: 135 and 23.">

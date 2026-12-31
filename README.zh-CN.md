@@ -3,10 +3,10 @@
 <h3 align="center">神经网络的能力，可以写进去，而不只是训练出来。</h3>
 
 <p align="center">
-  <a href="https://boom5426.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="项目主页"></a>
+  <a href="https://gen-verse.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="项目主页"></a>
   <a href="https://arxiv.org/abs/2611.25476"><img src="https://img.shields.io/badge/arXiv-2611.25476-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="WeightCode 论文"></a>
   <a href="https://huggingface.co/datasets/Boom5426/WeightCode"><img src="https://img.shields.io/badge/%E6%95%B0%E6%8D%AE-Hugging_Face-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Hugging Face 数据集"></a>
-  <a href="https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode"><img src="https://img.shields.io/badge/Code-WeightCode-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="WeightCode code"></a>
+  <a href="https://github.com/Gen-Verse/Weight-Intelligence"><img src="https://img.shields.io/github/stars/Gen-Verse/Weight-Intelligence?style=for-the-badge&amp;logo=github&amp;label=Stars&amp;color=181717" alt="GitHub star 数"></a>
 </p>
 
 <p align="center">
@@ -32,11 +32,11 @@
 </p>
 
 > [!IMPORTANT]
-> **在找 WeightCode 的代码？** 代码位于
-> **[`WeightCode` 分支](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode)**，提交历史完整保留：
+> **在找 WeightCode 的代码？** 本仓库原名 `Gen-Verse/WeightCode`。代码现在位于
+> **[`WeightCode` 分支](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode)**，提交历史完整保留：
 >
 > ```bash
-> git clone -b WeightCode https://github.com/Boom5426/Weight-Intelligence.git WeightCode
+> git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode
 > ```
 
 模型训练好之后，想再教它一件新事，通常只能再训一遍：攒数据、跑梯度，还可能把原来会的弄坏。
@@ -56,7 +56,7 @@
 
 | | 项目 | 程序写什么 | 论文 | 代码 |
 |:-:|:--|:--|:--|:--|
-| 🔵 | **[WeightCode](projects/WeightCode)** | 给网络已有的权重写入新的数值 | [arXiv 2611.25476](https://arxiv.org/abs/2611.25476) | [`WeightCode` 分支](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode) |
+| 🔵 | **[WeightCode](projects/WeightCode)** | 给网络已有的权重写入新的数值 | [arXiv 2611.25476](https://arxiv.org/abs/2611.25476) | [`WeightCode` 分支](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode) |
 | 🟣 | **[ModelCode](projects/ModelCode)** | 新的运算、接入位置和对应参数 | 即将公开 | 随论文公开 |
 | 🟢 | **[BioCode](projects/BioCode)** | 同样的做法，写进科学基础模型 | 进行中 | 进行中 |
 
@@ -95,7 +95,7 @@ ProofWriter 参考评测结果修订，列出各设置下的最高测试分。
 没有改善扰动之间的区分能力，且只评估了一个构造种子。组织结果与使用相同训练图像拟合的逻辑回归探针相当。
 这些结果证明了跨尺度的可行性，尚未证明普遍优于强基线，也未证明在编辑的适用范围之外能保留原有能力。
 
-更多结果、对比和实验条件见[项目主页](https://boom5426.github.io/Weight-Intelligence/)。
+更多结果、对比和实验条件见[项目主页](https://gen-verse.github.io/Weight-Intelligence/)。
 
 <a id="try-it"></a>
 
@@ -104,16 +104,16 @@ ProofWriter 参考评测结果修订，列出各设置下的最高测试分。
 大约两分钟复现 WeightCode 的语法规则结果。需要 **Linux x86-64** 和 [uv](https://docs.astral.sh/uv/)，不需要 GPU 和 API key。
 
 ```bash
-git clone -b WeightCode https://github.com/Boom5426/Weight-Intelligence.git WeightCode && cd WeightCode
+git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode && cd WeightCode
 uv sync --locked
 uv run weightcode reproduce scan
 ```
 
 它会重新运行已发布的程序，重建修改后的网络，再在留出的测试命令上比较两个网络。
-预期输出和 ImageNet 示例见 [WeightCode 的中文 README](https://github.com/Boom5426/Weight-Intelligence/blob/WeightCode/README.zh-CN.md#try-it)。
+预期输出和 ImageNet 示例见 [WeightCode 的中文 README](https://github.com/Gen-Verse/Weight-Intelligence/blob/WeightCode/README.zh-CN.md#try-it)。
 
 🧩 **在编程智能体里使用。** [`weightcode` 技能](skills/weightcode/SKILL.md)让 Claude Code 或 Codex 在你自己的模型上编写、检查和复用权重程序。
-[安装方法](https://github.com/Boom5426/Weight-Intelligence/blob/WeightCode/README.zh-CN.md#agent-skill)。
+[安装方法](https://github.com/Gen-Verse/Weight-Intelligence/blob/WeightCode/README.zh-CN.md#agent-skill)。
 
 <a id="branches"></a>
 
@@ -123,9 +123,24 @@ uv run weightcode reproduce scan
 
 | 分支 | 内容 | 状态 |
 |:--|:--|:--|
-| [`main`](https://github.com/Boom5426/Weight-Intelligence) | 总入口、[各项目简介](projects)和[网站](site) | 当前分支 |
-| [`WeightCode`](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode) | 引擎、智能体技能、实验脚本和测试 | 已公开 |
+| [`main`](https://github.com/Gen-Verse/Weight-Intelligence) | 总入口、[各项目简介](projects)和[网站](site) | 当前分支 |
+| [`WeightCode`](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode) | 引擎、智能体技能、实验脚本和测试 | 已公开 |
 | `ModelCode` | 编辑器、写入的模块和评测 | 随论文公开 |
+
+<details>
+<summary><b>我之前克隆过 Gen-Verse/WeightCode</b></summary>
+
+<br>
+
+旧链接和旧的远程地址会自动跳转到这里。想继续使用代码，把本地仓库切到新分支即可：
+
+```bash
+git remote set-url origin https://github.com/Gen-Verse/Weight-Intelligence.git
+git fetch origin
+git switch WeightCode
+```
+
+</details>
 
 <a id="citation"></a>
 

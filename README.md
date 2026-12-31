@@ -3,10 +3,10 @@
 <h3 align="center">Neural network capabilities can be <em>written</em>, not only trained.</h3>
 
 <p align="center">
-  <a href="https://boom5426.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/Project_page-Live_demo-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="Project page"></a>
+  <a href="https://gen-verse.github.io/Weight-Intelligence/"><img src="https://img.shields.io/badge/Project_page-Live_demo-3C5488?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="Project page"></a>
   <a href="https://arxiv.org/abs/2611.25476"><img src="https://img.shields.io/badge/arXiv-2611.25476-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="WeightCode on arXiv"></a>
   <a href="https://huggingface.co/datasets/Boom5426/WeightCode"><img src="https://img.shields.io/badge/Data-Hugging_Face-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Data on Hugging Face"></a>
-  <a href="https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode"><img src="https://img.shields.io/badge/Code-WeightCode-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="WeightCode code"></a>
+  <a href="https://github.com/Gen-Verse/Weight-Intelligence"><img src="https://img.shields.io/github/stars/Gen-Verse/Weight-Intelligence?style=for-the-badge&amp;logo=github&amp;label=Stars&amp;color=181717" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -32,11 +32,11 @@
 </p>
 
 > [!IMPORTANT]
-> **Looking for the WeightCode code?** It lives on the
-> **[`WeightCode` branch](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode)**, with its full history:
+> **Looking for the WeightCode code?** This repository used to be `Gen-Verse/WeightCode`. The code now lives on the
+> **[`WeightCode` branch](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode)**, with its full history:
 >
 > ```bash
-> git clone -b WeightCode https://github.com/Boom5426/Weight-Intelligence.git WeightCode
+> git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode
 > ```
 
 Once a model is trained, teaching it one more thing usually means training it again: collect data, run gradient steps,
@@ -57,7 +57,7 @@ and risk breaking what already worked. Here a language model reads the network a
 
 | | Project | What the program writes | Paper | Code |
 |:-:|:--|:--|:--|:--|
-| 🔵 | **[WeightCode](projects/WeightCode)** | New values for weights the network already has | [arXiv 2611.25476](https://arxiv.org/abs/2611.25476) | [`WeightCode` branch](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode) |
+| 🔵 | **[WeightCode](projects/WeightCode)** | New values for weights the network already has | [arXiv 2611.25476](https://arxiv.org/abs/2611.25476) | [`WeightCode` branch](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode) |
 | 🟣 | **[ModelCode](projects/ModelCode)** | New operations, where they attach, and their parameters | coming soon | opens with the paper |
 | 🟢 | **[BioCode](projects/BioCode)** | The same, inside scientific foundation models | in progress | in progress |
 
@@ -98,7 +98,7 @@ The single-cell result improves output calibration, not discrimination between p
 The tissue result is on par with a logistic probe fitted on the same training images. These results establish feasibility
 across scales, not a general advantage over strong baselines or preservation of old capabilities outside an edit's intended scope.
 
-More results, with the comparisons and the conditions, are on the [project page](https://boom5426.github.io/Weight-Intelligence/).
+More results, with the comparisons and the conditions, are on the [project page](https://gen-verse.github.io/Weight-Intelligence/).
 
 <a id="try-it"></a>
 
@@ -108,16 +108,16 @@ Reproduce the WeightCode grammar-rule result in about two minutes. It needs **Li
 [uv](https://docs.astral.sh/uv/), with no GPU and no API key.
 
 ```bash
-git clone -b WeightCode https://github.com/Boom5426/Weight-Intelligence.git WeightCode && cd WeightCode
+git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode && cd WeightCode
 uv sync --locked
 uv run weightcode reproduce scan
 ```
 
 It reruns the published program, rebuilds the edited network, and reads both networks on the held-out test commands.
-The [WeightCode README](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode#try-it) shows the expected output and an ImageNet example.
+The [WeightCode README](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode#try-it) shows the expected output and an ImageNet example.
 
 🧩 **Use it from a coding agent.** The [`weightcode` skill](skills/weightcode/SKILL.md) lets Claude Code or Codex write,
-check and reuse weight programs on your own model. [Set it up](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode#agent-skill).
+check and reuse weight programs on your own model. [Set it up](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode#agent-skill).
 
 <a id="branches"></a>
 
@@ -127,9 +127,24 @@ Each project lives on its own branch, with its own README, tests and history.
 
 | Branch | What is in it | Status |
 |:--|:--|:--|
-| [`main`](https://github.com/Boom5426/Weight-Intelligence) | This overview, the [project pages](projects) and the [website](site) | you are here |
-| [`WeightCode`](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode) | The engine, the agent skill, experiment scripts and tests | available |
+| [`main`](https://github.com/Gen-Verse/Weight-Intelligence) | This overview, the [project pages](projects) and the [website](site) | you are here |
+| [`WeightCode`](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode) | The engine, the agent skill, experiment scripts and tests | available |
 | `ModelCode` | The editor, the written modules and the evaluations | opens with the paper |
+
+<details>
+<summary><b>I already have a clone of Gen-Verse/WeightCode</b></summary>
+
+<br>
+
+Old links and remotes redirect here. To keep working on the code, switch your clone to the branch:
+
+```bash
+git remote set-url origin https://github.com/Gen-Verse/Weight-Intelligence.git
+git fetch origin
+git switch WeightCode
+```
+
+</details>
 
 <a id="citation"></a>
 

@@ -9,7 +9,7 @@
 
 **Model programming for biological foundation models** &nbsp;·&nbsp; work in progress
 
-[🌐 Preview on the project page](https://boom5426.github.io/Weight-Intelligence/#biocode)
+[🌐 Preview on the project page](https://gen-verse.github.io/Weight-Intelligence/#biocode)
 
 LLM-written programs change scientific foundation models across three biological scales, without gradient steps or a
 task-loss fit. Each scale has a positive result under its own metric and evaluation protocol.

@@ -9,7 +9,7 @@
 
 **Installing New Capabilities into Neural Networks via Weight-Space Programming**
 
-[📄 Paper](https://arxiv.org/abs/2611.25476) &nbsp;·&nbsp; [💻 Code: `WeightCode` branch](https://github.com/Boom5426/Weight-Intelligence/tree/WeightCode) &nbsp;·&nbsp; [🌐 Interactive page](https://boom5426.github.io/Weight-Intelligence/#weightcode) &nbsp;·&nbsp; [🤗 Data](https://huggingface.co/datasets/Boom5426/WeightCode)
+[📄 Paper](https://arxiv.org/abs/2611.25476) &nbsp;·&nbsp; [💻 Code: `WeightCode` branch](https://github.com/Gen-Verse/Weight-Intelligence/tree/WeightCode) &nbsp;·&nbsp; [🌐 Interactive page](https://gen-verse.github.io/Weight-Intelligence/weightcode/) &nbsp;·&nbsp; [🤗 Data](https://huggingface.co/datasets/Boom5426/WeightCode)
 
 A frozen language model reads a trained network and a piece of task knowledge, and writes a *weight program* `p`.
 Running it computes the new weights, `W′ = p(W, I)`. The architecture does not change, and the updated network runs
@@ -37,7 +37,7 @@ Held-out test sets. The ImageNet row is net gain: the accuracy change under nois
 ## Run it
 
 ```bash
-git clone -b WeightCode https://github.com/Boom5426/Weight-Intelligence.git WeightCode && cd WeightCode
+git clone -b WeightCode https://github.com/Gen-Verse/Weight-Intelligence.git WeightCode && cd WeightCode
 uv sync --locked
 uv run weightcode reproduce scan
 ```
